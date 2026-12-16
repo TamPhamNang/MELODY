@@ -111,8 +111,8 @@
             </p>
           </div>
 
-          <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
-            <select id="fc-scope-select" class="select-control" style="width:auto; min-width:240px;" aria-label="Chọn bộ từ vựng để học">
+          <div class="fc-scope-controls" style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+            <select id="fc-scope-select" class="select-control fc-scope-select" style="width:auto; min-width:220px;" aria-label="Chọn bộ từ vựng để học">
               <option value="ALL" ${session.scope === "ALL" ? "selected" : ""}>Tất cả ${totalLessons} bài</option>
               <option value="CUSTOM" ${session.scope === "CUSTOM" ? "selected" : ""}>Chọn nhiều bài...</option>
               ${HSKHub.state.lessons

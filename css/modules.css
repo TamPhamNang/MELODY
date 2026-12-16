@@ -43,6 +43,10 @@
   align-items: center;
 }
 
+.filter-bar--3col {
+  grid-template-columns: 1.8fr 1fr 1fr;
+}
+
 .input-control,
 .select-control {
   width: 100%;
@@ -314,6 +318,7 @@
 .flashcard-back {
   transform: rotateY(180deg);
   justify-content: space-between;
+  overflow-y: auto;
 }
 
 .flashcard-big-hanzi {

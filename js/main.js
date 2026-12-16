@@ -630,11 +630,11 @@
               <span>${escapeHtml(greeting.vi)}</span>
             </h2>
 
-            <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin: 0.25rem 0;">
+            <div class="hero-lesson-picker-row" style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin: 0.25rem 0;">
               <label for="hero-free-lesson-select" style="font-size:0.88rem; font-weight:700; color:var(--text-secondary);">
                 Bài học:
               </label>
-              <select id="hero-free-lesson-select" class="select-control" style="width:auto; min-width:255px; font-weight:600;">
+              <select id="hero-free-lesson-select" class="select-control hero-lesson-select" style="width:auto; min-width:240px; font-weight:600;">
                 <option value="ALL" ${isFreeAllMode ? "selected" : ""}>Tất cả ${totalLessons} bài</option>
                 ${HSKHub.state.lessons
                   .map(
@@ -1142,40 +1142,48 @@
       }
     });
 
-    // Nút đổi tốc độ giọng đọc (1.0x Chuẩn <-> 0.7x Chậm rõ âm)
+    // Nút đổi tốc độ giọng đọc (1.0x Chuẩn <-> 0.7x Chậm rõ âm) trên Topbar & Menu Mobile
     const speedBtn = document.getElementById("tts-speed-btn");
     const speedLabel = document.getElementById("tts-speed-label");
+    const mobSpeedBtn = document.getElementById("mobile-tts-speed-btn");
+    const mobSpeedLabel = document.getElementById("mobile-tts-speed-label");
     function refreshSpeedLabel() {
       const rate = HSKHub.storage.getSettings().ttsRate || 1.0;
-      if (speedLabel) speedLabel.textContent = rate < 0.8 ? "0.7x 慢" : "1.0x";
+      const isSlow = rate < 0.8;
+      if (speedLabel) speedLabel.textContent = isSlow ? "0.7x 慢" : "1.0x";
+      if (mobSpeedLabel) mobSpeedLabel.textContent = isSlow ? "Tốc độ: 0.7x" : "Tốc độ: 1.0x";
+    }
+    function toggleTtsSpeed() {
+      const curr = HSKHub.storage.getSettings().ttsRate || 1.0;
+      const next = curr < 0.8 ? 1.0 : 0.7;
+      HSKHub.storage.updateSettings({ ttsRate: next });
+      refreshSpeedLabel();
+      showToast(next < 0.8 ? "Đã bật chế độ phát âm chậm rõ chữ (0.7x)." : "Đã bật tốc độ phát âm chuẩn (1.0x).");
     }
     refreshSpeedLabel();
-    if (speedBtn) {
-      speedBtn.addEventListener("click", () => {
-        const curr = HSKHub.storage.getSettings().ttsRate || 1.0;
-        const next = curr < 0.8 ? 1.0 : 0.7;
-        HSKHub.storage.updateSettings({ ttsRate: next });
-        refreshSpeedLabel();
-        showToast(next < 0.8 ? "Đã bật chế độ phát âm CHẬM rõ chữ (0.7x)." : "Đã bật tốc độ phát âm chuẩn (1.0x).");
-      });
-    }
+    if (speedBtn) speedBtn.addEventListener("click", toggleTtsSpeed);
+    if (mobSpeedBtn) mobSpeedBtn.addEventListener("click", toggleTtsSpeed);
 
-    // Nút Bật / Tắt Màu Thanh điệu Pinyin
+    // Nút Bật / Tắt Màu Thanh điệu Pinyin trên Topbar & Menu Mobile
     const toneBtn = document.getElementById("tone-color-btn");
     const toneLabel = document.getElementById("tone-color-label");
+    const mobToneBtn = document.getElementById("mobile-tone-color-btn");
+    const mobToneLabel = document.getElementById("mobile-tone-color-label");
     function refreshToneLabel() {
       const on = HSKHub.storage.getSettings().toneColors !== false;
-      if (toneLabel) toneLabel.textContent = on ? "Thanh điệu: Bật" : "Thanh điệu: Tắt";
+      const txt = on ? "Thanh điệu: Bật" : "Thanh điệu: Tắt";
+      if (toneLabel) toneLabel.textContent = txt;
+      if (mobToneLabel) mobToneLabel.textContent = txt;
+    }
+    function toggleToneColors() {
+      const curr = HSKHub.storage.getSettings().toneColors !== false;
+      HSKHub.storage.updateSettings({ toneColors: !curr });
+      refreshToneLabel();
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
     }
     refreshToneLabel();
-    if (toneBtn) {
-      toneBtn.addEventListener("click", () => {
-        const curr = HSKHub.storage.getSettings().toneColors !== false;
-        HSKHub.storage.updateSettings({ toneColors: !curr });
-        refreshToneLabel();
-        window.dispatchEvent(new HashChangeEvent("hashchange"));
-      });
-    }
+    if (toneBtn) toneBtn.addEventListener("click", toggleToneColors);
+    if (mobToneBtn) mobToneBtn.addEventListener("click", toggleToneColors);
 
     // Hộp Tra từ Nhanh Toàn cục (Spotlight Ctrl + K kiểu Pleco)
     const spotModal = document.getElementById("spotlight-modal");

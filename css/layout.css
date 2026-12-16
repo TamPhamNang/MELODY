@@ -240,6 +240,20 @@ body {
   color: var(--accent-primary);
 }
 
+/* Tùy chỉnh nhanh trong Sidebar Mobile (mặc định ẩn trên Desktop vì đã có trên Topbar) */
+.sidebar-mobile-tools {
+  display: none;
+  padding: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  gap: var(--space-2);
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Thanh điều hướng đáy cho điện thoại (mặc định ẩn trên Desktop) */
+.mobile-bottom-nav {
+  display: none;
+}
+
 /* Chân Sidebar */
 .sidebar-footer {
   padding: var(--space-3) var(--space-4);

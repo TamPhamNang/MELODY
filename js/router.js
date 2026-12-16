@@ -48,8 +48,8 @@
 
     currentRoute = { path: matched.path, query: parsed.query };
 
-    // 1. Cập nhật trạng thái active trên thanh Sidebar
-    document.querySelectorAll(".nav-link[data-route]").forEach((link) => {
+    // 1. Cập nhật trạng thái active trên thanh Sidebar và Thanh điều hướng đáy Mobile
+    document.querySelectorAll(".nav-link[data-route], .mobile-tab-link[data-route]").forEach((link) => {
       const isMatch = link.getAttribute("data-route") === matched.path;
       link.classList.toggle("is-active", isMatch);
       if (isMatch) {
@@ -62,7 +62,7 @@
     // 2. Cập nhật tiêu đề trên thanh Topbar và thẻ <title>
     const titleEl = document.getElementById("topbar-page-title");
     if (titleEl) {
-      titleEl.textContent = `${matched.titleVi} · ${matched.titleZh}`;
+      titleEl.innerHTML = `${matched.titleVi} <span class="topbar-zh-sub">· ${matched.titleZh}</span>`;
     }
     document.title = `${matched.titleVi} – MELODY`;
 

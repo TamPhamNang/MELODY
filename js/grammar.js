@@ -116,7 +116,7 @@
         </div>
 
         <div class="book-card" style="padding: var(--space-4) var(--space-5);">
-          <div class="filter-bar" style="grid-template-columns: 1.8fr 1fr 1fr;">
+          <div class="filter-bar filter-bar--3col">
             <div class="search-input-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>

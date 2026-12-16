@@ -2,10 +2,15 @@
 <html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#A83232" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MELODY" />
   <meta name="description" content="MELODY (汉语学习) – Nền tảng tự học tiếng Trung tương tác." />
   <title>Trang chủ – MELODY</title>
   <link rel="icon" type="image/svg+xml" href="./assets/logo-melody.svg" />
+  <link rel="apple-touch-icon" href="./assets/logo-melody.svg" />
 
   <!-- Google Fonts hỗ trợ tiếng Việt & chữ Hán giản thể sắc nét -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,12 +18,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Hệ thống CSS phân tách rõ ràng theo chức năng (đường dẫn tương đối chuẩn GitHub Pages) -->
-  <link rel="stylesheet" href="./css/variables.css?v=6" />
-  <link rel="stylesheet" href="./css/layout.css?v=6" />
-  <link rel="stylesheet" href="./css/components.css?v=6" />
-  <link rel="stylesheet" href="./css/main.css?v=6" />
-  <link rel="stylesheet" href="./css/modules.css?v=6" />
-  <link rel="stylesheet" href="./css/responsive.css?v=6" />
+  <link rel="stylesheet" href="./css/variables.css?v=8" />
+  <link rel="stylesheet" href="./css/layout.css?v=8" />
+  <link rel="stylesheet" href="./css/components.css?v=8" />
+  <link rel="stylesheet" href="./css/main.css?v=8" />
+  <link rel="stylesheet" href="./css/modules.css?v=8" />
+  <link rel="stylesheet" href="./css/responsive.css?v=8" />
 </head>
 <body>
   <div class="app-shell">
@@ -176,6 +181,16 @@
         </div>
       </nav>
 
+      <!-- TÙY CHỈNH NHANH TRÊN ĐIỆN THOẠI (HIỆN TRONG MENU NGĂN KÉO MOBILE) -->
+      <div class="sidebar-mobile-tools" aria-label="Tùy chỉnh nhanh trên điện thoại">
+        <button type="button" class="btn btn-secondary btn-sm" id="mobile-tts-speed-btn">
+          <span id="mobile-tts-speed-label">Tốc độ: 1.0x</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="mobile-tone-color-btn">
+          <span id="mobile-tone-color-label">Thanh điệu: Bật</span>
+        </button>
+      </div>
+
       <div class="sidebar-footer">
         <span id="sidebar-footer-range">Bài 2 – 12</span>
         <span class="seal-tag" id="sidebar-footer-level">HSK 1</span>
@@ -255,6 +270,52 @@
         </div>
       </main>
     </div>
+
+    <!-- THANH ĐIỀU HƯỚNG ĐÁY DÀNH RIÊNG CHO ĐIỆN THOẠI (MOBILE BOTTOM TAB BAR) -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Điều hướng nhanh trên điện thoại">
+      <a href="#/dashboard" class="mobile-tab-link is-active" data-route="/dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+          <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+        </svg>
+        <span>Trang chủ</span>
+      </a>
+
+      <a href="#/vocabulary" class="mobile-tab-link" data-route="/vocabulary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Từ vựng</span>
+      </a>
+
+      <a href="#/flashcard" class="mobile-tab-link" data-route="/flashcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="2" y="6" width="16" height="12" rx="2"></rect>
+          <path d="M6 2h14a2 2 0 0 1 2 2v10"></path>
+        </svg>
+        <span>Flashcard</span>
+      </a>
+
+      <a href="#/grammar" class="mobile-tab-link" data-route="/grammar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>Ngữ pháp</span>
+      </a>
+
+      <a href="#/writing" class="mobile-tab-link" data-route="/writing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+        </svg>
+        <span>Luyện viết</span>
+      </a>
+    </nav>
   </div>
 
   <!-- HỘP CHỌN TỰ DO BÀI HỌC (KHÔNG BẮT BUỘC THEO THỨ TỰ; HỖ TRỢ ĐA CẤP KHI MỞ RỘNG) -->
@@ -301,13 +362,13 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Các module JavaScript thuần -->
-  <script src="./js/storage.js?v=6"></script>
-  <script src="./js/audio.js?v=6"></script>
-  <script src="./js/router.js?v=6"></script>
-  <script src="./js/vocabulary.js?v=6"></script>
-  <script src="./js/flashcard.js?v=6"></script>
-  <script src="./js/grammar.js?v=6"></script>
-  <script src="./js/writing.js?v=6"></script>
-  <script src="./js/main.js?v=6"></script>
+  <script src="./js/storage.js?v=8"></script>
+  <script src="./js/audio.js?v=8"></script>
+  <script src="./js/router.js?v=8"></script>
+  <script src="./js/vocabulary.js?v=8"></script>
+  <script src="./js/flashcard.js?v=8"></script>
+  <script src="./js/grammar.js?v=8"></script>
+  <script src="./js/writing.js?v=8"></script>
+  <script src="./js/main.js?v=8"></script>
 </body>
 </html>

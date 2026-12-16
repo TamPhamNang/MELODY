@@ -751,18 +751,20 @@
         </div>
 
         <div class="writing-layout">
-          <aside class="book-card" style="padding: var(--space-4); display:flex; flex-direction:column; gap:var(--space-3);">
-            <select id="wr-lesson-select" class="select-control" aria-label="Chọn bài học luyện viết">
-              <option value="ALL" ${state.lesson === "ALL" ? "selected" : ""}>Tất cả ${HSKHub.state.lessons.length} bài</option>
-              ${HSKHub.state.lessons
-                .map(
-                  (l) =>
-                    `<option value="${l.id}" ${state.lesson === l.id ? "selected" : ""}>Bài ${l.number}: ${escapeHtml(l.titleZh)}</option>`
-                )
-                .join("")}
-            </select>
+          <aside class="book-card writing-sidebar-card" style="padding: var(--space-4); display:flex; flex-direction:column; gap:var(--space-3);">
+            <div class="writing-filter-row" style="display:flex; flex-direction:column; gap:var(--space-2);">
+              <select id="wr-lesson-select" class="select-control" aria-label="Chọn bài học luyện viết">
+                <option value="ALL" ${state.lesson === "ALL" ? "selected" : ""}>Tất cả ${HSKHub.state.lessons.length} bài</option>
+                ${HSKHub.state.lessons
+                  .map(
+                    (l) =>
+                      `<option value="${l.id}" ${state.lesson === l.id ? "selected" : ""}>Bài ${l.number}: ${escapeHtml(l.titleZh)}</option>`
+                  )
+                  .join("")}
+              </select>
 
-            <input type="search" id="wr-search-input" class="input-control" placeholder="Tìm nhanh từ cần viết..." aria-label="Tìm từ luyện viết" />
+              <input type="search" id="wr-search-input" class="input-control" placeholder="Tìm nhanh từ cần viết..." aria-label="Tìm từ luyện viết" />
+            </div>
 
             <div class="writing-word-list" id="wr-word-list" role="listbox" aria-label="Danh sách từ vựng luyện viết"></div>
           </aside>
@@ -815,12 +817,20 @@
           if (found) selectWord(found, true);
         });
       });
+      const activeChip = wordListEl.querySelector(".writing-word-item.is-selected");
+      if (activeChip && typeof activeChip.scrollIntoView === "function" && window.innerWidth <= 960) {
+        activeChip.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      }
     }
 
     function computeRowBoxSize(charCount) {
       const vw = Math.min(window.innerWidth || 375, 1100);
-      if (vw <= 480) {
-        return charCount === 1 ? 236 : charCount === 2 ? 150 : 136;
+      const stageInner = stageEl && stageEl.clientWidth ? stageEl.clientWidth - 32 : vw - 56;
+      const avail = Math.max(250, stageInner);
+      if (vw <= 560) {
+        if (charCount === 1) return Math.min(248, avail - 8);
+        if (charCount === 2) return Math.max(118, Math.min(156, Math.floor((avail - 20) / 2)));
+        return Math.max(100, Math.min(132, Math.floor((avail - 28) / Math.min(charCount, 3))));
       }
       return charCount === 1 ? 260 : charCount <= 3 ? 196 : 164;
     }
@@ -960,13 +970,13 @@
           </div>
         </div>
 
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+        <div class="writing-nav-footer" style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
           <button type="button" class="btn btn-secondary btn-sm" id="wr-prev-word" ${idxInList <= 0 ? "disabled" : ""}>← Từ trước</button>
           <div style="display:flex; align-items:center; gap:0.5rem;">
             <span style="font-size:0.84rem; color:var(--text-muted);">Từ ${idxInList >= 0 ? idxInList + 1 : 1} / ${state.filteredWords.length}</span>
-            <button type="button" class="btn btn-bronze btn-sm" id="wr-random-word" title="Chọn ngẫu nhiên 1 từ bất kỳ để luyện viết">Từ ngẫu nhiên</button>
+            <button type="button" class="btn btn-bronze btn-sm" id="wr-random-word" title="Chọn ngẫu nhiên 1 từ bất kỳ để luyện viết">Ngẫu nhiên</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="wr-next-word" ${idxInList >= state.filteredWords.length - 1 ? "disabled" : ""}>Từ tiếp theo →</button>
+          <button type="button" class="btn btn-primary btn-sm" id="wr-next-word" ${idxInList >= state.filteredWords.length - 1 ? "disabled" : ""}>Từ tiếp →</button>
         </div>
       `;
 
@@ -976,9 +986,10 @@
       const indicesToRender =
         state.layoutMode === "single_focus" ? [state.activeCharIndex] : state.chars.map((_, i) => i);
 
+      const stageAvail = stageEl && stageEl.clientWidth ? stageEl.clientWidth - 32 : (window.innerWidth || 375) - 64;
       const boxSize =
         state.layoutMode === "single_focus"
-          ? Math.min(300, Math.max(232, (window.innerWidth || 375) - 76))
+          ? Math.min(300, Math.max(216, stageAvail - 8))
           : computeRowBoxSize(state.chars.length);
 
       const redrawCallbacks = {};
