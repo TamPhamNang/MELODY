@@ -1,0 +1,1019 @@
+{
+  "version": "1.0.0",
+  "note": "Bài tập trích xuất trực tiếp từ các trang luyện tập trong file PDF gốc (Bài 2 – Bài 4), bao gồm đủ các dạng: matching, multiple_choice, fill_blank, sentence_order, translation.",
+  "items": [
+    {
+      "id": "L02_E01",
+      "lessonId": "L02",
+      "grammarId": "L02_G01",
+      "type": "matching",
+      "titleVi": "Nối lời chào và câu đáp phù hợp",
+      "promptVi": "Hãy nối mỗi câu ở cột A với câu trả lời phù hợp nhất ở cột B (Bài 2 – Trang 4):",
+      "pairs": [
+        {
+          "left": "小姐，你好",
+          "leftPinyin": "Xiǎojiě, nǐ hǎo",
+          "right": "你好",
+          "rightPinyin": "Nǐ hǎo"
+        },
+        {
+          "left": "你好，你是阮先生吗？",
+          "leftPinyin": "Nǐ hǎo, nǐ shì Ruǎn xiānsheng ma?",
+          "right": "是的",
+          "rightPinyin": "Shì de"
+        },
+        {
+          "left": "谢谢老师",
+          "leftPinyin": "Xièxie lǎoshī",
+          "right": "不客气",
+          "rightPinyin": "Bù kèqi"
+        }
+      ],
+      "explanationVi": "Chào 你好 đáp lại 你好; câu hỏi 是...吗 đáp 是的; lời cảm ơn 谢谢 đáp 不客气.",
+      "source": "pdf_original",
+      "pdfPage": 4
+    },
+    {
+      "id": "L02_E02",
+      "lessonId": "L02",
+      "grammarId": "L02_G02",
+      "type": "matching",
+      "titleVi": "Nhận diện quốc gia và quốc tịch",
+      "promptVi": "Nối câu giới thiệu tiếng Trung với biểu tượng quốc gia tương ứng (Bài 2 – Trang 7):",
+      "pairs": [
+        {
+          "left": "你好，我是李明华，我是中国人。",
+          "leftPinyin": "Nǐ hǎo, wǒ shì Lǐ Mínghuá, wǒ shì Zhōngguó rén.",
+          "right": "Trung Quốc (Vạn Lý Trường Thành)",
+          "rightPinyin": "Zhōngguó"
+        },
+        {
+          "left": "是的，我姓阮，我是越南人。",
+          "leftPinyin": "Shì de, wǒ xìng Ruǎn, wǒ shì Yuènán rén.",
+          "right": "Việt Nam (Phở Việt Nam)",
+          "rightPinyin": "Yuènán"
+        },
+        {
+          "left": "欢迎你们来日本。",
+          "leftPinyin": "Huānyíng nǐmen lái Rìběn.",
+          "right": "Nhật Bản (Trang phục Kimono)",
+          "rightPinyin": "Rìběn"
+        }
+      ],
+      "explanationVi": "中国人 = Người Trung Quốc; 越南人 = Người Việt Nam; 日本 = Nhật Bản.",
+      "source": "pdf_original",
+      "pdfPage": 7
+    },
+    {
+      "id": "L02_E03",
+      "lessonId": "L02",
+      "grammarId": "L02_G03",
+      "type": "matching",
+      "titleVi": "Hỏi – Đáp với câu hỏi chính phản V 不 V",
+      "promptVi": "Nối câu hỏi chính phản bên trái với câu trả lời tương ứng bên phải (Bài 2 – Trang 10):",
+      "pairs": [
+        {
+          "left": "王先生，你要不要喝咖啡？",
+          "leftPinyin": "Wáng xiānsheng, nǐ yào bú yào hē kāfēi?",
+          "right": "我要喝咖啡。",
+          "rightPinyin": "Wǒ yào hē kāfēi."
+        },
+        {
+          "left": "这是不是乌龙茶？",
+          "leftPinyin": "Zhè shì bú shì wūlóngchá?",
+          "right": "这不是乌龙茶。",
+          "rightPinyin": "Zhè bú shì wūlóngchá."
+        },
+        {
+          "left": "越南人喜欢不喜欢喝茶？",
+          "leftPinyin": "Yuènán rén xǐhuan bù xǐhuan hē chá?",
+          "right": "越南人喜欢喝茶。",
+          "rightPinyin": "Yuènán rén xǐhuan hē chá."
+        }
+      ],
+      "explanationVi": "Câu hỏi dùng động từ nào ở dạng V 不 V (要不要 / 是不是 / 喜欢不喜欢) thì câu trả lời dùng lại chính động từ đó.",
+      "source": "pdf_original",
+      "pdfPage": 10
+    },
+    {
+      "id": "L03_E01",
+      "lessonId": "L03",
+      "grammarId": "L03_G01",
+      "type": "fill_blank",
+      "titleVi": "Chọn lượng từ đúng (个, 张, 片, 本, 两)",
+      "promptVi": "Điền lượng từ hoặc số từ thích hợp vào chỗ trống theo bảng lượng từ Bài 3 (Trang 4 & 10):",
+      "questions": [
+        {
+          "id": "L03_E01_Q1",
+          "sentence": "这 ___ 照片很好看。",
+          "options": [
+            "张",
+            "本",
+            "个"
+          ],
+          "answer": "张",
+          "meaningVi": "Bức ảnh này rất đẹp (照片 là vật phẳng hoàn chỉnh → dùng 张)."
+        },
+        {
+          "id": "L03_E01_Q2",
+          "sentence": "我哥哥有五 ___ 书。",
+          "options": [
+            "个",
+            "本",
+            "片"
+          ],
+          "answer": "本",
+          "meaningVi": "Anh trai tôi có 5 cuốn sách (sách vở đóng quyển → dùng 本)."
+        },
+        {
+          "id": "L03_E01_Q3",
+          "sentence": "我家有五个人。我有 ___ 个妹妹。",
+          "options": [
+            "二",
+            "两",
+            "几"
+          ],
+          "answer": "两",
+          "meaningVi": "Số 2 đứng trước lượng từ 个 bắt buộc dùng 两, không dùng 二."
+        }
+      ],
+      "explanationVi": "Ghi nhớ: 个 (người/vật chung), 张 (ảnh/giấy phẳng), 片 (mảnh/lát), 本 (sách/vở), 两 + lượng từ.",
+      "source": "pdf_original",
+      "pdfPage": 4
+    },
+    {
+      "id": "L03_E02",
+      "lessonId": "L03",
+      "grammarId": "L03_G02",
+      "type": "translation",
+      "titleVi": "Gộp câu sử dụng phó từ 都",
+      "promptVi": "Viết lại câu gộp chung chủ ngữ và dùng phó từ 都 (Bài 3 – Trang 5): '我爸爸喜欢喝茶。我妈妈喜欢喝茶。'",
+      "sourceSentence": "我爸爸喜欢喝茶。我妈妈喜欢喝茶。",
+      "hintVi": "Gợi ý: Bố tôi và mẹ tôi (hoặc Người nhà tôi / Họ) đều thích uống trà.",
+      "acceptedAnswers": [
+        "我爸爸和妈妈都喜欢喝茶。",
+        "我爸爸和我妈妈都喜欢喝茶。",
+        "我爸爸、妈妈都喜欢喝茶。",
+        "他们都喜欢喝茶。"
+      ],
+      "pinyin": "Wǒ bàba hé māma dōu xǐhuan hē chá.",
+      "meaningVi": "Bố và mẹ tôi đều thích uống trà.",
+      "explanationVi": "Gộp hai chủ ngữ có cùng vị ngữ '喜欢喝茶' và đặt phó từ '都' ngay trước động từ '喜欢'.",
+      "source": "pdf_original",
+      "pdfPage": 5
+    },
+    {
+      "id": "L03_E03",
+      "lessonId": "L03",
+      "grammarId": "L03_G03",
+      "type": "sentence_order",
+      "titleVi": "Sắp xếp cụm danh từ cấp độ 4 với 的 và 这",
+      "promptVi": "Sắp xếp các từ sau để dịch cụm 'Cuốn sách này của anh trai tôi' (Bài 3 – Trang 9):",
+      "tokens": [
+        "这本书",
+        "我哥哥",
+        "的"
+      ],
+      "acceptedAnswers": [
+        "我哥哥的这本书"
+      ],
+      "pinyin": "wǒ gēge de zhè běn shū",
+      "meaningVi": "cuốn sách này của anh trai tôi",
+      "explanationVi": "Theo quy tắc Cấp 4 trong bài: Chủ sở hữu + 的 đứng trước 这/那 + Lượng từ + Danh từ.",
+      "source": "pdf_original",
+      "pdfPage": 9
+    },
+    {
+      "id": "L04_E01",
+      "lessonId": "L04",
+      "grammarId": "L04_G01",
+      "type": "translation",
+      "titleVi": "Dịch câu có trạng ngữ thời gian",
+      "promptVi": "Dịch câu sau sang tiếng Trung đúng vị trí từ chỉ thời gian (Bài 4 – Trang 4): 'Người Việt Nam thường uống trà vào buổi sáng.'",
+      "sourceSentence": "Người Việt Nam thường uống trà vào buổi sáng.",
+      "hintVi": "Gợi ý: Chủ ngữ (越南人) + Thời gian (早上) + thường (常) + uống trà (喝茶).",
+      "acceptedAnswers": [
+        "越南人早上常喝茶。",
+        "早上越南人常喝茶。"
+      ],
+      "pinyin": "Yuènán rén zǎoshang cháng hē chá.",
+      "meaningVi": "Người Việt Nam thường uống trà vào buổi sáng.",
+      "explanationVi": "Từ chỉ thời gian 早上 phải đặt trước phó từ 常 và động từ 喝茶, không đặt ở cuối câu.",
+      "source": "pdf_original",
+      "pdfPage": 4
+    },
+    {
+      "id": "L04_E02",
+      "lessonId": "L04",
+      "grammarId": "L04_G04",
+      "type": "matching",
+      "titleVi": "Ghép câu nêu cảm nhận với 觉得",
+      "promptVi": "Nối vế đầu có 觉得 với tính từ nhận xét hợp nghĩa nhất theo ngữ cảnh (Bài 4 – Trang 9):",
+      "pairs": [
+        {
+          "left": "他觉得王小姐",
+          "leftPinyin": "Tā juéde Wáng xiǎojiě",
+          "right": "很好看",
+          "rightPinyin": "hěn hǎokàn"
+        },
+        {
+          "left": "我觉得中文",
+          "leftPinyin": "Wǒ juéde Zhōngwén",
+          "right": "好难",
+          "rightPinyin": "hǎo nán"
+        },
+        {
+          "left": "我们都觉得美国电影",
+          "leftPinyin": "Wǒmen dōu juéde Měiguó diànyǐng",
+          "right": "不好看",
+          "rightPinyin": "bù hǎokàn"
+        },
+        {
+          "left": "爸爸觉得中国菜",
+          "leftPinyin": "Bàba juéde Zhōngguó cài",
+          "right": "很好吃",
+          "rightPinyin": "hěn hǎochī"
+        },
+        {
+          "left": "越南人觉得咖啡",
+          "leftPinyin": "Yuènán rén juéde kāfēi",
+          "right": "好喝",
+          "rightPinyin": "hǎohē"
+        }
+      ],
+      "explanationVi": "好吃 dùng cho món ăn (中国菜), 好喝 dùng cho đồ uống (咖啡), 好难 (rất khó) dùng cho ngôn ngữ (中文), 好看/不好看 dùng cho người hoặc phim ảnh.",
+      "source": "pdf_original",
+      "pdfPage": 9
+    },
+    {
+      "id": "L04_E03",
+      "lessonId": "L04",
+      "grammarId": "L04_G02",
+      "type": "multiple_choice",
+      "titleVi": "Chọn hướng di chuyển 去 hay 来 theo tình huống",
+      "promptVi": "Tình huống (Bài 4 – Trang 10): Về nhà thấy con trai đã nằm trong phòng khách xem phim, bố ở nhà mới hỏi: 'Ai tới đón con? — Anh trai tới đón con.' Chọn cách dịch đúng:",
+      "options": [
+        "谁来接你？— 哥哥来接我。",
+        "谁去接你？— 哥哥去接我。",
+        "谁来接我？— 哥哥去接你。"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Vì cả hai bố con đang ở nhà (điểm đích hướng về phía người nói), nên dùng động từ xu hướng 来 (lái): 谁来接你？— 哥哥来接我。",
+      "source": "pdf_original",
+      "pdfPage": 10
+    },
+    {
+      "id": "L04_E04",
+      "lessonId": "L04",
+      "grammarId": "L04_G03",
+      "type": "sentence_order",
+      "titleVi": "Sắp xếp câu rủ rê cuối tuần với 一起 và 吧",
+      "promptVi": "Tình huống (Bài 4 – Trang 10): Cuối tuần cả nhà rảnh, mẹ rủ 'Cuối tuần này nhà mình cùng đi bơi đi.' Hãy sắp xếp các từ sau:",
+      "tokens": [
+        "周末",
+        "我们",
+        "一起",
+        "去",
+        "游泳",
+        "吧"
+      ],
+      "acceptedAnswers": [
+        "周末我们一起去游泳吧。",
+        "我们周末一起去游泳吧。"
+      ],
+      "pinyin": "Zhōumò wǒmen yīqǐ qù yóuyǒng ba.",
+      "meaningVi": "Cuối tuần chúng mình cùng đi bơi đi.",
+      "explanationVi": "Trật tự: Thời gian (周末) + Chủ ngữ (我们) + 一起 + 去 + Động từ (游泳) + Trợ từ gợi ý (吧).",
+      "source": "pdf_original",
+      "pdfPage": 10
+    },
+    {
+      "id": "L05_E01",
+      "lessonId": "L05",
+      "grammarId": "L05_G03",
+      "type": "fill_blank",
+      "titleVi": "Câu hỏi lựa chọn với 还是 và từ nghi vấn Bài 5",
+      "promptVi": "Chọn từ thích hợp điền vào chỗ trống (Bài 5 – Trang 6 & 7):",
+      "questions": [
+        {
+          "id": "L05_E01_Q1",
+          "sentence": "请问你要买包子 ___ 面包？",
+          "options": [
+            "还是",
+            "和",
+            "吗"
+          ],
+          "answer": "还是",
+          "meaningVi": "Xin hỏi bạn muốn mua bánh bao hay là bánh mì?"
+        },
+        {
+          "id": "L05_E01_Q2",
+          "sentence": "你的手机很好，___ 要买新的？",
+          "options": [
+            "什么",
+            "为什么",
+            "多少"
+          ],
+          "answer": "为什么",
+          "meaningVi": "Điện thoại của bạn rất tốt, tại sao lại muốn mua cái mới?"
+        },
+        {
+          "id": "L05_E01_Q3",
+          "sentence": "你想买 ___ 种手机？",
+          "options": [
+            "哪",
+            "那",
+            "谁"
+          ],
+          "answer": "哪",
+          "meaningVi": "Bạn muốn mua loại điện thoại nào?"
+        }
+      ],
+      "explanationVi": "还是 dùng trong câu hỏi lựa chọn A hay B; 为什么 hỏi lý do; 哪 + lượng từ 种 hỏi loại nào.",
+      "source": "pdf_original",
+      "pdfPage": 6
+    },
+    {
+      "id": "L05_E02",
+      "lessonId": "L05",
+      "grammarId": "L05_G04",
+      "type": "matching",
+      "titleVi": "Rút gọn câu bằng cấu trúc chữ 的",
+      "promptVi": "Nối câu gốc bên trái với câu rút gọn dùng 的 tương ứng bên phải (Bài 5 – Trang 9):",
+      "pairs": [
+        {
+          "left": "奶茶，我要小的一杯奶茶。",
+          "leftPinyin": "Nǎichá, wǒ yào xiǎo de yì bēi nǎichá.",
+          "right": "奶茶，我要小的。",
+          "rightPinyin": "Nǎichá, wǒ yào xiǎo de."
+        },
+        {
+          "left": "房子很贵，我不买大的房子。",
+          "leftPinyin": "Fángzi hěn guì, wǒ bù mǎi dà de fángzi.",
+          "right": "房子很贵，我不买大的。",
+          "rightPinyin": "Fángzi hěn guì, wǒ bù mǎi dà de."
+        },
+        {
+          "left": "越南的牛肉面很大，我想吃越南的牛肉面。",
+          "leftPinyin": "Yuènán de niúròu miàn hěn dà...",
+          "right": "越南的牛肉面很大，我想吃越南的。",
+          "rightPinyin": "...wǒ xiǎng chī Yuènán de."
+        },
+        {
+          "left": "这杯咖啡不热，我要热的咖啡。",
+          "leftPinyin": "Zhè bēi kāfēi bú rè, wǒ yào rè de kāfēi.",
+          "right": "这杯咖啡不热，我要热的。",
+          "rightPinyin": "Zhè bēi kāfēi bú rè, wǒ yào rè de."
+        }
+      ],
+      "explanationVi": "Khi danh từ đã xuất hiện ở vế đầu, vế sau chỉ cần giữ 'Định ngữ + 的'.",
+      "source": "pdf_original",
+      "pdfPage": 9
+    },
+    {
+      "id": "L05_E03",
+      "lessonId": "L05",
+      "grammarId": "L05_G02",
+      "type": "multiple_choice",
+      "titleVi": "Tính tổng tiền gọi đồ ăn thức uống (Mini game)",
+      "promptVi": "Theo hội thoại mẫu Mini game (Bài 5 – Trang 11): '老板：奶茶 25，三个三明治 45，一共 ___。' Chọn đáp án viết đúng cả số tiền và chữ Hán:",
+      "options": [
+        "70块",
+        "70快",
+        "60块"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "25 + 45 = 70, đơn vị tiền tệ viết là 块 (kuài), không phải 快 (nhanh).",
+      "source": "pdf_original",
+      "pdfPage": 11
+    },
+    {
+      "id": "L06_E01",
+      "lessonId": "L06",
+      "grammarId": "L06_G01",
+      "type": "multiple_choice",
+      "titleVi": "Trả lời câu hỏi sử dụng 有一点",
+      "promptVi": "Chọn câu trả lời dùng 有一点 đúng ngữ pháp cho câu hỏi (Bài 6 – Trang 5): '臭豆腐，是不是很臭？'",
+      "options": [
+        "不是，臭豆腐有一点臭，可是很好吃。",
+        "不是，臭豆腐臭有一点。",
+        "臭豆腐有一点好吃。"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "有一点 đứng trước tính từ (有一点臭) để giảm nhẹ mức độ nhận xét.",
+      "source": "pdf_original",
+      "pdfPage": 5
+    },
+    {
+      "id": "L06_E02",
+      "lessonId": "L06",
+      "grammarId": "L06_G02",
+      "type": "sentence_order",
+      "titleVi": "Sắp xếp câu phủ định với phó từ 最",
+      "promptVi": "Sắp xếp các từ sau thành câu đúng (Bài 6 – Trang 6, câu 1):",
+      "tokens": [
+        "我",
+        "不",
+        "最",
+        "吃",
+        "喜欢",
+        "肉"
+      ],
+      "acceptedAnswers": [
+        "我最不喜欢吃肉。"
+      ],
+      "pinyin": "Wǒ zuì bù xǐhuan chī ròu.",
+      "meaningVi": "Tôi không thích ăn thịt nhất.",
+      "explanationVi": "Phó từ 最 đứng trước cụm phủ định tâm lý 不喜欢: 最不喜欢吃肉.",
+      "source": "pdf_original",
+      "pdfPage": 6
+    },
+    {
+      "id": "L06_E03",
+      "lessonId": "L06",
+      "grammarId": "L06_G03",
+      "type": "translation",
+      "titleVi": "Dịch câu có bổ ngữ trình độ 得",
+      "promptVi": "Dịch câu sau sang tiếng Trung dùng cấu trúc V + 得 + Adj (Bài 6 – Trang 7): 'Cô ấy nói tiếng Trung rất tốt.'",
+      "sourceSentence": "Cô ấy nói tiếng Trung rất tốt.",
+      "hintVi": "Gợi ý: Lặp lại động từ 说 (说中文说得...) hoặc đảo 中文 lên trước.",
+      "acceptedAnswers": [
+        "她说中文说得很好。",
+        "中文她说得很好。",
+        "中文，她说得很好。"
+      ],
+      "pinyin": "Tā shuō Zhōngwén shuō de hěn hǎo.",
+      "meaningVi": "Cô ấy nói tiếng Trung rất tốt.",
+      "explanationVi": "Khi động từ 说 có tân ngữ 中文, lặp lại động từ trước 得: 说中文说得很好.",
+      "source": "pdf_original",
+      "pdfPage": 7
+    },
+    {
+      "id": "L06_E04",
+      "lessonId": "L06",
+      "grammarId": "L06_G05",
+      "type": "fill_blank",
+      "titleVi": "Phân biệt 会 và 知道",
+      "promptVi": "Chọn 会 hoặc 知道 phù hợp với ngữ cảnh từng câu (Bài 6 – Trang 11 & 12):",
+      "questions": [
+        {
+          "id": "L06_E04_Q1",
+          "sentence": "他哥哥 ___ 踢足球。",
+          "options": [
+            "会",
+            "知道"
+          ],
+          "answer": "会",
+          "meaningVi": "Đá bóng là kỹ năng vận động học được → dùng 会."
+        },
+        {
+          "id": "L06_E04_Q2",
+          "sentence": "他妈妈不 ___ 怎么做甜点。",
+          "options": [
+            "会",
+            "知道"
+          ],
+          "answer": "知道",
+          "meaningVi": "Trước cụm nghi vấn '怎么做' (làm như thế nào) → dùng 知道."
+        },
+        {
+          "id": "L06_E04_Q3",
+          "sentence": "我的家人都不会打棒球，也不知道棒球是什么。Câu này chữ ___ đứng trước '打棒球'.",
+          "options": [
+            "会",
+            "知道"
+          ],
+          "answer": "会",
+          "meaningVi": "不会打棒球 (không biết chơi bóng chày) vs 不知道棒球是什么 (không biết bóng chày là gì)."
+        }
+      ],
+      "explanationVi": "会 + kỹ năng; 知道 + thông tin / mệnh đề nghi vấn.",
+      "source": "pdf_original",
+      "pdfPage": 12
+    },
+    {
+      "id": "L07_E01",
+      "lessonId": "L07",
+      "grammarId": "L07_G01",
+      "type": "matching",
+      "titleVi": "Phân biệt cụm phương vị từ có 的 và không có 的",
+      "promptVi": "Nối cụm danh từ ở cột A với nghĩa tiếng Việt chính xác ở cột B (Bài 7 – Trang 5):",
+      "pairs": [
+        {
+          "left": "学校的前面",
+          "leftPinyin": "xuéxiào de qiánmiàn",
+          "right": "Phía trước của trường học",
+          "rightPinyin": ""
+        },
+        {
+          "left": "后面的房子",
+          "leftPinyin": "hòumiàn de fángzi",
+          "right": "Căn nhà ở phía sau",
+          "rightPinyin": ""
+        },
+        {
+          "left": "学校附近",
+          "leftPinyin": "xuéxiào fùjìn",
+          "right": "Gần trường học / Vùng lân cận trường",
+          "rightPinyin": ""
+        },
+        {
+          "left": "前面的咖啡厅",
+          "leftPinyin": "qiánmiàn de kāfēitīng",
+          "right": "Quán cà phê ở phía trước",
+          "rightPinyin": ""
+        },
+        {
+          "left": "附近的牛肉面店",
+          "leftPinyin": "fùjìn de niúròu miàndiàn",
+          "right": "Quán mỳ bò ở gần đây",
+          "rightPinyin": ""
+        }
+      ],
+      "explanationVi": "Danh từ đứng SAU chữ 的 là danh từ trung tâm (学校的前面 = phía trước của trường; 前面的咖啡厅 = quán cà phê ở phía trước).",
+      "source": "pdf_original",
+      "pdfPage": 5
+    },
+    {
+      "id": "L07_E02",
+      "lessonId": "L07",
+      "grammarId": "L07_G03",
+      "type": "multiple_choice",
+      "titleVi": "Hoàn thành hội thoại với 不是 + 很 + Adj",
+      "promptVi": "Hội thoại (Bài 7 – Trang 11): 'A: 听说越南面包很贵？ — B: ___' Chọn câu trả lời tự nhiên đúng cấu trúc bài học:",
+      "options": [
+        "不是，越南面包不是很贵，很便宜。",
+        "不是，越南面包很不是贵。",
+        "越南面包不有贵。"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Cấu trúc phủ định giảm nhẹ: 不是很 + Tính từ (不是很贵 = không đắt lắm).",
+      "source": "pdf_original",
+      "pdfPage": 11
+    },
+    {
+      "id": "L07_E03",
+      "lessonId": "L07",
+      "grammarId": "L06_G04",
+      "type": "translation",
+      "titleVi": "Dịch câu với 到 + Địa điểm + 去 + V",
+      "promptVi": "Dịch câu trả lời sang tiếng Trung (Bài 7 – Trang 12, câu 3): 'Con đi đến nhà bạn ăn tối.'",
+      "sourceSentence": "Con đi đến nhà bạn ăn tối.",
+      "hintVi": "Gợi ý: 我 + 到 + 朋友家 + 去 + 吃晚饭。",
+      "acceptedAnswers": [
+        "我到朋友家去吃晚饭。",
+        "我去朋友家吃晚饭。"
+      ],
+      "pinyin": "Wǒ dào péngyou jiā qù chī wǎnfàn.",
+      "meaningVi": "Con đi đến nhà bạn ăn tối.",
+      "explanationVi": "Từ vị trí hiện tại rời đi tới nhà bạn nên dùng 到朋友家去吃晚饭.",
+      "source": "pdf_original",
+      "pdfPage": 12
+    },
+    {
+      "id": "L08_E01",
+      "lessonId": "L08",
+      "grammarId": "L08_G01",
+      "type": "sentence_order",
+      "titleVi": "Sắp xếp câu có Thời gian và Địa điểm",
+      "promptVi": "Sắp xếp các từ sau thành câu hoàn chỉnh (Bài 8 – Trang 4, câu 1):",
+      "tokens": [
+        "我",
+        "在",
+        "家",
+        "早上",
+        "电影",
+        "看"
+      ],
+      "acceptedAnswers": [
+        "我早上在家看电影。",
+        "早上我在家看电影。"
+      ],
+      "pinyin": "Wǒ zǎoshang zài jiā kàn diànyǐng.",
+      "meaningVi": "Buổi sáng tôi xem phim ở nhà.",
+      "explanationVi": "Trật tự chuẩn: Chủ ngữ (我) + Thời gian (早上) + Địa điểm (在家) + Hành động (看电影).",
+      "source": "pdf_original",
+      "pdfPage": 4
+    },
+    {
+      "id": "L08_E02",
+      "lessonId": "L08",
+      "grammarId": "L08_G03",
+      "type": "matching",
+      "titleVi": "Ghép câu tiếp diễn với 在 + V",
+      "promptVi": "Nối vế câu bên A với vế tiếp theo hợp lý bên B (Bài 8 – Trang 11):",
+      "pairs": [
+        {
+          "left": "我妈妈在家里，",
+          "leftPinyin": "Wǒ māma zài jiālǐ,",
+          "right": "她在看中国电影。",
+          "rightPinyin": "tā zài kàn Zhōngguó diànyǐng."
+        },
+        {
+          "left": "他不是在跟朋友看比赛，",
+          "leftPinyin": "Tā bú shì zài gēn péngyou kàn bǐsài,",
+          "right": "他是在外面运动。",
+          "rightPinyin": "tā shì zài wàimiàn yùndòng."
+        },
+        {
+          "left": "看！爸爸在",
+          "leftPinyin": "Kàn! Bàba zài",
+          "right": "游泳。",
+          "rightPinyin": "yóuyǒng."
+        },
+        {
+          "left": "不能去，我在上",
+          "leftPinyin": "Bù néng qù, wǒ zài shàng",
+          "right": "书法课，不能去。",
+          "rightPinyin": "shūfǎ kè, bù néng qù."
+        },
+        {
+          "left": "你们在喝什么？",
+          "leftPinyin": "Nǐmen zài hē shénme?",
+          "right": "我们在喝奶茶！",
+          "rightPinyin": "Wǒmen zài hē nǎichá!"
+        }
+      ],
+      "explanationVi": "在 + V biểu thị hành động đang diễn ra (在看, 在游泳, 在上书法课, 在喝奶茶).",
+      "source": "pdf_original",
+      "pdfPage": 11
+    },
+    {
+      "id": "L08_E03",
+      "lessonId": "L08",
+      "grammarId": "L08_G04",
+      "type": "sentence_order",
+      "titleVi": "Sắp xếp câu với 每天, 从...到... và 都",
+      "promptVi": "Sắp xếp các cụm từ sau thành câu đúng (Bài 8 – Trang 12, câu 1):",
+      "tokens": [
+        "都",
+        "我",
+        "从八点到十点",
+        "每天",
+        "上课",
+        "在学校"
+      ],
+      "acceptedAnswers": [
+        "我每天从八点到十点都在学校上课。",
+        "每天我从八点到十点都在学校上课。"
+      ],
+      "pinyin": "Wǒ měitiān cóng bā diǎn dào shí diǎn dōu zài xuéxiào shàngkè.",
+      "meaningVi": "Mỗi ngày từ 8 giờ đến 10 giờ tôi đều học ở trường.",
+      "explanationVi": "Chủ ngữ (我) + Thời gian lớn (每天) + Khoảng giờ (从八点到十点) + 都 + Địa điểm (在学校) + Động từ (上课).",
+      "source": "pdf_original",
+      "pdfPage": 12
+    },
+    {
+      "id": "L09_E01",
+      "lessonId": "L09",
+      "grammarId": "L09_G01",
+      "type": "sentence_order",
+      "titleVi": "Sắp xếp câu với giới từ 跟",
+      "promptVi": "Sắp xếp các từ sau thành câu hoàn chỉnh (Bài 9 – Trang 4, câu 1):",
+      "tokens": [
+        "去",
+        "我",
+        "跟",
+        "今天",
+        "爸爸",
+        "游泳"
+      ],
+      "acceptedAnswers": [
+        "我今天跟爸爸去游泳。",
+        "今天我跟爸爸去游泳。"
+      ],
+      "pinyin": "Wǒ jīntiān gēn bàba qù yóuyǒng.",
+      "meaningVi": "Hôm nay tôi cùng bố đi bơi.",
+      "explanationVi": "Chủ ngữ (我) + Thời gian (今天) + 跟 + Đối tượng (爸爸) + 去 + Động từ (游泳).",
+      "source": "pdf_original",
+      "pdfPage": 4
+    },
+    {
+      "id": "L09_E02",
+      "lessonId": "L09",
+      "grammarId": "L09_G02",
+      "type": "fill_blank",
+      "titleVi": "Điền cụm 怎么 + Động từ phù hợp",
+      "promptVi": "Chọn cụm 怎么 + V thích hợp điền vào hội thoại (Bài 9 – Trang 8):",
+      "questions": [
+        {
+          "id": "L09_E02_Q1",
+          "sentence": "妈妈：你打算 ___ 学校？ — 爸爸：我打算坐公车去。",
+          "options": [
+            "怎么去",
+            "怎么知道",
+            "怎么会"
+          ],
+          "answer": "怎么去",
+          "meaningVi": "Hỏi phương tiện đi đến trường → 怎么去."
+        },
+        {
+          "id": "L09_E02_Q2",
+          "sentence": "老板：你昨天 ___ 我在这里？ — 客人：我听你的哥哥说。",
+          "options": [
+            "怎么回",
+            "怎么知道",
+            "怎么骑"
+          ],
+          "answer": "怎么知道",
+          "meaningVi": "Làm sao bạn biết hôm qua tôi ở đây? → 怎么知道."
+        },
+        {
+          "id": "L09_E02_Q3",
+          "sentence": "A：太晚了，没车了。我们 ___ 家？ — B：我有手机，我叫车。",
+          "options": [
+            "怎么回",
+            "怎么会",
+            "怎么骑"
+          ],
+          "answer": "怎么回",
+          "meaningVi": "Muộn quá hết xe rồi, chúng ta về nhà bằng cách nào? → 怎么回家."
+        }
+      ],
+      "explanationVi": "怎么 + V hỏi cách thức thực hiện hành động (怎么去, 怎么知道, 怎么回家).",
+      "source": "pdf_original",
+      "pdfPage": 8
+    },
+    {
+      "id": "L09_E03",
+      "lessonId": "L09",
+      "grammarId": "L09_G03",
+      "type": "multiple_choice",
+      "titleVi": "Câu so sánh hơn với chữ 比",
+      "promptVi": "Chọn câu so sánh đúng ngữ pháp tiếng Trung (Bài 9 – Trang 14):",
+      "options": [
+        "坐出租车比坐公车贵。",
+        "坐出租车比坐公车很贵。",
+        "坐出租车比坐公车非常贵。"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Trong câu so sánh A 比 B + Adj, không được dùng phó từ chỉ mức độ 很 hoặc 非常 trước tính từ.",
+      "source": "pdf_original",
+      "pdfPage": 14
+    },
+    {
+      "id": "L10_E01",
+      "lessonId": "L10",
+      "grammarId": "L10_G01",
+      "type": "translation",
+      "titleVi": "Dịch câu có khoảng thời gian và 从...到...",
+      "promptVi": "Dịch câu sau sang tiếng Trung (Bài 10 – Trang 6, câu 4): 'Cuối tuần từ 8 giờ sáng tới 6 giờ tối, mình không ở nhà.'",
+      "sourceSentence": "Cuối tuần từ 8 giờ sáng tới 6 giờ tối, mình không ở nhà.",
+      "hintVi": "Gợi ý: 周末 + 从早上八点 + 到晚上六点，我不在家。",
+      "acceptedAnswers": [
+        "周末从早上八点到晚上六点，我不在家。",
+        "周末从早上8点到晚上6点，我不在家。",
+        "周末我从早上八点到晚上六点不在家。"
+      ],
+      "pinyin": "Zhōumò cóng zǎoshang bā diǎn dào wǎnshang liù diǎn, wǒ bú zài jiā.",
+      "meaningVi": "Cuối tuần từ 8 giờ sáng đến 6 giờ tối, tôi không có ở nhà.",
+      "explanationVi": "Kết hợp từ chỉ thời gian lớn (周末) + khoảng giờ (从早上八点到晚上六点) + phủ định vị trí (不在家).",
+      "source": "pdf_original",
+      "pdfPage": 6
+    },
+    {
+      "id": "L10_E02",
+      "lessonId": "L10",
+      "grammarId": "L10_G02",
+      "type": "matching",
+      "titleVi": "Ghép câu hoạt động với 有时候... 有时候...",
+      "promptVi": "Nối chủ ngữ bên cột A với chuỗi hoạt động phù hợp nhất bên cột B (Bài 10 – Trang 12):",
+      "pairs": [
+        {
+          "left": "我妈妈在家里，",
+          "leftPinyin": "Wǒ māma zài jiālǐ,",
+          "right": "有时候自己看书，有时候做一些好吃的甜点。",
+          "rightPinyin": "...zuò yìxiē hǎochī de tiándiǎn."
+        },
+        {
+          "left": "哥哥很喜欢运动，",
+          "leftPinyin": "Gēge hěn xǐhuan yùndòng,",
+          "right": "有时候跟朋友打篮球，有时候去学校游泳。",
+          "rightPinyin": "...dǎ lánqiú, yǒu shíhou qù xuéxiào yóuyǒng."
+        },
+        {
+          "left": "爸爸是老师，",
+          "leftPinyin": "Bàba shì lǎoshī,",
+          "right": "有时候在学校上课，有时候在外面教学。",
+          "rightPinyin": "...zài xuéxiào shàngkè..."
+        },
+        {
+          "left": "我早上",
+          "leftPinyin": "Wǒ zǎoshang",
+          "right": "有时候吃三明治，有时候吃越南面包。",
+          "rightPinyin": "...chī sānmíngzhì, yǒu shíhou chī Yuènán miànbāo."
+        },
+        {
+          "left": "你们常喝什么？",
+          "leftPinyin": "Nǐmen cháng hē shénme?",
+          "right": "有时候喝乌龙茶，有时候喝咖啡。",
+          "rightPinyin": "...hē wūlóngchá, yǒu shíhou hē kāfēi."
+        }
+      ],
+      "explanationVi": "有时候... 有时候... dùng để liệt kê các lựa chọn/thói quen thay đổi theo từng lúc.",
+      "source": "pdf_original",
+      "pdfPage": 12
+    },
+    {
+      "id": "L11_E01",
+      "lessonId": "L11",
+      "grammarId": "L11_G01",
+      "type": "fill_blank",
+      "titleVi": "Thực hành cấu trúc VV看 và tính từ lặp AA的",
+      "promptVi": "Chọn cụm từ đúng điền vào chỗ trống trong các hội thoại Bài 11 (Trang 5 & 7):",
+      "questions": [
+        {
+          "id": "L11_E01_Q1",
+          "sentence": "听说学校对面有一家新的越南餐厅，我想去 ___。",
+          "options": [
+            "吃吃看",
+            "吃看吃",
+            "很吃看"
+          ],
+          "answer": "吃吃看",
+          "meaningVi": "Muốn đến ăn thử xem sao → 吃吃看."
+        },
+        {
+          "id": "L11_E01_Q2",
+          "sentence": "老师要我帮她拿芒果，是 ___、黄色的那一盘。",
+          "options": [
+            "香香的",
+            "很香香",
+            "香的香"
+          ],
+          "answer": "香香的",
+          "meaningVi": "Tính từ đơn lặp lại AA的 (香香的 = thơm thơm), không đi kèm 很."
+        },
+        {
+          "id": "L11_E01_Q3",
+          "sentence": "我不会骑车，可是我想 ___。",
+          "options": [
+            "骑骑看",
+            "骑看",
+            "看看骑"
+          ],
+          "answer": "骑骑看",
+          "meaningVi": "Tôi không biết đi xe nhưng muốn tập đi thử xem sao → 骑骑看."
+        }
+      ],
+      "explanationVi": "VV看 = làm thử xem sao; AA的 = tính từ lặp lại làm nhẹ mức độ.",
+      "source": "pdf_original",
+      "pdfPage": 5
+    },
+    {
+      "id": "L11_E02",
+      "lessonId": "L11",
+      "grammarId": "L11_G03",
+      "type": "matching",
+      "titleVi": "Nối mệnh đề nguyên nhân – kết quả 因为... 所以...",
+      "promptVi": "Nối nguyên nhân bên trái với kết quả hợp lý bên phải để tạo câu 因为... 所以... (Bài 11 – Trang 13):",
+      "pairs": [
+        {
+          "left": "因为今天很热，",
+          "leftPinyin": "Yīnwèi jīntiān hěn rè,",
+          "right": "所以我不想出门。",
+          "rightPinyin": "suǒyǐ wǒ bù xiǎng chūmén."
+        },
+        {
+          "left": "因为下个月就要考试了，",
+          "leftPinyin": "Yīnwèi xià ge yuè jiù yào kǎoshì le,",
+          "right": "所以我要好好学习。",
+          "rightPinyin": "suǒyǐ wǒ yào hǎohǎo xuéxí."
+        },
+        {
+          "left": "因为周末爸爸要回来，",
+          "leftPinyin": "Yīnwèi zhōumò bàba yào huílái,",
+          "right": "所以我们一家人在家吃饭。",
+          "rightPinyin": "suǒyǐ wǒmen yì jiārén zài jiā chīfàn."
+        },
+        {
+          "left": "因为现在水果很便宜，",
+          "leftPinyin": "Yīnwèi xiànzài shuǐguǒ hěn piányi,",
+          "right": "所以我买一些。",
+          "rightPinyin": "suǒyǐ wǒ mǎi yìxiē."
+        },
+        {
+          "left": "因为早课7点开始，",
+          "leftPinyin": "Yīnwèi zǎokè qī diǎn kāishǐ,",
+          "right": "所以吃完早饭就走了。",
+          "rightPinyin": "suǒyǐ chīwán zǎofàn jiù zǒu le."
+        }
+      ],
+      "explanationVi": "因为 nêu nguyên nhân, 所以 dẫn ra kết quả tương ứng.",
+      "source": "pdf_original",
+      "pdfPage": 13
+    },
+    {
+      "id": "L12_E01",
+      "lessonId": "L12",
+      "grammarId": "L12_G01",
+      "type": "sentence_order",
+      "titleVi": "Sắp xếp câu tồn hiện với 有 và hành động",
+      "promptVi": "Sắp xếp các cụm từ sau thành câu đúng (Bài 12 – Trang 7, phần Xếp câu - câu 2):",
+      "tokens": [
+        "有",
+        "照相",
+        "一个小姐",
+        "在大楼前面"
+      ],
+      "acceptedAnswers": [
+        "在大楼前面有一个小姐照相。",
+        "有一个小姐在大楼前面照相。"
+      ],
+      "pinyin": "Yǒu yí ge xiǎojiě zài dàlóu qiánmiàn zhàoxiàng.",
+      "meaningVi": "Có một cô gái đang chụp ảnh ở phía trước tòa nhà lớn.",
+      "explanationVi": "Mẫu câu: 有 + Người không xác định (一个小姐) + 在 + Địa điểm (大楼前面) + Làm gì (照相).",
+      "source": "pdf_original",
+      "pdfPage": 7
+    },
+    {
+      "id": "L12_E02",
+      "lessonId": "L12",
+      "grammarId": "L12_G02",
+      "type": "fill_blank",
+      "titleVi": "Phân biệt 3 âm đọc của chữ 得 (de / dé / děi)",
+      "promptVi": "Chọn cách đọc Pinyin đúng của chữ 得 trong từng câu dưới đây (Bài 12 – Trang 10):",
+      "questions": [
+        {
+          "id": "L12_E02_Q1",
+          "sentence": "他说中文说「得」很好。",
+          "options": [
+            "de (bổ ngữ trình độ)",
+            "dé (đạt được / nhớ)",
+            "děi (phải / bắt buộc)"
+          ],
+          "answer": "de (bổ ngữ trình độ)",
+          "meaningVi": "Đứng giữa động từ 说 và tính từ 很好 → đọc nhẹ 'de'."
+        },
+        {
+          "id": "L12_E02_Q2",
+          "sentence": "我不记「得」了。",
+          "options": [
+            "de (bổ ngữ trình độ)",
+            "dé (đạt được / nhớ)",
+            "děi (phải / bắt buộc)"
+          ],
+          "answer": "dé (đạt được / nhớ)",
+          "meaningVi": "Trong từ 记得 (jìdé - nhớ) → đọc 'dé'."
+        },
+        {
+          "id": "L12_E02_Q3",
+          "sentence": "明天是周末，我「得」去一趟学校。",
+          "options": [
+            "de (bổ ngữ trình độ)",
+            "dé (đạt được / nhớ)",
+            "děi (phải / bắt buộc)"
+          ],
+          "answer": "děi (phải / bắt buộc)",
+          "meaningVi": "Đứng trước động từ 去 mang nghĩa 'phải đi' (= 要) → đọc 'děi'."
+        }
+      ],
+      "explanationVi": "V + 得(de) + Adj; 记得(dé); 得(děi) + V = phải làm gì.",
+      "source": "pdf_original",
+      "pdfPage": 10
+    },
+    {
+      "id": "L12_E03",
+      "lessonId": "L12",
+      "grammarId": "L12_G03",
+      "type": "fill_blank",
+      "titleVi": "Phân biệt 2 nghĩa của 会 (Biết kỹ năng vs Sẽ xảy ra)",
+      "promptVi": "Xác định nghĩa của chữ 会 trong các câu sau (Bài 12 – Trang 12):",
+      "questions": [
+        {
+          "id": "L12_E03_Q1",
+          "sentence": "我姐姐「会」做甜点了。",
+          "options": [
+            "Kỹ năng học được (biết làm)",
+            "Khả năng trong tương lai (sẽ)"
+          ],
+          "answer": "Kỹ năng học được (biết làm)",
+          "meaningVi": "Chị gái tôi đã biết làm đồ ngọt rồi."
+        },
+        {
+          "id": "L12_E03_Q2",
+          "sentence": "他等一下就「会」去看电影了。",
+          "options": [
+            "Kỹ năng học được (biết làm)",
+            "Khả năng trong tương lai (sẽ)"
+          ],
+          "answer": "Khả năng trong tương lai (sẽ)",
+          "meaningVi": "Lát nữa anh ấy sẽ đi xem phim ngay thôi."
+        },
+        {
+          "id": "L12_E03_Q3",
+          "sentence": "我跟女朋友明天不「会」去KTV。",
+          "options": [
+            "Kỹ năng học được (biết làm)",
+            "Khả năng trong tương lai (sẽ)"
+          ],
+          "answer": "Khả năng trong tương lai (sẽ)",
+          "meaningVi": "Ngày mai tôi và bạn gái sẽ không đi KTV."
+        }
+      ],
+      "explanationVi": "Đi với kỹ năng (做甜点, 骑机车, 写书法) → biết làm; đi với hành động tương lai (等一下, 明天) → sẽ.",
+      "source": "pdf_original",
+      "pdfPage": 12
+    }
+  ]
+}

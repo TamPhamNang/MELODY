@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MELODY (汉语学习) – Nền tảng tự học tiếng Trung tương tác." />
+  <title>Trang chủ – MELODY</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo-melody.svg" />
+
+  <!-- Google Fonts hỗ trợ tiếng Việt & chữ Hán giản thể sắc nét -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Hệ thống CSS phân tách rõ ràng theo chức năng (đường dẫn tương đối chuẩn GitHub Pages) -->
+  <link rel="stylesheet" href="./css/variables.css?v=6" />
+  <link rel="stylesheet" href="./css/layout.css?v=6" />
+  <link rel="stylesheet" href="./css/components.css?v=6" />
+  <link rel="stylesheet" href="./css/main.css?v=6" />
+  <link rel="stylesheet" href="./css/modules.css?v=6" />
+  <link rel="stylesheet" href="./css/responsive.css?v=6" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Lớp phủ tối khi mở Sidebar trên điện thoại -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- SIDEBAR ĐIỀU HƯỚNG BÊN TRÁI -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <a href="#/dashboard" class="sidebar-brand" aria-label="MELODY – Trang chủ">
+        <div class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="14" fill="var(--accent-primary, #A83232)"/>
+            <rect x="3" y="3" width="58" height="58" rx="11.5" stroke="#E8C98E" stroke-opacity="0.5" stroke-width="1.4"/>
+            <circle cx="51" cy="43" r="2.2" fill="#E8C98E" opacity="0.88"/>
+            <path d="M53.2 43V34.5C55.8 35.3 57.2 37 57 39.2" stroke="#E8C98E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+            <path d="M38.2 43.5V10.5" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round"/>
+            <path d="M38.2 10.2C45.8 11.8 54.8 16.5 53.8 26.2C53.3 30.2 50 32.5 48 30.8C49.6 24.8 45.8 19.2 38.2 17.5Z" fill="#FFFDF9"/>
+            <path d="M40.2 13.8C45.5 15.2 50.6 18.8 50.4 24.8" stroke="#E8C98E" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M11.8 38L12.6 22.2L22.6 32.4Z" fill="#FFFDF9" stroke="#FFFDF9" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M26.2 32.4L33.2 22.8L35.4 36.2Z" fill="#FFFDF9" stroke="#FFFDF9" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M14.2 34.8L14.7 26L20.3 31.8Z" fill="#E8C98E"/>
+            <path d="M28 32.2L32.1 26.5L33.4 34.5Z" fill="#E8C98E"/>
+            <ellipse cx="25" cy="43.2" rx="14.6" ry="11.6" transform="rotate(-6 25 43.2)" fill="#FFFDF9"/>
+            <circle cx="19.6" cy="41.8" r="2.2" fill="#262421"/>
+            <circle cx="30.2" cy="41.2" r="2.2" fill="#262421"/>
+            <circle cx="18.9" cy="41.1" r="0.75" fill="#FFFDF9"/>
+            <circle cx="29.5" cy="40.5" r="0.75" fill="#FFFDF9"/>
+            <path d="M23.5 44.2H26.5L25 46Z" fill="#A83232"/>
+            <path d="M21.4 46.8Q23.2 48.9 25 46.5Q26.8 48.9 28.6 46.6" stroke="#262421" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="8.2" y1="41.8" x2="14.2" y2="42.8" stroke="#E8C98E" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="8.5" y1="45.8" x2="14.4" y2="45.4" stroke="#E8C98E" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="35.4" y1="42.4" x2="41.2" y2="41.4" stroke="#E8C98E" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="35.4" y1="45.2" x2="41.2" y2="45.8" stroke="#E8C98E" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title-main">MELODY</span>
+          <span class="brand-subtitle">汉语学习</span>
+        </div>
+      </a>
+
+      <!-- THANH CHỌN CẤP ĐỘ HSK (MẶC ĐỊNH ẨN KHI CHỈ CÓ 1 CẤP ĐỘ READY, TỰ HIỆN KHI NẠP THÊM HSK 2, 3, 4) -->
+      <div class="sidebar-level-bar" id="sidebar-course-switcher" aria-label="Chọn cấp độ HSK" style="display: none;"></div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Tổng quan · 总览</div>
+          <a href="#/dashboard" class="nav-link is-active" data-route="/dashboard">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+            </svg>
+            <span class="nav-label-wrap">
+              <span>Trang chủ</span>
+              <span class="nav-label-zh">今日学习</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Kiến thức cốt lõi · 核心学习</div>
+          <a href="#/vocabulary" class="nav-link" data-route="/vocabulary">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span class="nav-label-wrap">
+              <span>Từ vựng</span>
+              <span class="nav-label-zh">词汇</span>
+            </span>
+          </a>
+
+          <a href="#/flashcard" class="nav-link" data-route="/flashcard">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <rect x="2" y="6" width="16" height="12" rx="2"></rect>
+              <path d="M6 2h14a2 2 0 0 1 2 2v10"></path>
+            </svg>
+            <span class="nav-label-wrap">
+              <span>Flashcard</span>
+              <span class="nav-label-zh">闪卡</span>
+            </span>
+          </a>
+
+          <a href="#/grammar" class="nav-link" data-route="/grammar">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span class="nav-label-wrap">
+              <span>Ngữ pháp</span>
+              <span class="nav-label-zh">语法</span>
+            </span>
+          </a>
+
+          <a href="#/writing" class="nav-link" data-route="/writing">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.5 7.5"></path>
+            </svg>
+            <span class="nav-label-wrap">
+              <span>Luyện viết</span>
+              <span class="nav-label-zh">汉字</span>
+            </span>
+          </a>
+
+          <a href="#/reading" class="nav-link" data-route="/reading">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="nav-label-wrap">
+              <span>Luyện đọc</span>
+              <span class="nav-label-zh">阅读对话</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Củng cố & Cá nhân · 巩固</div>
+          <a href="#/practice" class="nav-link" data-route="/practice">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span class="nav-label-wrap">
+              <span>Luyện tập</span>
+              <span class="nav-label-zh">练习</span>
+            </span>
+          </a>
+
+          <a href="#/notebook" class="nav-link" data-route="/notebook">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="nav-label-wrap">
+              <span>Sổ tay cá nhân</span>
+              <span class="nav-label-zh">个人笔记</span>
+            </span>
+          </a>
+
+          <a href="#/statistics" class="nav-link" data-route="/statistics">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span class="nav-label-wrap">
+              <span>Thống kê & Sao lưu</span>
+              <span class="nav-label-zh">学习统计</span>
+            </span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span id="sidebar-footer-range">Bài 2 – 12</span>
+        <span class="seal-tag" id="sidebar-footer-level">HSK 1</span>
+      </div>
+    </aside>
+
+    <!-- KHU VỰC CHÍNH BÊN PHẢI -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn btn-icon mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <h1 class="breadcrumb-title" id="topbar-page-title">Trang chủ · 今日学习</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-bronze btn-sm" id="quick-lesson-picker-btn" title="Chọn bài học">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h10"></path>
+            </svg>
+            <span id="quick-lesson-picker-label">Chọn bài</span>
+          </button>
+
+          <button type="button" class="btn btn-secondary btn-sm" id="quick-search-btn" title="Tra nhanh từ vựng & ngữ pháp (Ctrl + K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Tra từ</span>
+            <kbd class="topbar-hide-mobile" style="font-size:0.7rem; padding:1px 5px; border-radius:4px; border:1px solid var(--border-strong); background:var(--bg-app);">Ctrl+K</kbd>
+          </button>
+
+          <button type="button" class="btn btn-secondary btn-sm topbar-hide-mobile" id="tts-speed-btn" title="Đổi tốc độ giọng đọc: Chuẩn (1.0x) / Chậm rõ chữ (0.7x)">
+            <span id="tts-speed-label">1.0x</span>
+          </button>
+
+          <button type="button" class="btn btn-secondary btn-sm topbar-hide-mobile" id="tone-color-btn" title="Bật / Tắt tô màu 5 thanh điệu Pinyin">
+            <span id="tone-color-label">Thanh điệu: Bật</span>
+          </button>
+
+          <span class="badge badge-bronze topbar-hide-mobile" id="topbar-streak-badge" title="Chuỗi ngày học liên tiếp">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2c1.5 3.5 4 5.5 4 9a4 4 0 1 1-8 0c0-2 1-3.5 2-5 0 2 1.5 2.5 2 1 0-2 0-3.5 0-5z"></path>
+            </svg>
+            <span id="topbar-streak-text">Chuỗi 0 ngày</span>
+          </span>
+
+          <button type="button" class="btn btn-icon" id="theme-toggle-btn" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Chuyển chế độ Giấy ngà / Đêm mực tàu">
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="display: none;">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- VÙNG NỘI DUNG TRANG ĐỘNG -->
+      <main class="main-content" id="app-view" tabindex="-1">
+        <div class="book-card" style="text-align: center; padding: 3rem;">
+          <p style="font-family: var(--font-serif-zh); font-size: 1.3rem; color: var(--accent-primary);">正在加载学习资料…</p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">Đang tải kho dữ liệu bài học HSK 1…</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- HỘP CHỌN TỰ DO BÀI HỌC (KHÔNG BẮT BUỘC THEO THỨ TỰ; HỖ TRỢ ĐA CẤP KHI MỞ RỘNG) -->
+  <div class="modal-overlay" id="lesson-picker-modal" role="dialog" aria-modal="true" aria-label="Chọn bài học" aria-hidden="true">
+    <div class="spotlight-dialog" style="max-width: 720px;">
+      <div class="spotlight-header" style="justify-content: space-between;">
+        <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+          <span class="seal-tag">课程</span>
+          <strong id="lesson-picker-title" style="font-size:1.05rem;">Chọn bài học</strong>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="lesson-picker-close">Đóng</button>
+      </div>
+      <div class="spotlight-results" id="lesson-picker-body" style="padding: var(--space-4); gap: var(--space-4);"></div>
+    </div>
+  </div>
+
+  <!-- HỘP TRA TỪ NHANH TOÀN CỤC (PLECO-STYLE SPOTLIGHT CTRL+K) -->
+  <div class="modal-overlay" id="spotlight-modal" role="dialog" aria-modal="true" aria-label="Tra nhanh từ vựng và ngữ pháp" aria-hidden="true">
+    <div class="spotlight-dialog">
+      <div class="spotlight-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--accent-primary); flex-shrink:0;">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="spotlight-input" class="input-control" placeholder="Tra nhanh Hán tự, Pinyin không dấu (vd: gaotie, chifan) hoặc nghĩa Việt..." aria-label="Nhập từ khóa cần tra" style="border:none; box-shadow:none; padding-left:0.25rem; font-size:1rem;" />
+        <button type="button" class="btn btn-secondary btn-sm" id="spotlight-close">Đóng</button>
+      </div>
+      <div style="padding: 0.4rem 1rem; background: var(--bg-sidebar); border-bottom: 1px solid var(--border-subtle);" class="tone-legend-bar">
+        <span style="color:var(--text-muted);">Bảng màu thanh điệu:</span>
+        <span class="py-tone-1">Thanh 1 (ā)</span>
+        <span class="py-tone-2">Thanh 2 (á)</span>
+        <span class="py-tone-3">Thanh 3 (ǎ)</span>
+        <span class="py-tone-4">Thanh 4 (à)</span>
+        <span class="py-tone-5">Thanh nhẹ</span>
+      </div>
+      <div class="spotlight-results" id="spotlight-results"></div>
+    </div>
+  </div>
+
+  <!-- Input ẩn phục vụ Nhập file JSON sao lưu tiến độ -->
+  <input type="file" id="import-backup-input" accept="application/json,.json" style="display: none;" />
+
+  <!-- Vùng hiển thị thông báo nhanh -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Các module JavaScript thuần -->
+  <script src="./js/storage.js?v=6"></script>
+  <script src="./js/audio.js?v=6"></script>
+  <script src="./js/router.js?v=6"></script>
+  <script src="./js/vocabulary.js?v=6"></script>
+  <script src="./js/flashcard.js?v=6"></script>
+  <script src="./js/grammar.js?v=6"></script>
+  <script src="./js/writing.js?v=6"></script>
+  <script src="./js/main.js?v=6"></script>
+</body>
+</html>

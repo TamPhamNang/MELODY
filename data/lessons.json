@@ -1,0 +1,286 @@
+{
+    "version":  "1.0.0",
+    "courseTitle":  "MELODY – 汉语学习",
+    "sourceNote":  "Dữ liệu học tập HSK 1 (Bài 2 – Bài 12).",
+    "lessons":  [
+                    {
+                        "id":  "L02",
+                        "number":  2,
+                        "titleZh":  "欢迎你们来台湾",
+                        "titlePinyin":  "Huānyíng nǐmen lái Táiwān",
+                        "titleVi":  "Chào mừng tới Đài Loan",
+                        "level":  "入门级",
+                        "pageCount":  10,
+                        "dataStatus":  "ready",
+                        "defaultPinyinMode":  "full",
+                        "topics":  [
+                                       "Chữ số 0–10",
+                                       "Đại từ \u0026 Xưng hô",
+                                       "Chào hỏi",
+                                       "Quốc tịch",
+                                       "Đồ uống"
+                                   ],
+                        "summaryVi":  "Làm quen chữ số 0–10, cách chào hỏi lịch sự, giới thiệu họ tên, hỏi quốc tịch và mời đồ uống.",
+                        "counts":  {
+                                       "vocabulary":  50,
+                                       "newVocabulary":  50,
+                                       "grammar":  3,
+                                       "dialogues":  2,
+                                       "exercises":  3
+                                   }
+                    },
+                    {
+                        "id":  "L03",
+                        "number":  3,
+                        "titleZh":  "我的家人",
+                        "titlePinyin":  "Wǒ de jiārén",
+                        "titleVi":  "Gia đình của tôi",
+                        "level":  "入门级",
+                        "pageCount":  10,
+                        "dataStatus":  "ready",
+                        "defaultPinyinMode":  "full",
+                        "topics":  [
+                                       "Thành viên gia đình",
+                                       "Lượng từ cơ bản",
+                                       "Phó từ 都",
+                                       "Cụm danh từ với 的"
+                                   ],
+                        "summaryVi":  "Giới thiệu các thành viên trong gia đình, hỏi số lượng người bằng 几, dùng lượng từ 个/张/片/本 và cấu trúc sở hữu 的.",
+                        "counts":  {
+                                       "vocabulary":  35,
+                                       "newVocabulary":  32,
+                                       "grammar":  3,
+                                       "dialogues":  2,
+                                       "exercises":  3
+                                   }
+                    },
+                    {
+                        "id":  "L04",
+                        "number":  4,
+                        "titleZh":  "周末打算做什么",
+                        "titlePinyin":  "Zhōumò dǎsuàn zuò shénme",
+                        "titleVi":  "Cuối tuần dự định làm gì?",
+                        "level":  "入门级",
+                        "pageCount":  10,
+                        "dataStatus":  "ready",
+                        "defaultPinyinMode":  "mixed",
+                        "topics":  [
+                                       "Thể thao \u0026 Giải trí",
+                                       "Thời gian",
+                                       "Đi \u0026 Đến (去/来)",
+                                       "Cùng nhau (和/一起)",
+                                       "Cảm nhận (觉得)"
+                                   ],
+                        "summaryVi":  "Nói về sở thích thể thao, xem phim, ăn uống dịp cuối tuần, cách đặt từ chỉ thời gian và nêu cảm nhận với 觉得.",
+                        "counts":  {
+                                       "vocabulary":  36,
+                                       "newVocabulary":  34,
+                                       "grammar":  4,
+                                       "dialogues":  2,
+                                       "exercises":  4
+                                   }
+                    },
+                    {
+                        "id":  "L05",
+                        "number":  5,
+                        "titleZh":  "请问一共多少钱",
+                        "titlePinyin":  "Qǐngwèn yīgòng duōshǎo qián",
+                        "titleVi":  "Xin hỏi tổng cộng bao nhiêu tiền?",
+                        "level":  "入门级",
+                        "pageCount":  12,
+                        "dataStatus":  "ready",
+                        "defaultPinyinMode":  "full",
+                        "topics":  [
+                                       "Mua sắm \u0026 Gọi đồ",
+                                       "Giá tiền",
+                                       "Câu hỏi lựa chọn 还是",
+                                       "Trợ động từ 能"
+                                   ],
+                        "summaryVi":  "Giao tiếp mua đồ ăn thức uống, chọn kích cỡ, mang đi hay dùng tại chỗ, hỏi giá tiền và mua điện thoại mới.",
+                        "counts":  {
+                                       "vocabulary":  35,
+                                       "newVocabulary":  33,
+                                       "grammar":  5,
+                                       "dialogues":  2,
+                                       "exercises":  3
+                                   }
+                    },
+                    {
+                        "id":  "L06",
+                        "number":  6,
+                        "titleZh":  "牛肉面真好吃",
+                        "titlePinyin":  "Niúròu miàn zhēn hǎochī",
+                        "titleVi":  "Mỳ bò ăn thật ngon",
+                        "level":  "入门级",
+                        "pageCount":  12,
+                        "dataStatus":  "ready",
+                        "defaultPinyinMode":  "partial",
+                        "topics":  [
+                                       "Ẩm thực",
+                                       "Mức độ (有一点, 最)",
+                                       "Bổ ngữ trình độ 得",
+                                       "Phân biệt 会 và 知道"
+                                   ],
+                        "summaryVi":  "Khám phá ẩm thực, nhận xét hương vị món ăn, diễn đạt trình độ hành động với 得 và phân biệt kỹ năng 会 với 知道.",
+                        "counts":  {
+                                       "vocabulary":  33,
+                                       "newVocabulary":  31,
+                                       "grammar":  5,
+                                       "dialogues":  2,
+                                       "exercises":  4
+                                   }
+                    },
+                    {
+                        "id":  "L07",
+                        "number":  7,
+                        "titleZh":  "他们学校在山上",
+                        "titlePinyin":  "Tāmen xuéxiào zài shānshàng",
+                        "titleVi":  "Trường của họ ở trên núi",
+                        "level":  "入门级",
+                        "pageCount":  12,
+                        "dataStatus":  "ready",
+                        "defaultPinyinMode":  "partial",
+                        "topics":  [
+                                       "Trường học \u0026 Khuôn viên",
+                                       "Phương vị từ \u0026 在",
+                                       "Động từ lặp lại VV",
+                                       "不是 + 很 + Adj"
+                                   ],
+                        "summaryVi":  "Miêu tả vị trí địa lý, phương hướng trước/sau/trong/ngoài/bên cạnh/gần đây và cách dùng động từ lặp lại nhẹ nhàng.",
+                        "counts":  {
+                                       "vocabulary":  36,
+                                       "newVocabulary":  36,
+                                       "grammar":  3,
+                                       "dialogues":  2,
+                                       "exercises":  3
+                                   }
+                    },
+                    {
+                        "id":  "L08",
+                        "number":  8,
+                        "titleZh":  "早上九点去KTV",
+                        "titlePinyin":  "Zǎoshang jiǔ diǎn qù KTV",
+                        "titleVi":  "Buổi sáng 9 giờ đi Karaoke",
+                        "level":  "入门级",
+                        "pageCount":  12,
+                        "dataStatus":  "ready",
+                        "defaultPinyinMode":  "partial",
+                        "topics":  [
+                                       "Giờ giấc \u0026 Lịch hẹn",
+                                       "Cấu trúc 从...到...",
+                                       "Tiếp diễn 在 + V",
+                                       "Đại từ 每"
+                                   ],
+                        "summaryVi":  "Nói giờ giấc chi tiết, sắp xếp lịch hẹn, diễn đạt khoảng thời gian/không gian với 从...到... và hành động đang diễn ra.",
+                        "counts":  {
+                                       "vocabulary":  30,
+                                       "newVocabulary":  30,
+                                       "grammar":  4,
+                                       "dialogues":  2,
+                                       "exercises":  3
+                                   }
+                    },
+                    {
+                        "id":  "L09",
+                        "number":  9,
+                        "titleZh":  "坐火车去台南",
+                        "titlePinyin":  "Zuò huǒchē qù Táinán",
+                        "titleVi":  "Ngồi tàu hỏa đến Đài Nam",
+                        "level":  "入门级",
+                        "pageCount":  15,
+                        "dataStatus":  "ready",
+                        "defaultPinyinMode":  "partial",
+                        "topics":  [
+                                       "Phương tiện giao thông",
+                                       "Giới từ 跟",
+                                       "Hỏi cách thức 怎么",
+                                       "So sánh 比较, 比 \u0026 又...又..."
+                                   ],
+                        "summaryVi":  "Thảo luận các phương tiện đi lại, hỏi đường/cách thức với 怎么 và so sánh ưu nhược điểm bằng 比较, 比, 又...又...",
+                        "counts":  {
+                                       "vocabulary":  36,
+                                       "newVocabulary":  33,
+                                       "grammar":  4,
+                                       "dialogues":  2,
+                                       "exercises":  3
+                                   }
+                    },
+                    {
+                        "id":  "L10",
+                        "number":  10,
+                        "titleZh":  "放假去哪里玩？",
+                        "titlePinyin":  "Fàngjià qù nǎlǐ wán?",
+                        "titleVi":  "Ngày nghỉ đi đâu chơi?",
+                        "level":  "入门级",
+                        "pageCount":  12,
+                        "dataStatus":  "ready",
+                        "defaultPinyinMode":  "partial",
+                        "topics":  [
+                                       "Du lịch \u0026 Kỳ nghỉ",
+                                       "Ngày tháng \u0026 Thời lượng",
+                                       "Bao lâu 多久",
+                                       "的时候 \u0026 有时候"
+                                   ],
+                        "summaryVi":  "Lên kế hoạch kỳ nghỉ, cách nói ngày tháng năm, khoảng thời gian 多久, mệnh đề thời gian 的时候 và liệt kê 有时候.",
+                        "counts":  {
+                                       "vocabulary":  33,
+                                       "newVocabulary":  30,
+                                       "grammar":  2,
+                                       "dialogues":  2,
+                                       "exercises":  2
+                                   }
+                    },
+                    {
+                        "id":  "L11",
+                        "number":  11,
+                        "titleZh":  "台湾的水果很好吃",
+                        "titlePinyin":  "Táiwān de shuǐguǒ hěn hǎochī",
+                        "titleVi":  "Trái cây của Đài Loan rất ngon",
+                        "level":  "入门级",
+                        "pageCount":  16,
+                        "dataStatus":  "ready",
+                        "defaultPinyinMode":  "none",
+                        "topics":  [
+                                       "Trái cây \u0026 Màu sắc",
+                                       "Ngoại hình",
+                                       "Thử làm VV看",
+                                       "Tính từ lặp AA的",
+                                       "因为...所以..."
+                                   ],
+                        "summaryVi":  "Miêu tả màu sắc, hương vị trái cây, ngoại hình nhân vật trong ảnh, dùng cấu trúc thử nghiệm VV看 và câu nhân quả.",
+                        "counts":  {
+                                       "vocabulary":  33,
+                                       "newVocabulary":  29,
+                                       "grammar":  3,
+                                       "dialogues":  2,
+                                       "exercises":  2
+                                   }
+                    },
+                    {
+                        "id":  "L12",
+                        "number":  12,
+                        "titleZh":  "我要租房子",
+                        "titlePinyin":  "Wǒ yào zū fángzi",
+                        "titleVi":  "Tôi muốn thuê nhà",
+                        "level":  "入门级",
+                        "pageCount":  12,
+                        "dataStatus":  "ready",
+                        "defaultPinyinMode":  "none",
+                        "topics":  [
+                                       "Thuê nhà \u0026 Nội thất",
+                                       "Mục đích 来 + V",
+                                       "Phó từ 就",
+                                       "3 cách đọc chữ 得",
+                                       "Dự đoán tương lai 会"
+                                   ],
+                        "summaryVi":  "Xem phòng trọ, trao đổi tiện nghi với chủ nhà, nắm vững phó từ 就, 3 âm đọc của 得 (de/dé/děi) và 会 chỉ tương lai.",
+                        "counts":  {
+                                       "vocabulary":  38,
+                                       "newVocabulary":  34,
+                                       "grammar":  3,
+                                       "dialogues":  2,
+                                       "exercises":  3
+                                   }
+                    }
+                ]
+}

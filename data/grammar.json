@@ -1,0 +1,1593 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "L02_G01",
+      "lessonId": "L02",
+      "code": "A",
+      "title": "你好 (Nǐ hǎo) – Lời chào hỏi lịch sự",
+      "formula": "Danh từ chỉ người / Chức danh + 你好 / 你们好",
+      "explanationVi": "Đặt đại từ nhân xưng hoặc Họ + Chức danh (老师, 先生, 小姐) lên trước 你好 (chào một người) hoặc 你们好 (chào nhiều người). Khi đáp lại lời cảm ơn 谢谢, dùng 不客气 (đừng khách sáo).",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "老师，你好。",
+          "pinyin": "Lǎoshī, nǐ hǎo.",
+          "meaningVi": "Em chào thầy/cô ạ."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "先生，你好。",
+          "pinyin": "Xiānsheng, nǐ hǎo.",
+          "meaningVi": "Chào ông / chào anh."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "你是陈小姐，你们好。",
+          "pinyin": "Nǐ shì Chén xiǎojiě, nǐmen hǎo.",
+          "meaningVi": "Cô là cô Trần, xin chào các bạn."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "是的，谢谢你。— 不客气。",
+          "pinyin": "Shì de, xièxie nǐ. — Bù kèqi.",
+          "meaningVi": "Đúng vậy, cảm ơn bạn. — Không có gì / Đừng khách sáo."
+        }
+      ],
+      "usageNotes": [
+        "Trong tiếng Trung, Họ luôn đứng trước chức danh: 陈小姐 (Cô Trần), 阮先生 (Ông Nguyễn), 王先生 (Anh Vương).",
+        "Khi chào từ 2 người trở lên, dùng 你们好 thay vì 你好."
+      ],
+      "commonMistakes": [
+        "Không nói '小姐陈' theo trật tự tiếng Việt, phải nói '陈小姐'."
+      ],
+      "relatedExerciseIds": [
+        "L02_E01"
+      ],
+      "pdfPage": 4
+    },
+    {
+      "id": "L02_G02",
+      "lessonId": "L02",
+      "code": "B",
+      "title": "你是哪国人？ – Hỏi quốc tịch & Trợ từ 呢",
+      "formula": "Chủ ngữ + 是 + Tên nước + 人 / Danh từ + 呢？",
+      "explanationVi": "Dùng '哪国人' (người nước nào) để hỏi quốc tịch. Để tạo từ chỉ người nước nào, ghép Tên quốc gia + 人 (ví dụ: 越南 + 人 = 越南人). Trợ từ '呢' đặt cuối danh từ/đại từ dùng để hỏi ngược lại 'Còn... thì sao?'.",
+      "examples": [
+        {
+          "type": "question",
+          "hanzi": "你是哪国人？",
+          "pinyin": "Nǐ shì nǎ guó rén?",
+          "meaningVi": "Bạn là người nước nào?"
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我是美国人。你呢？",
+          "pinyin": "Wǒ shì Měiguó rén. Nǐ ne?",
+          "meaningVi": "Tôi là người Mỹ. Còn bạn thì sao?"
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我姓阮，我是越南人。",
+          "pinyin": "Wǒ xìng Ruǎn, wǒ shì Yuènán rén.",
+          "meaningVi": "Tôi họ Nguyễn, tôi là người Việt Nam."
+        },
+        {
+          "type": "negative",
+          "hanzi": "他不是日本人。",
+          "pinyin": "Tā bú shì Rìběn rén.",
+          "meaningVi": "Anh ấy không phải là người Nhật Bản."
+        }
+      ],
+      "usageNotes": [
+        "Khi phủ định với 是, dùng 不是 (bú shì - chữ 不 đổi sang thanh 2 khi đứng trước thanh 4).",
+        "呢 chỉ dùng khi ngữ cảnh câu hỏi phía trước đã rõ ràng."
+      ],
+      "commonMistakes": [
+        "Quên chữ 人 khi nói về quốc tịch: '我是美国' (sai) → '我是美国人' (đúng)."
+      ],
+      "relatedExerciseIds": [
+        "L02_E02"
+      ],
+      "pdfPage": 7
+    },
+    {
+      "id": "L02_G03",
+      "lessonId": "L02",
+      "code": "C",
+      "title": "V 不 V ？ – Câu hỏi chính phản (Lựa chọn Có/Không)",
+      "formula": "Chủ ngữ + Động từ + 不 + Động từ + Tân ngữ ？",
+      "explanationVi": "Lặp lại động từ ở dạng khẳng định và phủ định (要不要, 是不是, 喜欢不喜欢) để tạo câu hỏi Có/Không tương đương với câu hỏi dùng '吗' ở cuối câu.",
+      "examples": [
+        {
+          "type": "question",
+          "hanzi": "王先生，你要不要喝咖啡？",
+          "pinyin": "Wáng xiānsheng, nǐ yào bú yào hē kāfēi?",
+          "meaningVi": "Anh Vương, anh có muốn uống cà phê không?"
+        },
+        {
+          "type": "question",
+          "hanzi": "这是不是乌龙茶？",
+          "pinyin": "Zhè shì bú shì wūlóngchá?",
+          "meaningVi": "Đây có phải là trà ô long không?"
+        },
+        {
+          "type": "question",
+          "hanzi": "越南人喜欢不喜欢喝茶？",
+          "pinyin": "Yuènán rén xǐhuan bù xǐhuan hē chá?",
+          "meaningVi": "Người Việt Nam có thích uống trà không?"
+        },
+        {
+          "type": "negative",
+          "hanzi": "这不是乌龙茶。",
+          "pinyin": "Zhè bú shì wūlóngchá.",
+          "meaningVi": "Đây không phải là trà ô long."
+        }
+      ],
+      "usageNotes": [
+        "Đã dùng cấu trúc chính phản 'V 不 V' thì KHÔNG thêm trợ từ nghi vấn '吗' ở cuối câu nữa."
+      ],
+      "commonMistakes": [
+        "Sai: '你要不要喝咖啡吗？' → Đúng: '你要不要喝咖啡？' hoặc '你要喝咖啡吗？'."
+      ],
+      "relatedExerciseIds": [
+        "L02_E03"
+      ],
+      "pdfPage": 10
+    },
+    {
+      "id": "L03_G01",
+      "lessonId": "L03",
+      "code": "A & D",
+      "title": "Lượng từ (个, 张, 片, 本) & Đại từ nghi vấn 几",
+      "formula": "这 / 那 / Số từ / 几 + Lượng từ + Danh từ",
+      "explanationVi": "Trong tiếng Trung, giữa số từ (hoặc đại từ chỉ định 这/那, từ hỏi 几) và danh từ bắt buộc phải có Lượng từ phù hợp với đặc điểm hình dáng của sự vật.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "这个人 / 一个弟弟 / 十九个中国人",
+          "pinyin": "zhège rén / yí ge dìdi / shíjiǔ ge Zhōngguó rén",
+          "meaningVi": "người này / một em trai / 19 người Trung Quốc (个: lượng từ chung phổ biến nhất)"
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "这张照片 / 三张照片",
+          "pinyin": "zhè zhāng zhàopiàn / sān zhāng zhàopiàn",
+          "meaningVi": "bức ảnh này / ba bức ảnh (张: vật có bề mặt phẳng, mảnh hoàn chỉnh)"
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "这片纸 / 一片纸",
+          "pinyin": "zhè piàn zhǐ / yí piàn zhǐ",
+          "meaningVi": "mẩu giấy này / một mảnh giấy (片: vật mảnh, phẳng, lát/mảnh)"
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "这本书 / 五本书 / 两本日文书",
+          "pinyin": "zhè běn shū / wǔ běn shū / liǎng běn Rìwén shū",
+          "meaningVi": "cuốn sách này / 5 cuốn sách / 2 cuốn sách tiếng Nhật (本: sách, vở đóng quyển)"
+        },
+        {
+          "type": "question",
+          "hanzi": "你家有几个人？— 我家有五个人。我有两个妹妹。",
+          "pinyin": "Nǐ jiā yǒu jǐ ge rén? — Wǒ jiā yǒu wǔ ge rén. Wǒ yǒu liǎng ge mèimei.",
+          "meaningVi": "Nhà bạn có mấy người? — Nhà tôi có 5 người. Tôi có 2 em gái."
+        }
+      ],
+      "usageNotes": [
+        "Khi nói số lượng '2' đứng trước lượng từ, bắt buộc dùng '两' (liǎng) chứ không dùng '二' (èr): 两个妹妹, 两本书.",
+        "'几 + lượng từ + danh từ' dùng để hỏi số lượng ước chừng nhỏ (thường dưới 10–20, trong slide mở rộng ít hơn 100); khi phủ định động từ 有 dùng '没有' (không dùng 不有), câu hỏi chính phản là '有没有'."
+      ],
+      "commonMistakes": [
+        "Sai: '二个妹妹' hoặc '两妹妹' → Đúng: '两个妹妹'."
+      ],
+      "relatedExerciseIds": [
+        "L03_E01"
+      ],
+      "pdfPage": 4
+    },
+    {
+      "id": "L03_G02",
+      "lessonId": "L03",
+      "code": "B",
+      "title": "Phó từ 都 (dōu) – Đều, tất cả",
+      "formula": "Chủ ngữ (số nhiều) + 都 + (Phó từ: 很 / 不 / 没) + Động từ / Tính từ",
+      "explanationVi": "Phó từ '都' dùng để bao quát toàn bộ các đối tượng đã nêu ở chủ ngữ đứng trước nó. '都' luôn đứng SAU chủ ngữ và đứng TRƯỚC động từ hoặc tính từ.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "他是我爸爸，她是我妈妈。→ 他们都是我家人。",
+          "pinyin": "Tā shì wǒ bàba, tā shì wǒ māma. → Tāmen dōu shì wǒ jiārén.",
+          "meaningVi": "Ông ấy là bố tôi, bà ấy là mẹ tôi. → Họ đều là người nhà của tôi."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "你家人都很好看。",
+          "pinyin": "Nǐ jiārén dōu hěn hǎokàn.",
+          "meaningVi": "Người nhà bạn đều rất ưa nhìn."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我家人都很喜欢照相。",
+          "pinyin": "Wǒ jiārén dōu hěn xǐhuan zhàoxiàng.",
+          "meaningVi": "Người nhà tôi đều rất thích chụp ảnh."
+        }
+      ],
+      "usageNotes": [
+        "Chủ ngữ trước 都 phải là số nhiều hoặc tập hợp từ 2 đối tượng trở lên (他们, 你们, 我们, 我家人, 爸爸和妈妈...)."
+      ],
+      "commonMistakes": [
+        "Không đặt 都 ở đầu câu trước chủ ngữ như từ 'All' trong tiếng Anh."
+      ],
+      "relatedExerciseIds": [
+        "L03_E02"
+      ],
+      "pdfPage": 5
+    },
+    {
+      "id": "L03_G03",
+      "lessonId": "L03",
+      "code": "C",
+      "title": "Cấu trúc cụm danh từ với 的 (de) – 4 cấp độ định ngữ",
+      "formula": "Thành phần phụ (Định ngữ) + 的 + Danh từ trung tâm",
+      "explanationVi": "Ngược hoàn toàn với tiếng Việt (Danh từ chính đứng trước, bổ nghĩa đứng sau: 'căn nhà của tôi'), trong tiếng Trung mọi thành phần bổ nghĩa đều đứng TRƯỚC danh từ chính và nối bằng '的'.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "Cấp 1 (Định ngữ đơn): 我的书 / 漂亮的房子 / 中国的书",
+          "pinyin": "wǒ de shū / piàoliang de fángzi / Zhōngguó de shū",
+          "meaningVi": "sách của tôi / căn nhà xinh đẹp / sách Trung Quốc"
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "Cấp 2 (Định ngữ cụm từ): 我哥哥的书 / 很漂亮的房子 / 我们的中国书",
+          "pinyin": "wǒ gēge de shū / hěn piàoliang de fángzi / wǒmen de Zhōngguó shū",
+          "meaningVi": "sách của anh trai tôi / căn nhà rất xinh đẹp / sách Trung Quốc của chúng tôi"
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "Cấp 3 (Với 这/那 + Lượng từ): 这本书 / 那个房子 / 这张照片",
+          "pinyin": "zhè běn shū / nàge fángzi / zhè zhāng zhàopiàn",
+          "meaningVi": "cuốn sách này / căn nhà kia / bức ảnh này"
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "Cấp 4 (Sở hữu + 这/那 + Lượng + Danh): 我哥哥的这本书 / 这张漂亮的照片 / 他的这本中国书",
+          "pinyin": "wǒ gēge de zhè běn shū / zhè zhāng piàoliang de zhàopiàn / tā de zhè běn Zhōngguó shū",
+          "meaningVi": "cuốn sách này của anh trai tôi / bức ảnh xinh đẹp này / cuốn sách Trung Quốc này của anh ấy"
+        }
+      ],
+      "usageNotes": [
+        "Khi đại từ nhân xưng (我, 你, 他...) đi với danh từ chỉ quan hệ thân thuộc hoặc tập thể gắn bó (妈妈, 哥哥, 家人, 家) có thể lược bỏ 的: 我妈妈, 我家, 我哥哥.",
+        "Khi định ngữ là quốc gia/ngôn ngữ gắn trực tiếp với danh từ phân loại (中国人, 越南人, 中文书) cũng thường lược bỏ 的."
+      ],
+      "commonMistakes": [
+        "Khi kết hợp cả sở hữu lẫn 这/那 + lượng từ, phần sở hữu + 的 phải đứng TRƯỚC 这/那: '我哥哥的这本书' (không viết '这本我哥哥的书')."
+      ],
+      "relatedExerciseIds": [
+        "L03_E03"
+      ],
+      "pdfPage": 9
+    },
+    {
+      "id": "L04_G01",
+      "lessonId": "L04",
+      "code": "A",
+      "title": "时间 (Shíjiān) – Vị trí của từ chỉ thời gian trong câu",
+      "formula": "Chủ ngữ + Thời gian + Động từ  (hoặc: Thời gian + Chủ ngữ + Động từ)",
+      "explanationVi": "Từ chỉ thời gian (今天, 明天, 周末, 早上, 晚上...) luôn đặt TRƯỚC động từ (hoặc trước phó từ/trợ động từ như 要, 想, 不, 没有, 常), có thể đứng ngay sau chủ ngữ hoặc đẩy lên đầu câu trước chủ ngữ. Tuyệt đối KHÔNG đặt ở cuối câu như tiếng Việt.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "我今天要游泳。",
+          "pinyin": "Wǒ jīntiān yào yóuyǒng.",
+          "meaningVi": "Hôm nay tôi muốn/phải đi bơi."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "周末爸爸和哥哥想打篮球。",
+          "pinyin": "Zhōumò bàba hé gēge xiǎng dǎ lánqiú.",
+          "meaningVi": "Cuối tuần bố và anh trai muốn chơi bóng rổ."
+        },
+        {
+          "type": "negative",
+          "hanzi": "今天和明天我都不想打网球。",
+          "pinyin": "Jīntiān hé míngtiān wǒ dōu bù xiǎng dǎ wǎngqiú.",
+          "meaningVi": "Hôm nay và ngày mai tôi đều không muốn đánh tennis."
+        },
+        {
+          "type": "negative",
+          "hanzi": "他周末没有看书。",
+          "pinyin": "Tā zhōumò méiyǒu kàn shū.",
+          "meaningVi": "Cuối tuần anh ấy đã không đọc sách."
+        },
+        {
+          "type": "question",
+          "hanzi": "你明天要踢足球吗？",
+          "pinyin": "Nǐ míngtiān yào tī zúqiú ma?",
+          "meaningVi": "Ngày mai bạn có đi đá bóng không?"
+        }
+      ],
+      "usageNotes": [
+        "Khi có nhiều mốc thời gian cùng xuất hiện, sắp xếp từ đơn vị LỚN đến đơn vị NHỎ: 明天早上 (sáng ngày mai), 今天晚上 (tối hôm nay)."
+      ],
+      "commonMistakes": [
+        "Sai theo lối dịch từng chữ tiếng Việt: '我要游泳今天' hoặc '早上明天' → Đúng: '我今天要游泳', '明天早上'."
+      ],
+      "relatedExerciseIds": [
+        "L04_E01"
+      ],
+      "pdfPage": 4
+    },
+    {
+      "id": "L04_G02",
+      "lessonId": "L04",
+      "code": "B",
+      "title": "Động từ xu hướng 去 (qù – đi) vs 来 (lái – đến)",
+      "formula": "Chủ ngữ + (Thời gian) + 去 / 来 + (Địa điểm) + Động từ",
+      "explanationVi": "Dùng '去' khi hướng di chuyển rời xa vị trí hiện tại của người nói. Dùng '来' khi hướng di chuyển tiến lại gần vị trí của người nói.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "我今天要去游泳。",
+          "pinyin": "Wǒ jīntiān yào qù yóuyǒng.",
+          "meaningVi": "Hôm nay tôi muốn đi bơi."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我和老师常去打网球。",
+          "pinyin": "Wǒ hé lǎoshī cháng qù dǎ wǎngqiú.",
+          "meaningVi": "Tôi và thầy giáo thường đi đánh tennis."
+        },
+        {
+          "type": "negative",
+          "hanzi": "明天早上我不想去买咖啡。",
+          "pinyin": "Míngtiān zǎoshang wǒ bù xiǎng qù mǎi kāfēi.",
+          "meaningVi": "Sáng mai tôi không muốn đi mua cà phê."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "谢谢你来接我们。",
+          "pinyin": "Xièxie nǐ lái jiē wǒmen.",
+          "meaningVi": "Cảm ơn bạn đã đến đón chúng tôi (hướng về phía người nói)."
+        }
+      ],
+      "usageNotes": [
+        "Theo sau 去 / 来 có thể là một hành động (去踢足球, 去看电影, 去吃越南菜) để chỉ mục đích đi làm việc gì."
+      ],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L04_E04"
+      ],
+      "pdfPage": 5
+    },
+    {
+      "id": "L04_G03",
+      "lessonId": "L04",
+      "code": "C",
+      "title": "Phân biệt 和 (hé – và) với 一起 (yīqǐ – cùng nhau)",
+      "formula": "A + 和 + B + (Thời gian) + 一起 + Động từ",
+      "explanationVi": "'和' là liên từ dùng để nối hai danh từ/đại từ hoặc hai cụm động từ ngang hàng. '一起' là phó từ có nghĩa 'cùng nhau', luôn đứng TRƯỚC động từ chính (thường kết hợp thành 'A 和 B 一起 + V').",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "打棒球和游泳。",
+          "pinyin": "Dǎ bàngqiú hé yóuyǒng.",
+          "meaningVi": "Đánh bóng chày và bơi lội."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我和他都是越南人。",
+          "pinyin": "Wǒ hé tā dōu shì Yuènán rén.",
+          "meaningVi": "Tôi và anh ấy đều là người Việt Nam."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "他们一起去吃饭了。",
+          "pinyin": "Tāmen yīqǐ qù chīfàn le.",
+          "meaningVi": "Họ cùng nhau đi ăn cơm rồi."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "阿明和我明天一起去看电影。",
+          "pinyin": "Āmíng hé wǒ míngtiān yīqǐ qù kàn diànyǐng.",
+          "meaningVi": "A Minh và tôi ngày mai cùng nhau đi xem phim."
+        }
+      ],
+      "usageNotes": [
+        "'和' KHÔNG dùng để nối hai mệnh đề/câu độc lập trong tiếng Trung."
+      ],
+      "commonMistakes": [
+        "Không đặt 一起 ở cuối câu như tiếng Việt ('đi ăn cơm cùng nhau' phải nói '一起去吃饭', không nói '去吃饭一起')."
+      ],
+      "relatedExerciseIds": [
+        "L04_E04"
+      ],
+      "pdfPage": 8
+    },
+    {
+      "id": "L04_G04",
+      "lessonId": "L04",
+      "code": "D",
+      "title": "觉得 (juéde) – Cảm thấy, cho rằng",
+      "formula": "Chủ ngữ + 觉得 + (Đối tượng / Cụm động từ) + 很 / 真 / 不 + Tính từ",
+      "explanationVi": "Động từ '觉得' dùng để bày tỏ ý kiến, cảm nhận, đánh giá chủ quan của người nói về một người, sự vật hoặc hoạt động nào đó.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "我觉得踢足球很好玩。",
+          "pinyin": "Wǒ juéde tī zúqiú hěn hǎowán.",
+          "meaningVi": "Tôi thấy đá bóng rất thú vị."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "妈妈觉得乌龙茶很好喝。",
+          "pinyin": "Māma juéde wūlóngchá hěn hǎohē.",
+          "meaningVi": "Mẹ cảm thấy trà ô long uống rất ngon."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我觉得李老师很好。",
+          "pinyin": "Wǒ juéde Lǐ lǎoshī hěn hǎo.",
+          "meaningVi": "Tôi thấy thầy/cô Lý rất tốt."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "阿玲觉得妈妈做的菜真漂亮。",
+          "pinyin": "Ālíng juéde māma zuò de cài zhēn piàoliang.",
+          "meaningVi": "A Linh thấy món ăn mẹ nấu thật đẹp mắt."
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L04_E02"
+      ],
+      "pdfPage": 9
+    },
+    {
+      "id": "L05_G01",
+      "lessonId": "L05",
+      "code": "A",
+      "title": "Đảo tân ngữ lên đầu câu làm chủ đề nhấn mạnh",
+      "formula": "Tân ngữ (Chủ đề) ， Chủ ngữ + (都 / 也 / 不) + Động từ",
+      "explanationVi": "Khi muốn nhấn mạnh đối tượng được nói tới (đã xác định trong ngữ cảnh), có thể đưa tân ngữ lên đầu câu làm chủ đề, theo sau là dấu phẩy rồi đến Chủ ngữ + Động từ.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "包子，请帮我微波。",
+          "pinyin": "Bāozi, qǐng bāng wǒ wéibō.",
+          "meaningVi": "Bánh bao thì làm ơn giúp tôi hâm nóng bằng lò vi sóng."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "乌龙茶，台湾人都喜欢喝。",
+          "pinyin": "Wūlóngchá, Táiwān rén dōu xǐhuan hē.",
+          "meaningVi": "Trà ô long thì người Đài Loan ai cũng thích uống."
+        },
+        {
+          "type": "negative",
+          "hanzi": "哥哥姐姐，我都没有。",
+          "pinyin": "Gēge jiějie, wǒ dōu méiyǒu.",
+          "meaningVi": "Anh trai hay chị gái thì tôi đều không có."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "美国电影、台湾电影，我都想看。",
+          "pinyin": "Měiguó diànyǐng, Táiwān diànyǐng, wǒ dōu xiǎng kàn.",
+          "meaningVi": "Phim Mỹ, phim Đài Loan, phim nào tôi cũng muốn xem."
+        }
+      ],
+      "usageNotes": [
+        "Sau khi đã đảo tân ngữ lên đầu câu, KHÔNG lặp lại tân ngữ đó ở sau động từ nữa."
+      ],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L05_E02"
+      ],
+      "pdfPage": 4
+    },
+    {
+      "id": "L05_G02",
+      "lessonId": "L05",
+      "code": "B",
+      "title": "请问一共多少钱？ – Hỏi giá và báo giá tiền",
+      "formula": "Món hàng + (怎么卖 / 多少钱) ？ → (Số + Lượng + Danh) + Số tiền + 块",
+      "explanationVi": "Dùng '多少钱' để hỏi giá một món hoặc '一共多少钱' để hỏi tổng số tiền. Trong khẩu ngữ, đơn vị tiền tệ thường dùng là '块' (kuài).",
+      "examples": [
+        {
+          "type": "question",
+          "hanzi": "请问包子多少钱？— 一个包子，12块。",
+          "pinyin": "Qǐngwèn bāozi duōshao qián? — Yí ge bāozi, shí'èr kuài.",
+          "meaningVi": "Xin hỏi bánh bao bao nhiêu tiền? — Một cái bánh bao 12 tệ."
+        },
+        {
+          "type": "question",
+          "hanzi": "咖啡，你怎么卖？— 小杯20、中杯30、大杯40。",
+          "pinyin": "Kāfēi, nǐ zěnme mài? — Xiǎobēi èrshí, zhōngbēi sānshí, dàbēi sìshí.",
+          "meaningVi": "Cà phê bạn bán thế nào? — Cốc nhỏ 20, cốc vừa 30, cốc lớn 40."
+        },
+        {
+          "type": "question",
+          "hanzi": "请问一共多少钱？— 面包12、咖啡30，一共42块。",
+          "pinyin": "Qǐngwèn yīgòng duōshao qián? — Miànbāo shí'èr, kāfēi sānshí, yīgòng sìshí'èr kuài.",
+          "meaningVi": "Xin hỏi tổng cộng bao nhiêu tiền? — Bánh mì 12, cà phê 30, tổng cộng 42 tệ."
+        }
+      ],
+      "usageNotes": [
+        "Đơn vị lớn '万' (vạn = 10.000): 15.000 đọc là 一万五千 (yīwàn wǔqiān)."
+      ],
+      "commonMistakes": [
+        "Tránh viết nhầm chữ 块 (kuài - đồng/tệ) thành chữ 快 (kuài - nhanh)."
+      ],
+      "relatedExerciseIds": [
+        "L05_E03"
+      ],
+      "pdfPage": 5
+    },
+    {
+      "id": "L05_G03",
+      "lessonId": "L05",
+      "code": "C",
+      "title": "A 还是 B ？ – Câu hỏi lựa chọn 'Hay là'",
+      "formula": "Chủ ngữ + Động từ + Phương án A + 还是 + Phương án B ？",
+      "explanationVi": "'还是' dùng trong câu hỏi yêu cầu người nghe chọn một trong các phương án đưa ra.",
+      "examples": [
+        {
+          "type": "question",
+          "hanzi": "请问你要买包子还是面包？— 我要买一个面包。",
+          "pinyin": "Qǐngwèn nǐ yào mǎi bāozi háishì miànbāo? — Wǒ yào mǎi yí ge miànbāo.",
+          "meaningVi": "Xin hỏi bạn muốn mua bánh bao hay bánh mì? — Tôi muốn mua một cái bánh mì."
+        },
+        {
+          "type": "question",
+          "hanzi": "这是你的姐姐还是你的妹妹？",
+          "pinyin": "Zhè shì nǐ de jiějie háishì nǐ de mèimei?",
+          "meaningVi": "Đây là chị gái của bạn hay là em gái của bạn?"
+        },
+        {
+          "type": "question",
+          "hanzi": "请问外带还是内用？",
+          "pinyin": "Qǐngwèn wàidài háishì nèiyòng?",
+          "meaningVi": "Xin hỏi mang đi hay dùng tại quán?"
+        }
+      ],
+      "usageNotes": [
+        "Câu hỏi đã dùng 还是 thì KHÔNG thêm trợ từ 吗 ở cuối câu."
+      ],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L05_E01"
+      ],
+      "pdfPage": 6
+    },
+    {
+      "id": "L05_G04",
+      "lessonId": "L05",
+      "code": "D",
+      "title": "Cấu trúc chữ 的 lược bỏ danh từ trung tâm (新的, 大的, 热的)",
+      "formula": "Tính từ / Danh từ / Đại từ + 的  (thay cho Cụm định ngữ + Danh từ đã biết)",
+      "explanationVi": "Khi danh từ chính đã được nhắc tới ở vế trước hoặc cả hai người đều hiểu rõ, ta giữ lại 'Định ngữ + 的' và lược bỏ danh từ phía sau để câu ngắn gọn, tự nhiên.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "奶茶，我要小的。（= 小的奶茶）",
+          "pinyin": "Nǎichá, wǒ yào xiǎo de.",
+          "meaningVi": "Trà sữa, tôi lấy cốc nhỏ."
+        },
+        {
+          "type": "negative",
+          "hanzi": "房子很贵，我不买大的。（= 大的房子）",
+          "pinyin": "Fángzi hěn guì, wǒ bù mǎi dà de.",
+          "meaningVi": "Nhà đắt lắm, tôi không mua căn lớn đâu."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "越南的牛肉面很大，我想吃越南的。",
+          "pinyin": "Yuènán de niúròu miàn hěn dà, wǒ xiǎng chī Yuènán de.",
+          "meaningVi": "Mỳ bò của Việt Nam tô rất lớn, tôi muốn ăn mỳ của Việt Nam."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "这杯咖啡不热，我要热的。",
+          "pinyin": "Zhè bēi kāfēi bú rè, wǒ yào rè de.",
+          "meaningVi": "Cốc cà phê này không nóng, tôi muốn cốc nóng."
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [
+        "Không được bỏ chữ 的 ở cuối: '我要热' (sai) → '我要热的' (đúng)."
+      ],
+      "relatedExerciseIds": [
+        "L05_E02"
+      ],
+      "pdfPage": 9
+    },
+    {
+      "id": "L05_G05",
+      "lessonId": "L05",
+      "code": "E",
+      "title": "Trợ động từ 能 (néng) – Có thể (năng lực / điều kiện cho phép)",
+      "formula": "Chủ ngữ + 能 / 不能 / 能不能 + Động từ + Tân ngữ",
+      "explanationVi": "Biểu thị khả năng thực hiện được một hành động (tính năng của thiết bị, năng lực cá nhân) hoặc hoàn cảnh/điều kiện có cho phép hay không.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "我的手机能照相，也能上网。",
+          "pinyin": "Wǒ de shǒujī néng zhàoxiàng, yě néng shàngwǎng.",
+          "meaningVi": "Điện thoại của tôi chụp ảnh được và lên mạng cũng được."
+        },
+        {
+          "type": "negative",
+          "hanzi": "她不能喝乌龙茶。",
+          "pinyin": "Tā bù néng hē wūlóngchá.",
+          "meaningVi": "Cô ấy không thể uống trà ô long."
+        },
+        {
+          "type": "question",
+          "hanzi": "你能不能帮我买咖啡？",
+          "pinyin": "Nǐ néng bù néng bāng wǒ mǎi kāfēi?",
+          "meaningVi": "Bạn có thể giúp tôi mua cà phê được không?"
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [],
+      "relatedExerciseIds": [],
+      "pdfPage": 10
+    },
+    {
+      "id": "L06_G01",
+      "lessonId": "L06",
+      "code": "A",
+      "title": "有一点 (yǒu yīdiǎn) – Hơi, có một chút",
+      "formula": "Chủ ngữ + 有一点 + Tính từ / Động từ tâm lý",
+      "explanationVi": "Phó từ chỉ mức độ nhẹ (~10% trên thang: 不 0% → 有一点 10% → 很 80-90% → 最 100%). Thường dùng khi nhận xét điều gì hơi vượt mức mong muốn (hơi cay, hơi đắt, hơi xa, hơi nóng).",
+      "scale": [
+        {
+          "percent": "0%",
+          "word": "不"
+        },
+        {
+          "percent": "10%",
+          "word": "有一点"
+        },
+        {
+          "percent": "80-90%",
+          "word": "很"
+        },
+        {
+          "percent": "100%",
+          "word": "最"
+        }
+      ],
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "这碗牛肉面有一点辣。",
+          "pinyin": "Zhè wǎn niúròu miàn yǒu yīdiǎn là.",
+          "meaningVi": "Bát mỳ bò này hơi cay một chút."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我买的咖啡有一点热。",
+          "pinyin": "Wǒ mǎi de kāfēi yǒu yīdiǎn rè.",
+          "meaningVi": "Cà phê tôi mua hơi nóng."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "那只手机有一点贵。",
+          "pinyin": "Nà zhī shǒujī yǒu yīdiǎn guì.",
+          "meaningVi": "Chiếc điện thoại kia hơi đắt."
+        }
+      ],
+      "usageNotes": [
+        "有一点 luôn đứng TRƯỚC tính từ."
+      ],
+      "commonMistakes": [
+        "Không nhầm vị trí với 一点 đặt sau tính từ trong câu so sánh."
+      ],
+      "relatedExerciseIds": [
+        "L06_E01"
+      ],
+      "pdfPage": 4
+    },
+    {
+      "id": "L06_G02",
+      "lessonId": "L06",
+      "code": "B",
+      "title": "Phó từ mức độ cao nhất 最 (zuì) – Nhất",
+      "formula": "Chủ ngữ + 最 + (不) + Tính từ / Động từ tâm lý (喜欢, 爱, 想) / 常 + V",
+      "explanationVi": "Biểu thị mức độ đứng đầu (100%) trong một phạm vi so sánh.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "我最喜欢牛肉。",
+          "pinyin": "Wǒ zuì xǐhuan niúròu.",
+          "meaningVi": "Tôi thích thịt bò nhất."
+        },
+        {
+          "type": "negative",
+          "hanzi": "我最不喜欢臭的东西。",
+          "pinyin": "Wǒ zuì bù xǐhuan chòu de dōngxi.",
+          "meaningVi": "Tôi ghét nhất (không thích nhất) những thứ có mùi hôi."
+        },
+        {
+          "type": "question",
+          "hanzi": "你最喜欢吃什么呢？",
+          "pinyin": "Nǐ zuì xǐhuan chī shénme ne?",
+          "meaningVi": "Bạn thích ăn món gì nhất?"
+        },
+        {
+          "type": "question",
+          "hanzi": "早上最常吃什么？",
+          "pinyin": "Zǎoshang zuì cháng chī shénme?",
+          "meaningVi": "Buổi sáng thường hay ăn gì nhất?"
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [
+        "Chú ý vị trí: '最不喜欢' (không thích nhất), không viết '不最喜欢'."
+      ],
+      "relatedExerciseIds": [
+        "L06_E02"
+      ],
+      "pdfPage": 6
+    },
+    {
+      "id": "L06_G03",
+      "lessonId": "L06",
+      "code": "C",
+      "title": "Bổ ngữ trình độ với 得 (V + 得 + Adj)",
+      "formula": "Chủ ngữ + (Động từ + Tân ngữ) + Động từ + 得 + 很 / 不 / 真 + Tính từ",
+      "explanationVi": "Dùng để đánh giá, miêu tả mức độ/kết quả thường xuyên của một hành động (làm tốt, nấu ngon, nói giỏi...). Nếu động từ có mang tân ngữ (做饭, 说中文, 打篮球), phải lặp lại động từ trước 得 hoặc đưa tân ngữ lên trước.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "你做得很好。",
+          "pinyin": "Nǐ zuò de hěn hǎo.",
+          "meaningVi": "Bạn làm rất tốt."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "伯母做饭做得很好。",
+          "pinyin": "Bómǔ zuòfàn zuò de hěn hǎo.",
+          "meaningVi": "Bác gái nấu cơm rất ngon."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "她学中文学得不错。",
+          "pinyin": "Tā xué Zhōngwén xué de bùcuò.",
+          "meaningVi": "Cô ấy học tiếng Trung khá tốt."
+        },
+        {
+          "type": "negative",
+          "hanzi": "中文，他说得很不好。",
+          "pinyin": "Zhōngwén, tā shuō de hěn bù hǎo.",
+          "meaningVi": "Tiếng Trung anh ấy nói rất kém."
+        },
+        {
+          "type": "question",
+          "hanzi": "他打篮球打得好吗？",
+          "pinyin": "Tā dǎ lánqiú dǎ de hǎo ma?",
+          "meaningVi": "Anh ấy chơi bóng rổ có giỏi không?"
+        }
+      ],
+      "usageNotes": [
+        "Phủ định đặt chữ 不 ở SAU chữ 得: 做得不好 (không nói 不做得好)."
+      ],
+      "commonMistakes": [
+        "Sai: '她学中文得不错' → Đúng: '她学中文学得不错' hoặc '中文她学得不错'."
+      ],
+      "relatedExerciseIds": [
+        "L06_E03"
+      ],
+      "pdfPage": 7
+    },
+    {
+      "id": "L06_G04",
+      "lessonId": "L06",
+      "code": "D",
+      "title": "到 + Địa điểm + 来 / 去 (+ V) – Đến một nơi làm gì",
+      "formula": "Chủ ngữ + (Thời gian) + 到 + Địa điểm + 来 / 去 + (Động từ)",
+      "explanationVi": "Biểu thị di chuyển tới một địa điểm nào đó. Nếu địa điểm đó là chỗ của người nói thì dùng 来, nếu rời xa chỗ người nói thì dùng 去.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "他这个周末到台湾来。",
+          "pinyin": "Tā zhège zhōumò dào Táiwān lái.",
+          "meaningVi": "Cuối tuần này anh ấy sang Đài Loan (người nói đang ở Đài Loan)."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "老师明天到我们家来。",
+          "pinyin": "Lǎoshī míngtiān dào wǒmen jiā lái.",
+          "meaningVi": "Ngày mai thầy/cô giáo đến nhà chúng tôi."
+        },
+        {
+          "type": "negative",
+          "hanzi": "那家餐厅的菜不好吃。他们不到那家来吃饭。",
+          "pinyin": "Nà jiā cāntīng de cài bù hǎochī. Tāmen bú dào nà jiā lái chīfàn.",
+          "meaningVi": "Món ăn quán đó không ngon. Họ không đến quán đó ăn."
+        },
+        {
+          "type": "question",
+          "hanzi": "他们明天晚上到我家来吃饭，你要来吗？",
+          "pinyin": "Tāmen míngtiān wǎnshang dào wǒ jiā lái chīfàn, nǐ yào lái ma?",
+          "meaningVi": "Tối mai họ đến nhà tôi ăn cơm, bạn có đến không?"
+        }
+      ],
+      "usageNotes": [
+        "Địa điểm luôn kẹp Ở GIỮA 到 và 来/去 (到我家来, không nói 到来我家)."
+      ],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L07_E03"
+      ],
+      "pdfPage": 10
+    },
+    {
+      "id": "L06_G05",
+      "lessonId": "L06",
+      "code": "E",
+      "title": "Phân biệt 会 (huì – biết kỹ năng) vs 知道 (zhīdào – biết thông tin)",
+      "formula": "会 + Động từ (kỹ năng học được)  |  知道 + Thông tin / Mệnh đề / 怎么做",
+      "explanationVi": "'会' chỉ kỹ năng phải qua học tập, rèn luyện mới làm được (nấu ăn, bơi lội, nói ngoại ngữ, lái xe). '知道' chỉ việc nắm được một thông tin, sự thật hay biết cách làm.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "他哥哥会踢足球。 / 他知道哥哥会踢足球。",
+          "pinyin": "Tā gēge huì tī zúqiú. / Tā zhīdào gēge huì tī zúqiú.",
+          "meaningVi": "Anh trai cậu ấy biết đá bóng. / Cậu ấy biết chuyện anh trai biết đá bóng."
+        },
+        {
+          "type": "negative",
+          "hanzi": "他的妈妈不会煮饭。 / 他的妈妈不知道怎么做。",
+          "pinyin": "Tā de māma bú huì zhǔfàn. / Tā de māma bù zhīdào zěnme zuò.",
+          "meaningVi": "Mẹ anh ấy không biết nấu cơm. / Mẹ anh ấy không biết làm thế nào."
+        },
+        {
+          "type": "negative",
+          "hanzi": "我的家人都不会打棒球。 / 我的家人都不知道棒球是什么。",
+          "pinyin": "Wǒ de jiārén dōu bú huì dǎ bàngqiú. / Wǒ de jiārén dōu bù zhīdào bàngqiú shì shénme.",
+          "meaningVi": "Nhà tôi không ai biết chơi bóng chày. / Nhà tôi không ai biết bóng chày là gì."
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [
+        "Không dùng 知道 trực tiếp trước danh từ ngôn ngữ để chỉ năng lực ('我不会中文' / '我会说中文', không nói '我知道说中文')."
+      ],
+      "relatedExerciseIds": [
+        "L06_E04"
+      ],
+      "pdfPage": 11
+    },
+    {
+      "id": "L07_G01",
+      "lessonId": "L07",
+      "code": "A",
+      "title": "Động từ & Giới từ 在 (zài) cùng Phương vị từ",
+      "formula": "A + 在 + B + (Phương vị từ: 前面 / 后面 / 里面 / 外面 / 旁边 / 附近) (+ Động từ)",
+      "explanationVi": "1) '在' làm động từ chính: chỉ sự vật/người đang nằm ở đâu (图书馆在宿舍后面). 2) '在 + Địa điểm' làm trạng ngữ đứng TRƯỚC động từ: chỉ hành động diễn ra tại đâu (我爸爸早上在学校看书).",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "餐厅在学校的一楼。",
+          "pinyin": "Cāntīng zài xuéxiào de yī lóu.",
+          "meaningVi": "Nhà ăn ở tầng 1 của trường học."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "图书馆在宿舍后面。",
+          "pinyin": "Túshūguǎn zài sùshè hòumiàn.",
+          "meaningVi": "Thư viện ở phía sau ký túc xá."
+        },
+        {
+          "type": "negative",
+          "hanzi": "他在外面游泳，不在里面。",
+          "pinyin": "Tā zài wàimiàn yóuyǒng, bú zài lǐmiàn.",
+          "meaningVi": "Anh ấy bơi ở bên ngoài, không ở bên trong."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我爸爸早上在学校看书。",
+          "pinyin": "Wǒ bàba zǎoshang zài xuéxiào kàn shū.",
+          "meaningVi": "Buổi sáng bố tôi đọc sách ở trường."
+        }
+      ],
+      "usageNotes": [
+        "Khác biệt vị trí chữ 的: '学校(的)前面' = phía trước của trường; còn '前面的学校' = ngôi trường ở phía trước."
+      ],
+      "commonMistakes": [
+        "Không đặt '在 + Địa điểm' ở cuối câu sau động từ như tiếng Việt."
+      ],
+      "relatedExerciseIds": [
+        "L07_E01"
+      ],
+      "pdfPage": 4
+    },
+    {
+      "id": "L07_G02",
+      "lessonId": "L07",
+      "code": "B",
+      "title": "Động từ lặp lại VV (看看, 想想, 帮帮)",
+      "formula": "Động từ đơn: V → VV  |  Động từ ly hợp (VO): V O → V V O (看看书, 喝喝茶, 上上网)",
+      "explanationVi": "Lặp lại động từ biểu thị hành động diễn ra trong thời gian ngắn, mang ý 'làm thử một chút' hoặc ngữ khí nhẹ nhàng, thoải mái, không gò bó.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "他们学校在花莲。我想去看看。",
+          "pinyin": "Tāmen xuéxiào zài Huālián. Wǒ xiǎng qù kànkan.",
+          "meaningVi": "Trường họ ở Hoa Liên. Tôi muốn đến xem thử."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "在家看看书、喝喝茶、上上网，也去学校打打篮球。",
+          "pinyin": "Zài jiā kànkan shū, hēhe chá, shàngshang wǎng, yě qù xuéxiào dǎda lánqiú.",
+          "meaningVi": "Ở nhà đọc sách, uống trà, lướt mạng đôi chút, rồi cũng ra trường chơi bóng rổ."
+        },
+        {
+          "type": "question",
+          "hanzi": "帮帮我，好不好？",
+          "pinyin": "Bāngbang wǒ, hǎo bù hǎo?",
+          "meaningVi": "Giúp mình một tay nhé, được không?"
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我们今天晚上去哪里吃饭？— 我想想。",
+          "pinyin": "Wǒmen jīntiān wǎnshang qù nǎlǐ chīfàn? — Wǒ xiǎngxiang.",
+          "meaningVi": "Tối nay chúng mình đi đâu ăn? — Để mình nghĩ xem nào."
+        }
+      ],
+      "usageNotes": [
+        "Với động từ ly hợp như 看书, 喝茶, 上网, 打篮球: chỉ lặp lại chữ động từ đầu (看看书), KHÔNG lặp cả hai chữ (*看书看书)."
+      ],
+      "commonMistakes": [],
+      "relatedExerciseIds": [],
+      "pdfPage": 7
+    },
+    {
+      "id": "L07_G03",
+      "lessonId": "L07",
+      "code": "C",
+      "title": "不是 + 很 + Tính từ – Không ... lắm (phủ định giảm nhẹ)",
+      "formula": "Chủ ngữ + 不是很 + Tính từ",
+      "explanationVi": "Thay vì phủ định thẳng thừng (不贵, 不好), dùng '不是很 + Adj' giúp lời nhận xét uyển chuyển, lịch sự hơn ('không đắt lắm', 'không nhiều lắm', 'không khó lắm').",
+      "examples": [
+        {
+          "type": "negative",
+          "hanzi": "她吃的不是很多，还能吃一个面包。",
+          "pinyin": "Tā chī de bú shì hěn duō, hái néng chī yí ge miànbāo.",
+          "meaningVi": "Cô ấy ăn không nhiều lắm, vẫn ăn thêm được một cái bánh mì."
+        },
+        {
+          "type": "negative",
+          "hanzi": "这只手机不是很贵。你可以买一只。",
+          "pinyin": "Zhè zhī shǒujī bú shì hěn guì. Nǐ kěyǐ mǎi yì zhī.",
+          "meaningVi": "Chiếc điện thoại này không đắt lắm. Bạn có thể mua một chiếc."
+        },
+        {
+          "type": "negative",
+          "hanzi": "今天我们学的中文不是很难。我都会说了。",
+          "pinyin": "Jīntiān wǒmen xué de Zhōngwén bú shì hěn nán. Wǒ dōu huì shuō le.",
+          "meaningVi": "Tiếng Trung hôm nay chúng ta học không khó lắm. Tôi đều biết nói cả rồi."
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L07_E02"
+      ],
+      "pdfPage": 10
+    },
+    {
+      "id": "L08_G01",
+      "lessonId": "L08",
+      "code": "A",
+      "title": "Trật tự câu đầy đủ: Chủ ngữ + Thời gian + Địa điểm + Hành động",
+      "formula": "Chủ ngữ + Thời gian + (跟 + Người) + 在 / 到 / 去 + Địa điểm + Động từ",
+      "explanationVi": "Quy tắc vàng về trật tự trạng ngữ trong câu tiếng Trung: Thời gian đứng TRƯỚC Địa điểm, và cả hai đều đứng TRƯỚC Động từ chính.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "我和朋友九点二十分在大安KTV见面。",
+          "pinyin": "Wǒ hé péngyou jiǔ diǎn èrshí fēn zài Dà'ān KTV jiànmiàn.",
+          "meaningVi": "Tôi và bạn gặp mặt lúc 9 giờ 20 tại KTV Đại An."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "他们下午在教室写书法。",
+          "pinyin": "Tāmen xiàwǔ zài jiàoshì xiě shūfǎ.",
+          "meaningVi": "Buổi chiều họ viết thư pháp ở phòng học."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "你们明天11点到我家来吃牛肉面。",
+          "pinyin": "Nǐmen míngtiān shíyī diǎn dào wǒ jiā lái chī niúròu miàn.",
+          "meaningVi": "11 giờ ngày mai các bạn đến nhà tôi ăn mỳ bò nhé."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我昨天晚上到我家附近的咖啡店喝咖啡。",
+          "pinyin": "Wǒ zuótiān wǎnshang dào wǒ jiā fùjìn de kāfēidiàn hē kāfēi.",
+          "meaningVi": "Tối qua tôi đến quán cà phê gần nhà uống cà phê."
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L08_E01"
+      ],
+      "pdfPage": 4
+    },
+    {
+      "id": "L08_G02",
+      "lessonId": "L08",
+      "code": "B",
+      "title": "从 A 到 B – Từ A đến B (Thời gian & Khoảng cách)",
+      "formula": "从 + Điểm bắt đầu (Thời gian / Địa điểm) + 到 + Điểm kết thúc",
+      "explanationVi": "Dùng để diễn tả một khoảng thời gian từ lúc nào đến lúc nào, hoặc khoảng cách không gian từ nơi này đến nơi khác.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "从早上七点到中午十二点最便宜。",
+          "pinyin": "Cóng zǎoshang qī diǎn dào zhōngwǔ shí'èr diǎn zuì piányi.",
+          "meaningVi": "Từ 7 giờ sáng đến 12 giờ trưa là rẻ nhất."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我今天从早上到晚上都有空。",
+          "pinyin": "Wǒ jīntiān cóng zǎoshang dào wǎnshang dōu yǒukòng.",
+          "meaningVi": "Hôm nay từ sáng đến tối tôi đều rảnh."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "从我家到那个游泳池有一点远。",
+          "pinyin": "Cóng wǒ jiā dào nàge yóuyǒngchí yǒu yīdiǎn yuǎn.",
+          "meaningVi": "Từ nhà tôi đến hồ bơi đó hơi xa một chút."
+        },
+        {
+          "type": "question",
+          "hanzi": "从图书馆到你的宿舍远不远？",
+          "pinyin": "Cóng túshūguǎn dào nǐ de sùshè yuǎn bù yuǎn?",
+          "meaningVi": "Từ thư viện đến ký túc xá của bạn có xa không?"
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [],
+      "relatedExerciseIds": [],
+      "pdfPage": 6
+    },
+    {
+      "id": "L08_G03",
+      "lessonId": "L08",
+      "code": "C",
+      "title": "在 + Động từ – Đang làm gì (Thể tiếp diễn)",
+      "formula": "Chủ ngữ + 在 + Động từ + Tân ngữ  (Phủ định: 不是在 + V / 没在 + V)",
+      "explanationVi": "Khi '在' đứng trực tiếp trước động từ (không kèm địa điểm), nó là phó từ chỉ hành động đang diễn ra ngay tại thời điểm nói hoặc thời điểm được nhắc tới.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "李老师在上课。",
+          "pinyin": "Lǐ lǎoshī zài shàngkè.",
+          "meaningVi": "Thầy/cô Lý đang dạy học."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "你看！陈先生在唱歌。",
+          "pinyin": "Nǐ kàn! Chén xiānsheng zài chànggē.",
+          "meaningVi": "Bạn nhìn kìa! Anh Trần đang hát."
+        },
+        {
+          "type": "negative",
+          "hanzi": "他不是在看书，他在看篮球比赛。",
+          "pinyin": "Tā bú shì zài kàn shū, tā zài kàn lánqiú bǐsài.",
+          "meaningVi": "Anh ấy không phải đang đọc sách, anh ấy đang xem thi đấu bóng rổ."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "昨天下午5:00我在做饭。",
+          "pinyin": "Zuótiān xiàwǔ wǔ diǎn wǒ zài zuòfàn.",
+          "meaningVi": "5 giờ chiều hôm qua tôi đang nấu cơm."
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L08_E02"
+      ],
+      "pdfPage": 10
+    },
+    {
+      "id": "L08_G04",
+      "lessonId": "L08",
+      "code": "D",
+      "title": "每 (měi – mỗi) kết hợp với 都",
+      "formula": "每 + (一) + Lượng từ + Danh từ + 都 + Động từ / Tính từ",
+      "explanationVi": "'每' đi kèm lượng từ và danh từ (每个人, 每一本书; riêng 天, 年 không cần lượng từ: 每天, 每年), thường phối hợp với phó từ '都' ở phía sau. Phủ định bộ phận dùng '不是每...都...' (không phải mỗi/mọi... đều...).",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "她每天都要上课。",
+          "pinyin": "Tā měitiān dōu yào shàngkè.",
+          "meaningVi": "Ngày nào cô ấy cũng phải đi học."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "每个人都喜欢钱。",
+          "pinyin": "Měi ge rén dōu xǐhuan qián.",
+          "meaningVi": "Ai (mỗi người) cũng đều thích tiền."
+        },
+        {
+          "type": "negative",
+          "hanzi": "我觉得不是每一本都很好看。",
+          "pinyin": "Wǒ juéde bú shì měi yì běn dōu hěn hǎokàn.",
+          "meaningVi": "Tôi thấy không phải cuốn nào cũng đều hay."
+        },
+        {
+          "type": "negative",
+          "hanzi": "他们兄弟不是每个人都喜欢运动。",
+          "pinyin": "Tāmen xiōngdì bú shì měi ge rén dōu xǐhuan yùndòng.",
+          "meaningVi": "Anh em họ không phải ai cũng thích thể thao."
+        }
+      ],
+      "usageNotes": [
+        "天, 年, 周/星期 có thể đi trực tiếp sau 每 (每天, 每年, 每周) hoặc có 个 với 星期 (每个星期)."
+      ],
+      "commonMistakes": [
+        "Thiếu lượng từ với danh từ thường: *每人 → 每个人; *每书 → 每一本书 / 每本书."
+      ],
+      "relatedExerciseIds": [
+        "L08_E03"
+      ],
+      "pdfPage": 12
+    },
+    {
+      "id": "L09_G01",
+      "lessonId": "L09",
+      "code": "A",
+      "title": "Giới từ 跟 (gēn) – Cùng với",
+      "formula": "Chủ ngữ 1 + (Thời gian / Trợ động từ: 想, 要, 不) + 跟 + Chủ ngữ 2 + (一起) + Động từ",
+      "explanationVi": "Tương tự '和', giới từ '跟' mang nghĩa 'cùng với ai làm gì'. Các phó từ phủ định (不, 没) hoặc động từ năng nguyện (想, 要) thường đặt TRƯỚC '跟'.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "我跟朋友在餐厅吃饭。",
+          "pinyin": "Wǒ gēn péngyou zài cāntīng chīfàn.",
+          "meaningVi": "Tôi ăn cơm cùng bạn ở nhà hàng."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我周末要跟同学去参观故宫。",
+          "pinyin": "Wǒ zhōumò yào gēn tóngxué qù cānguān Gùgōng.",
+          "meaningVi": "Cuối tuần tôi định cùng bạn học đi tham quan Cố Cung."
+        },
+        {
+          "type": "negative",
+          "hanzi": "我今天不跟同学去上书法课。",
+          "pinyin": "Wǒ jīntiān bù gēn tóngxué qù shàng shūfǎ kè.",
+          "meaningVi": "Hôm nay tôi không đi học thư pháp cùng bạn học."
+        },
+        {
+          "type": "question",
+          "hanzi": "你要跟我一起去吃越南菜吗？",
+          "pinyin": "Nǐ yào gēn wǒ yīqǐ qù chī Yuènán cài ma?",
+          "meaningVi": "Bạn có muốn cùng tôi đi ăn món Việt không?"
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [
+        "Đặt 不 sai chỗ: *我跟同学不去 → Đúng: 我不跟同学去."
+      ],
+      "relatedExerciseIds": [
+        "L09_E01"
+      ],
+      "pdfPage": 4
+    },
+    {
+      "id": "L09_G02",
+      "lessonId": "L09",
+      "code": "B",
+      "title": "Từ nghi vấn 怎么 (zěnme) – Làm thế nào & Tại sao",
+      "formula": "1) Hỏi cách thức: 怎么 + Động từ (怎么去, 怎么做)  |  2) Hỏi lý do khẩu ngữ: 怎么 + 不/没... (= 为什么)",
+      "explanationVi": "Khi đứng trước động từ hành động, '怎么' hỏi phương thức/cách thức thực hiện. Trong khẩu ngữ, '怎么 + phủ định/ngạc nhiên' còn mang nghĩa 'sao lại / tại sao' tương đương '为什么'.",
+      "examples": [
+        {
+          "type": "question",
+          "hanzi": "你们怎么去？— 我想坐火车去。",
+          "pinyin": "Nǐmen zěnme qù? — Wǒ xiǎng zuò huǒchē qù.",
+          "meaningVi": "Các bạn đi bằng gì? — Tôi muốn đi bằng tàu hỏa."
+        },
+        {
+          "type": "question",
+          "hanzi": "你知道这种甜点怎么做吗？",
+          "pinyin": "Nǐ zhīdào zhè zhǒng tiándiǎn zěnme zuò ma?",
+          "meaningVi": "Bạn có biết món tráng miệng này làm thế nào không?"
+        },
+        {
+          "type": "question",
+          "hanzi": "你怎么不来？（= 你为什么不来？）",
+          "pinyin": "Nǐ zěnme bù lái?",
+          "meaningVi": "Sao bạn lại không đến?"
+        }
+      ],
+      "usageNotes": [
+        "Phân biệt: '怎么 + V' (làm bằng cách nào) khác với '怎么样' (đứng cuối câu hỏi đánh giá: như thế nào)."
+      ],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L09_E02"
+      ],
+      "pdfPage": 6
+    },
+    {
+      "id": "L09_G03",
+      "lessonId": "L09",
+      "code": "C & E",
+      "title": "Câu so sánh với 比较 (tương đối/hơn) và A 比 B + Adj",
+      "formula": "1) So sánh ngầm: A + 比较 + Adj/V tâm lý  |  2) So sánh trực tiếp: A + 比 + B + Adj",
+      "explanationVi": "'比较' dùng khi đối tượng so sánh đã hiểu ngầm ('khá là / ... hơn'). Khi nêu rõ hai đối tượng A và B để so sánh hơn, dùng cấu trúc 'A 比 B + Tính từ'.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "坐高铁比较快。 / 我家姐姐比较会做饭。",
+          "pinyin": "Zuò gāotiě bǐjiào kuài. / Wǒ jiā jiějie bǐjiào huì zuòfàn.",
+          "meaningVi": "Đi tàu cao tốc nhanh hơn. / Chị gái nhà tôi nấu ăn khéo hơn."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "今天比昨天热。",
+          "pinyin": "Jīntiān bǐ zuótiān rè.",
+          "meaningVi": "Hôm nay nóng hơn hôm qua."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "坐出租车比坐公车贵。",
+          "pinyin": "Zuò chūzūchē bǐ zuò gōngchē guì.",
+          "meaningVi": "Đi taxi đắt hơn đi xe buýt."
+        },
+        {
+          "type": "question",
+          "hanzi": "你们的学校比他们的远吗？",
+          "pinyin": "Nǐmen de xuéxiào bǐ tāmen de yuǎn ma?",
+          "meaningVi": "Trường của các bạn có xa hơn trường của họ không?"
+        }
+      ],
+      "usageNotes": [
+        "Trong câu so sánh 'A 比 B + Adj', TUYỆT ĐỐI KHÔNG dùng phó từ 很, 真, 非常 trước tính từ (*他比我很高 → 他比我高)."
+      ],
+      "commonMistakes": [
+        "Sai: '今天比昨天很热' → Đúng: '今天比昨天热'."
+      ],
+      "relatedExerciseIds": [
+        "L09_E03"
+      ],
+      "pdfPage": 11
+    },
+    {
+      "id": "L09_G04",
+      "lessonId": "L09",
+      "code": "D",
+      "title": "Cấu trúc song hành 又 A 又 B – Vừa A vừa B",
+      "formula": "Chủ ngữ + 又 + Tính từ/Động từ 1 + 又 + Tính từ/Động từ 2",
+      "explanationVi": "Biểu thị hai tính chất hoặc hai trạng thái cùng tồn tại song song ở một đối tượng (cả hai vế thường cùng mang sắc thái tích cực hoặc cùng tiêu cực).",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "这家餐厅的菜又好吃又便宜。",
+          "pinyin": "Zhè jiā cāntīng de cài yòu hǎochī yòu piányi.",
+          "meaningVi": "Món ăn quán này vừa ngon vừa rẻ."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "坐高铁又快又舒服，但是有一点贵。",
+          "pinyin": "Zuò gāotiě yòu kuài yòu shūfu, dànshì yǒu yīdiǎn guì.",
+          "meaningVi": "Đi tàu cao tốc vừa nhanh vừa thoải mái, nhưng hơi đắt."
+        },
+        {
+          "type": "negative",
+          "hanzi": "我的手机又不能照相又不能上网，我要买新的。",
+          "pinyin": "Wǒ de shǒujī yòu bù néng zhàoxiàng yòu bù néng shàngwǎng, wǒ yào mǎi xīn de.",
+          "meaningVi": "Điện thoại của tôi vừa không chụp ảnh được vừa không lên mạng được, tôi muốn mua cái mới."
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [],
+      "relatedExerciseIds": [],
+      "pdfPage": 12
+    },
+    {
+      "id": "L10_G01",
+      "lessonId": "L10",
+      "code": "A & B",
+      "title": "Hệ thống Thời gian – Thời lượng & Câu hỏi 多久 (Bao lâu)",
+      "formula": "1) Thời điểm: Năm → Tháng → Ngày → Thứ → Buổi → Giờ  |  2) Thời lượng: Chủ ngữ + Động từ + Thời lượng (+ 的 + Tân ngữ)",
+      "explanationVi": "Phân biệt rõ Thời điểm (khi nào: 九月三十号, 上个星期, 明年) đặt TRƯỚC động từ, và Thời lượng (kéo dài bao lâu: 一年半, 两个半月, 四五天, 多久) thường đặt SAU động từ.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "2026年9月25号星期五，晚上6点30分我们上中文课。",
+          "pinyin": "Èrlíng'èrliù nián jiǔyuè èrshíwǔ hào xīngqīwǔ, wǎnshang liù diǎn sānshí fēn wǒmen shàng Zhōngwén kè.",
+          "meaningVi": "6 giờ 30 tối thứ Sáu ngày 25/9/2026 chúng tôi học tiếng Trung."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "中文，我想学一年半。",
+          "pinyin": "Zhōngwén, wǒ xiǎng xué yì nián bàn.",
+          "meaningVi": "Tiếng Trung, tôi muốn học một năm rưỡi."
+        },
+        {
+          "type": "question",
+          "hanzi": "你打算在中国学多久的中文？— 我想学四年的中文。",
+          "pinyin": "Nǐ dǎsuàn zài Zhōngguó xué duōjiǔ de Zhōngwén? — Wǒ xiǎng xué sì nián de Zhōngwén.",
+          "meaningVi": "Bạn dự định học tiếng Trung ở Trung Quốc bao lâu? — Tôi muốn học 4 năm."
+        }
+      ],
+      "usageNotes": [
+        "Chú ý vị trí chữ 半 (rưỡi): '一年半' (1 năm rưỡi), '一个半月' (1 tháng rưỡi), '两个半小时' (2 tiếng rưỡi)."
+      ],
+      "commonMistakes": [
+        "Nhầm '两个半月' (2 tháng rưỡi) với '半个月' (nửa tháng)."
+      ],
+      "relatedExerciseIds": [
+        "L10_E01"
+      ],
+      "pdfPage": 4
+    },
+    {
+      "id": "L10_G02",
+      "lessonId": "L10",
+      "code": "C",
+      "title": "...的时候 (Lúc / Khi...) & 有时候... 有时候... (Có lúc... có lúc...)",
+      "formula": "Cụm động từ / Mệnh đề + 的时候 ， Chủ ngữ + ...  |  有时候 + V1 ， 有时候 + V2",
+      "explanationVi": "Đặt '...的时候' sau một hành động/trạng thái để tạo trạng ngữ chỉ thời gian 'khi / lúc...'. Dùng cặp '有时候... 有时候...' để liệt kê các hoạt động khác nhau tùy thời điểm.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "在山上看风景的时候，我觉得很舒服。",
+          "pinyin": "Zài shānshàng kàn fēngjǐng de shíhou, wǒ juéde hěn shūfu.",
+          "meaningVi": "Lúc ngắm cảnh trên núi, tôi cảm thấy rất dễ chịu."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "你有空的时候，请到我家来玩。",
+          "pinyin": "Nǐ yǒukòng de shíhou, qǐng dào wǒ jiā lái wán.",
+          "meaningVi": "Khi nào bạn rảnh, mời đến nhà tôi chơi."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我在图书馆的时候，有时候看书，有时候上网。",
+          "pinyin": "Wǒ zài túshūguǎn de shíhou, yǒu shíhou kàn shū, yǒu shíhou shàngwǎng.",
+          "meaningVi": "Khi ở thư viện, có lúc tôi đọc sách, có lúc lên mạng."
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [
+        "Viết theo thứ tự tiếng Việt *时候我有空 → Đúng: 我有空的时候."
+      ],
+      "relatedExerciseIds": [
+        "L10_E02"
+      ],
+      "pdfPage": 10
+    },
+    {
+      "id": "L11_G01",
+      "lessonId": "L11",
+      "code": "A",
+      "title": "Cấu trúc thử nghiệm VV看 (吃吃看, 说说看, 听听看)",
+      "formula": "Động từ lặp lại (VV) + 看",
+      "explanationVi": "Thêm chữ '看' vào sau động từ lặp lại để khuyên nhủ hoặc bày tỏ ý muốn 'thử làm điều gì đó xem sao'.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "给你一块，吃吃看。",
+          "pinyin": "Gěi nǐ yí kuài, chīchī kàn.",
+          "meaningVi": "Cho bạn một miếng này, ăn thử xem."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "听说你唱得很好听，我想听听看。",
+          "pinyin": "Tīngshuō nǐ chàng de hěn hǎotīng, wǒ xiǎng tīngtīng kàn.",
+          "meaningVi": "Nghe nói bạn hát hay lắm, tôi muốn nghe thử xem."
+        },
+        {
+          "type": "question",
+          "hanzi": "不知道阿王这周末要不要跟我们一起去玩，你问问看？",
+          "pinyin": "Bù zhīdào Ā-Wáng zhè zhōumò yào bú yào gēn wǒmen yīqǐ qù wán, nǐ wènwen kàn?",
+          "meaningVi": "Không biết cuối tuần này A Vương có đi chơi cùng tụi mình không, bạn hỏi thử xem?"
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L11_E01"
+      ],
+      "pdfPage": 4
+    },
+    {
+      "id": "L11_G02",
+      "lessonId": "L11",
+      "code": "B",
+      "title": "Tính từ lặp lại AA的 (香香的, 甜甜的, 矮矮的)",
+      "formula": "Tính từ đơn âm tiết lặp lại (AA) + 的 (+ Danh từ)",
+      "explanationVi": "Lặp lại tính từ đơn âm tiết kèm '的' giúp làm nhẹ sắc thái miêu tả, tạo cảm giác dễ thương, sinh động và gần gũi (hơi thơm thơm, ngọt dịu, nho nhỏ, cao cao...).",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "香香的、甜甜的，很好吃。",
+          "pinyin": "Xiāngxiāng de, tiántián de, hěn hǎochī.",
+          "meaningVi": "Thơm thơm, ngọt ngọt, rất ngon."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "牛肉面是辣辣的，不是太辣，可以！",
+          "pinyin": "Niúròu miàn shì làlà de, bú shì tài là, kěyǐ!",
+          "meaningVi": "Mỳ bò cay cay vừa phải, không quá cay, ăn được!"
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "你看！矮矮的，穿黄色衣服的那个人。",
+          "pinyin": "Nǐ kàn! Ǎi'ǎi de, chuān huángsè yīfu de nàge rén.",
+          "meaningVi": "Nhìn kìa! Cái người thấp thấp mặc áo màu vàng kia kìa."
+        }
+      ],
+      "usageNotes": [
+        "Đã dùng dạng lặp lại AA的 thì KHÔNG thêm các phó từ mức độ 很, 非常, 太 ở phía trước (*很甜甜的)."
+      ],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L11_E01"
+      ],
+      "pdfPage": 6
+    },
+    {
+      "id": "L11_G03",
+      "lessonId": "L11",
+      "code": "C & D",
+      "title": "Cụm danh từ phức làm chủ ngữ & Cặp liên từ 因为... 所以...",
+      "formula": "1) [Mệnh đề miêu tả + 的 + Danh từ] + Vị ngữ  |  2) 因为 + Nguyên nhân ， 所以 + Kết quả",
+      "explanationVi": "1) Mọi cụm miêu tả dài ('người mặc áo đỏ', 'hồ bơi ở ven biển') đều đặt trước 的 + Danh từ để làm chủ ngữ. 2) '因为... 所以...' nối mệnh đề nguyên nhân và kết quả (có thể lược bớt 1 trong 2 từ, hoặc đảo thành '...是因为...' để nhấn mạnh nguyên nhân).",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "穿红衣服的这个是我女朋友。",
+          "pinyin": "Chuān hóng yīfu de zhège shì wǒ nǚpéngyou.",
+          "meaningVi": "Người mặc áo đỏ này là bạn gái tôi."
+        },
+        {
+          "type": "negative",
+          "hanzi": "离这里很近的火车站现在不能去。",
+          "pinyin": "Lí zhèlǐ hěn jìn de huǒchēzhàn xiànzài bù néng qù.",
+          "meaningVi": "Nhà ga xe lửa ở rất gần đây hiện không tới được."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "因为现在去玩的人比较少，所以旅馆不太贵。",
+          "pinyin": "Yīnwèi xiànzài qù wán de rén bǐjiào shǎo, suǒyǐ lǚguǎn bú tài guì.",
+          "meaningVi": "Bởi vì hiện giờ người đi chơi khá ít, cho nên khách sạn không đắt lắm."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我们想吃冷的东西是因为天气很热。",
+          "pinyin": "Wǒmen xiǎng chī lěng de dōngxi shì yīnwèi tiānqì hěn rè.",
+          "meaningVi": "Chúng tôi muốn ăn đồ lạnh là bởi vì thời tiết rất nóng."
+        }
+      ],
+      "usageNotes": [
+        "Mở rộng: Phân biệt '因为 + Nguyên nhân, 所以...' với '为了 + Mục tiêu, 所以...' (为了学好中文，所以我每天学习)."
+      ],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L11_E02"
+      ],
+      "pdfPage": 10
+    },
+    {
+      "id": "L12_G01",
+      "lessonId": "L12",
+      "code": "A & B",
+      "title": "Cấu trúc chỉ mục đích 来 + V & Phó từ 就 (nhấn mạnh sự nhanh/sớm)",
+      "formula": "1) Chủ ngữ + 来 + Động từ (đến để làm gì)  |  2) Khoảng thời gian / Điều kiện + 就 + Động từ + 了",
+      "explanationVi": "1) '来 + V' biểu đạt mục đích khi đến một nơi (phủ định: 不是来 + V). 2) '就' đứng sau cụm thời gian ngắn để nhấn mạnh hành động diễn ra rất nhanh, sớm hoặc dễ dàng ('chỉ... là đã...').",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "我是白如玉，来看房子。",
+          "pinyin": "Wǒ shì Bái Rúyù, lái kàn fángzi.",
+          "meaningVi": "Tôi là Bạch Như Ngọc, đến để xem nhà."
+        },
+        {
+          "type": "negative",
+          "hanzi": "我不是来玩，我来上课。",
+          "pinyin": "Wǒ bú shì lái wán, wǒ lái shàngkè.",
+          "meaningVi": "Tôi không phải đến chơi, tôi đến học."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "我的学校很近，走路五分钟就到了！",
+          "pinyin": "Wǒ de xuéxiào hěn jìn, zǒulù wǔ fēnzhōng jiù dào le!",
+          "meaningVi": "Trường tôi gần lắm, đi bộ 5 phút là tới rồi!"
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "坐一下就好了！",
+          "pinyin": "Zuò yīxià jiù hǎo le!",
+          "meaningVi": "Ngồi nghỉ một lát là khỏe ngay thôi!"
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L12_E01"
+      ],
+      "pdfPage": 4
+    },
+    {
+      "id": "L12_G02",
+      "lessonId": "L12",
+      "code": "C",
+      "title": "Tổng hợp 3 âm đọc và cách dùng của chữ 得 (de / dé / děi)",
+      "formula": "1) de: V + 得 + Adj (bổ ngữ)  |  2) dé: 记得 (nhớ), 得到 (đạt được)  |  3) děi: 得 + V (= 要, phải/bắt buộc)",
+      "explanationVi": "Cùng một chữ Hán '得' nhưng có 3 cách phát âm và chức năng ngữ pháp hoàn toàn khác nhau cần phân biệt theo ngữ cảnh câu.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "[de] 他说中文说得很好。 / 甜点他做得很好。",
+          "pinyin": "Tā shuō Zhōngwén shuō de hěn hǎo.",
+          "meaningVi": "Anh ấy nói tiếng Trung rất tốt (trợ từ bổ ngữ trình độ, đọc nhẹ 'de')."
+        },
+        {
+          "type": "negative",
+          "hanzi": "[dé] 我不记得了。",
+          "pinyin": "Wǒ bú jìdé le.",
+          "meaningVi": "Tôi không nhớ nữa (trong từ 记得 / 得到, đọc thanh 2 'dé')."
+        },
+        {
+          "type": "affirmative",
+          "hanzi": "[děi] 现在我得走了。 / 不过你得自己付钱。",
+          "pinyin": "Xiànzài wǒ děi zǒu le. / Búguò nǐ děi zìjǐ fù qián.",
+          "meaningVi": "Bây giờ tôi phải đi rồi. / Có điều bạn phải tự trả tiền (trợ động từ 'phải', đọc thanh 3 'děi')."
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L12_E02"
+      ],
+      "pdfPage": 10
+    },
+    {
+      "id": "L12_G03",
+      "lessonId": "L12",
+      "code": "D",
+      "title": "Phó từ / Trợ động từ 会 (huì) – Sẽ, khả năng xảy ra trong tương lai",
+      "formula": "Chủ ngữ + (Thời gian tương lai) + 会 / 不会 / 会不会 + Động từ",
+      "explanationVi": "Ngoài nghĩa 'biết kỹ năng học được' (Bài 6), '会' còn dùng để dự đoán hoặc hứa hẹn một sự việc sẽ xảy ra trong tương lai.",
+      "examples": [
+        {
+          "type": "affirmative",
+          "hanzi": "今天我会去看看。",
+          "pinyin": "Jīntiān wǒ huì qù kànkan.",
+          "meaningVi": "Hôm nay tôi sẽ qua xem thử."
+        },
+        {
+          "type": "negative",
+          "hanzi": "下午我不会在这儿。",
+          "pinyin": "Xiàwǔ wǒ bú huì zài zhèr.",
+          "meaningVi": "Buổi chiều tôi sẽ không ở đây."
+        },
+        {
+          "type": "question",
+          "hanzi": "你手机已经很旧了，会买新一个吗？",
+          "pinyin": "Nǐ shǒujī yǐjīng hěn jiù le, huì mǎi xīn yí ge ma?",
+          "meaningVi": "Điện thoại bạn cũ lắm rồi, bạn sẽ mua chiếc mới chứ?"
+        }
+      ],
+      "usageNotes": [],
+      "commonMistakes": [],
+      "relatedExerciseIds": [
+        "L12_E03"
+      ],
+      "pdfPage": 11
+    }
+  ]
+}

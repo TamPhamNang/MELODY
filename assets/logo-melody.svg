@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Nền ấn chương Đỏ son & viền Vàng đồng mảnh -->
+  <rect width="64" height="64" rx="14" fill="#A83232"/>
+  <rect x="3" y="3" width="58" height="58" rx="11.5" stroke="#E8C98E" stroke-opacity="0.45" stroke-width="1.4"/>
+
+  <!-- Chấm nốt nhạc phụ trang trí (Vàng đồng) -->
+  <circle cx="51" cy="43" r="2.2" fill="#E8C98E" opacity="0.85"/>
+  <path d="M53.2 43V34.5C55.8 35.3 57.2 37 57 39.2" stroke="#E8C98E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+
+  <!-- Thân & cờ nốt nhạc móc đơn (♪) vươn lên từ má phải của mèo -->
+  <path d="M38.2 43.5V10.5" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M38.2 10.2C45.8 11.8 54.8 16.5 53.8 26.2C53.3 30.2 50 32.5 48 30.8C49.6 24.8 45.8 19.2 38.2 17.5Z" fill="#FFFDF9"/>
+  <path d="M40.2 13.8C45.5 15.2 50.6 18.8 50.4 24.8" stroke="#E8C98E" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Hai tai mèo nhọn phía trên bầu nốt nhạc -->
+  <path d="M11.8 38L12.6 22.2L22.6 32.4Z" fill="#FFFDF9" stroke="#FFFDF9" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M26.2 32.4L33.2 22.8L35.4 36.2Z" fill="#FFFDF9" stroke="#FFFDF9" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Lòng tai mèo màu vàng đồng ấm -->
+  <path d="M14.2 34.8L14.7 26L20.3 31.8Z" fill="#E8C98E"/>
+  <path d="M28 32.2L32.1 26.5L33.4 34.5Z" fill="#E8C98E"/>
+
+  <!-- Bầu nốt nhạc chính là khuôn mặt mèo tròn bầu bĩnh -->
+  <ellipse cx="25" cy="43.2" rx="14.6" ry="11.6" transform="rotate(-6 25 43.2)" fill="#FFFDF9"/>
+
+  <!-- Đôi mắt mèo long lanh -->
+  <circle cx="19.6" cy="41.8" r="2.2" fill="#262421"/>
+  <circle cx="30.2" cy="41.2" r="2.2" fill="#262421"/>
+  <circle cx="18.9" cy="41.1" r="0.75" fill="#FFFDF9"/>
+  <circle cx="29.5" cy="40.5" r="0.75" fill="#FFFDF9"/>
+
+  <!-- Mũi nhỏ đỏ son & miệng mèo chữ ω đáng yêu -->
+  <path d="M23.5 44.2H26.5L25 46Z" fill="#A83232"/>
+  <path d="M21.4 46.8Q23.2 48.9 25 46.5Q26.8 48.9 28.6 46.6" stroke="#262421" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Ria mèo hai bên má -->
+  <line x1="8.2" y1="41.8" x2="14.2" y2="42.8" stroke="#E8C98E" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="8.5" y1="45.8" x2="14.4" y2="45.4" stroke="#E8C98E" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="35.4" y1="42.4" x2="41.2" y2="41.4" stroke="#E8C98E" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="35.4" y1="45.2" x2="41.2" y2="45.8" stroke="#E8C98E" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

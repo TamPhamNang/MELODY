@@ -1,0 +1,893 @@
+/* ==========================================================================
+   MODULES.CSS – Giao diện chi tiết cho Từ vựng, Flashcard (6 chế độ),
+   Ngữ pháp và Bảng Luyện viết Hán tự HTML5 Canvas (Giai đoạn 3)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. THANH CÔNG CỤ LỌC & TÌM KIẾM CHUNG (Filter Bar)
+   -------------------------------------------------------------------------- */
+.module-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.module-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.module-banner-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.module-banner-zh {
+  font-family: var(--font-serif-zh);
+  color: var(--accent-primary);
+  font-size: 1.35rem;
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, minmax(140px, 1fr));
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.input-control,
+.select-control {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.input-control:focus,
+.select-control:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-soft);
+}
+
+.search-input-wrap {
+  position: relative;
+}
+
+.search-input-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input-wrap .input-control {
+  padding-left: 2.35rem;
+}
+
+.filter-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   2. PHÂN HỆ TỪ VỰNG (VOCABULARY GRID & DETAIL MODAL)
+   -------------------------------------------------------------------------- */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: var(--space-4);
+}
+
+.vocab-card {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.vocab-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.vocab-hanzi {
+  font-family: var(--font-serif-zh);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+}
+
+.vocab-pinyin {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-top: 2px;
+}
+
+.vocab-meaning {
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.vocab-variant-note {
+  font-size: 0.78rem;
+  color: var(--accent-secondary-text);
+  background-color: var(--accent-secondary-soft);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.vocab-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.fav-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.fav-btn:hover {
+  color: var(--accent-secondary-text);
+  border-color: var(--accent-secondary);
+}
+
+.fav-btn.is-fav {
+  color: #D9822B;
+  background-color: var(--accent-secondary-soft);
+  border-color: var(--accent-secondary);
+}
+
+.fav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Hộp Chi tiết Từ vựng (Modal) */
+.detail-dialog {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--space-6);
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.detail-hanzi-hero {
+  font-family: var(--font-serif-zh);
+  font-size: 3.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.detail-example-box {
+  background-color: var(--bg-app);
+  border-left: 3.5px solid var(--accent-secondary);
+  padding: var(--space-4);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   3. PHÂN HỆ FLASHCARD & 6 CHẾ ĐỘ HỌC TỪ VỰNG
+   -------------------------------------------------------------------------- */
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  background-color: var(--bg-sidebar);
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+}
+
+.mode-tab {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.mode-tab:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+
+.mode-tab.is-active {
+  background-color: var(--accent-primary);
+  color: #FFFDF9;
+}
+
+.study-arena {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Thẻ Lật 3D (Flashcard Flip) */
+.flashcard-scene {
+  perspective: 1200px;
+  width: 100%;
+  min-height: 330px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 330px;
+  transform-style: preserve-3d;
+  transition: transform 420ms var(--ease-smooth);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-accent);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card-hover);
+  padding: var(--space-8) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-3);
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  justify-content: space-between;
+}
+
+.flashcard-big-hanzi {
+  font-family: var(--font-serif-zh);
+  font-size: 4.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.flashcard-rating-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+/* Giao diện câu hỏi Quiz (Recognition / Recall / Pinyin / Listening / Typing) */
+.quiz-prompt-box {
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.quiz-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.quiz-option-btn {
+  min-height: 64px;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-hover);
+}
+
+.quiz-option-btn.is-correct {
+  border-color: var(--status-success);
+  background-color: var(--status-success-bg);
+  color: var(--status-success);
+}
+
+.quiz-option-btn.is-wrong {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.quiz-option-key {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.typing-answer-row {
+  display: flex;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 460px;
+}
+
+.typing-input-hanzi {
+  font-family: var(--font-serif-zh);
+  font-size: 1.5rem;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+/* --------------------------------------------------------------------------
+   4. PHÂN HỆ NGỮ PHÁP (GRAMMAR CARDS & INLINE PRACTICE)
+   -------------------------------------------------------------------------- */
+.grammar-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.grammar-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.grammar-formula-box {
+  background-color: var(--accent-secondary-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+}
+
+.grammar-scale-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.grammar-scale-chip {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-strong);
+  font-size: 0.86rem;
+}
+
+.grammar-examples-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.grammar-example-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+}
+
+.grammar-ex-hanzi {
+  font-family: var(--font-serif-zh);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.grammar-ex-pinyin {
+  font-size: 0.88rem;
+  color: var(--accent-primary);
+  margin-top: 2px;
+}
+
+.grammar-ex-vi {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.grammar-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+
+.grammar-note-panel {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.grammar-note-panel--usage {
+  background-color: var(--status-success-bg);
+  border: 1px solid rgba(45, 106, 79, 0.25);
+}
+
+.grammar-note-panel--mistake {
+  background-color: var(--accent-primary-soft);
+  border: 1px solid rgba(168, 50, 50, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   5. PHÂN HỆ LUYỆN VIẾT HÁN TỰ (WRITING CANVAS – 2 BỐ CỤC + CHUỘT & CẢM ỨNG)
+   -------------------------------------------------------------------------- */
+.writing-layout {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.writing-word-list {
+  max-height: 560px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.writing-word-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.writing-word-item:hover {
+  border-color: var(--accent-secondary);
+}
+
+.writing-word-item.is-selected {
+  background-color: var(--accent-primary-soft);
+  border-color: var(--accent-primary);
+}
+
+.writing-stage-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.writing-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.writing-prompt-banner {
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* Khu vực chứa các ô Mễ tự cách (米字格) */
+.canvas-boxes-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+}
+
+.canvas-char-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mizige-wrapper {
+  position: relative;
+  border: 2.5px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  background-color: #FFFDF8;
+  box-shadow: var(--shadow-card);
+  /* BẮT BUỘC: Chặn cuộn trang khi người học dùng ngón tay viết chữ trên điện thoại */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-theme="dark"] .mizige-wrapper {
+  background-color: #201D1A;
+}
+
+.mizige-canvas {
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Thanh chọn từng chữ ở chế độ 1 Ô Lớn Tập Trung */
+.char-stepper-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.char-step-btn {
+  min-width: 52px;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-serif-zh);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.char-step-btn.is-active {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary);
+  color: #FFFDF9;
+}
+
+/* Bộ sưu tập bài viết đã lưu tạm */
+.saved-writings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+/* --------------------------------------------------------------------------
+   6. CẢI TIẾN UX: MÀU THANH ĐIỆU, BẤM TỪ TRA NGHĨA (TAP-TO-DEFINE) & SPOTLIGHT CTRL+K
+   -------------------------------------------------------------------------- */
+.py-tone-1 { color: var(--tone-1); font-weight: 600; }
+.py-tone-2 { color: var(--tone-2); font-weight: 600; }
+.py-tone-3 { color: var(--tone-3); font-weight: 600; }
+.py-tone-4 { color: var(--tone-4); font-weight: 600; }
+.py-tone-5 { color: var(--tone-5); font-weight: 500; }
+
+/* Từ vựng có thể bấm tra nhanh trong câu ví dụ (Du Chinese / Pleco style) */
+.tap-word {
+  cursor: pointer;
+  border-bottom: 1.5px dotted var(--border-accent);
+  border-radius: 3px;
+  padding: 0 1px;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.tap-word:hover {
+  background-color: var(--accent-secondary-soft);
+  color: var(--accent-primary);
+  border-bottom-style: solid;
+}
+
+/* Thẻ Pop-up Từ điển nổi khi bấm vào chữ trong câu */
+.word-popover {
+  position: fixed;
+  z-index: 260;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  padding: var(--space-3) var(--space-4);
+  min-width: 230px;
+  max-width: 310px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Hộp Tra từ Nhanh Toàn cục (Spotlight Ctrl + K) */
+.spotlight-dialog {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-accent);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 640px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+.spotlight-header {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.spotlight-results {
+  overflow-y: auto;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.spotlight-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  transition: border-color var(--duration-fast) ease;
+}
+
+.spotlight-item:hover {
+  border-color: var(--accent-primary);
+}
+
+.tone-legend-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+
+.saved-writing-card {
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.saved-writing-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background-color: #FFFDF8;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Responsive cho các module Giai đoạn 3 */
+@media (max-width: 960px) {
+  .filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .writing-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .writing-word-list {
+    max-height: 210px;
+  }
+}
+
+@media (max-width: 560px) {
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flashcard-rating-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .flashcard-big-hanzi {
+    font-size: 3.2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. CHỌN BÀI TỰ DO (NON-LINEAR LESSON PICKER) & ĐA CẤP ĐỘ HSK 1–4
+   -------------------------------------------------------------------------- */
+.lesson-quick-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lesson-pill {
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+  white-space: nowrap;
+}
+
+.lesson-pill:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.lesson-pill.is-active {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #FFFDF9;
+}
+
+.picker-course-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: var(--space-2);
+}
+
+.picker-course-card {
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-app);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.picker-course-card.is-active {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary-soft);
+}
+
+.picker-course-card.is-soon {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.picker-lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-2);
+}
+
+.picker-lesson-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.picker-lesson-btn:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.picker-lesson-btn.is-active {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary-soft);
+}

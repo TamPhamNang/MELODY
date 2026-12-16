@@ -1,0 +1,3683 @@
+{
+  "version": "1.0.0",
+  "note": "defaultPinyinMode phản ánh đúng trạng thái của file PDF gốc: 'full' (PDF có đủ Pinyin), 'partial' (PDF chỉ ghi Pinyin dưới từ mới), 'none' (PDF không ghi Pinyin). Bản dịch tiếng Việt mặc định ẩn (showTranslationByDefault: false) vì PDF gốc không in sẵn dịch nghĩa hội thoại.",
+  "items": [
+    {
+      "id": "L02_R01",
+      "lessonId": "L02",
+      "part": 1,
+      "titleZh": "对话 1：欢迎你们来台湾",
+      "titleVi": "Hội thoại 1: Chào mừng các bạn đến Đài Loan",
+      "contextVi": "Lý Minh Hoa ra sân bay đón Trần Nguyệt Mỹ và Vương Khai Văn khi họ vừa tới Đài Loan.",
+      "pdfPage": 6,
+      "defaultPinyinMode": "full",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "请问你是陈月美小姐吗？",
+          "pdfPinyin": "Qǐng wèn nǐ shì Chén Yuèměi xiǎojiě ma?",
+          "pinyin": "Qǐngwèn nǐ shì Chén Yuèměi xiǎojiě ma?",
+          "meaningVi": "Xin hỏi cô là cô Trần Nguyệt Mỹ phải không?",
+          "highlightWords": [
+            "陈月美"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_2cbf6a07a578.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "是的。谢谢你来接我们。",
+          "pdfPinyin": "Shì de. Xièxie nǐ lái jiē wǒmen.",
+          "pinyin": "Shì de. Xièxie nǐ lái jiē wǒmen.",
+          "meaningVi": "Đúng vậy. Cảm ơn anh đã đến đón chúng tôi.",
+          "highlightWords": [
+            "接"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b59882848930.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "不客气。我是李明华。",
+          "pdfPinyin": "Bù kèqi. Wǒ shì Lǐ Mínghuá.",
+          "pinyin": "Bù kèqi. Wǒ shì Lǐ Mínghuá.",
+          "meaningVi": "Đừng khách sáo. Tôi là Lý Minh Hoa.",
+          "highlightWords": [
+            "李明华"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_d29c4e3a7f1b.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "这是王先生。",
+          "pdfPinyin": "Zhè shì Wáng xiānsheng.",
+          "pinyin": "Zhè shì Wáng xiānsheng.",
+          "meaningVi": "Đây là anh Vương.",
+          "highlightWords": [
+            "这"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_022a9fe414d7.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "王开文",
+          "speakerPinyin": "Wáng Kāiwén",
+          "hanzi": "你好，我姓王，叫开文。",
+          "pdfPinyin": "Nǐ hǎo, wǒ xìng Wáng, jiào Kāiwén.",
+          "pinyin": "Nǐ hǎo, wǒ xìng Wáng, jiào Kāiwén.",
+          "meaningVi": "Chào anh, tôi họ Vương, tên là Khai Văn.",
+          "highlightWords": [
+            "王",
+            "开文"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_bff49b0af9c6.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "你们好！欢迎你们来台湾。",
+          "pdfPinyin": "Nǐmen hǎo! Huānyíng nǐmen lái Táiwān.",
+          "pinyin": "Nǐmen hǎo! Huānyíng nǐmen lái Táiwān.",
+          "meaningVi": "Chào các bạn! Chào mừng các bạn đến Đài Loan.",
+          "highlightWords": [
+            "欢迎",
+            "来"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_7681be7160ce.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L02_R01_Q1",
+          "questionZh": "谁来接陈月美和王开文？",
+          "questionVi": "Ai đã đến đón Trần Nguyệt Mỹ và Vương Khai Văn?",
+          "options": [
+            "李明华",
+            "陈先生",
+            "阮先生"
+          ],
+          "answerIndex": 0,
+          "explanationVi": "Lý Minh Hoa là người hỏi xác nhận Trần Nguyệt Mỹ và tự giới thiệu '我是李明华' khi đón ở sân bay."
+        },
+        {
+          "id": "L02_R01_Q2",
+          "questionZh": "王先生叫什么名字？",
+          "questionVi": "Anh Vương tên là gì?",
+          "options": [
+            "明华",
+            "开文",
+            "诚一"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Vương tiên sinh tự giới thiệu: '我姓王，叫开文。'"
+        }
+      ]
+    },
+    {
+      "id": "L02_R02",
+      "lessonId": "L02",
+      "part": 2,
+      "titleZh": "对话 2：请喝茶",
+      "titleVi": "Hội thoại 2: Mời uống trà",
+      "contextVi": "Lý Minh Hoa mời Vương Khai Văn và Trần Nguyệt Mỹ uống trà ô long, hỏi thăm quốc tịch và sở thích đồ uống.",
+      "pdfPage": 9,
+      "defaultPinyinMode": "full",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "请喝茶。",
+          "pdfPinyin": "Qǐng hē chá.",
+          "pinyin": "Qǐng hē chá.",
+          "meaningVi": "Mời uống trà.",
+          "highlightWords": [
+            "喝",
+            "茶"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_8dac50411d4a.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "王开文",
+          "speakerPinyin": "Wáng Kāiwén",
+          "hanzi": "谢谢！很好喝。请问这是什么茶？",
+          "pdfPinyin": "Xièxie! Hěn hǎohē. Qǐngwèn zhè shì shénme chá?",
+          "pinyin": "Xièxie! Hěn hǎohē. Qǐngwèn zhè shì shénme chá?",
+          "meaningVi": "Cảm ơn! Uống rất ngon. Xin hỏi đây là trà gì vậy?",
+          "highlightWords": [
+            "很",
+            "好喝",
+            "茶"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_e239e302d6e9.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "这是乌龙茶。台湾人喜欢喝茶。开文，你们日本人呢？",
+          "pdfPinyin": "Zhè shì wūlóngchá. Táiwān rén xǐhuan hē chá. Kāiwén, nǐmen Rìběn rén ne?",
+          "pinyin": "Zhè shì wūlóngchá. Táiwān rén xǐhuan hē chá. Kāiwén, nǐmen Rìběn rén ne?",
+          "meaningVi": "Đây là trà ô long. Người Đài Loan thích uống trà. Khai Văn, còn người Nhật các bạn thì sao?",
+          "highlightWords": [
+            "喜欢",
+            "日本人",
+            "呢"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b581bbf64047.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "他不是日本人。",
+          "pdfPinyin": "Tā bú shì Rìběn rén.",
+          "pinyin": "Tā bú shì Rìběn rén.",
+          "meaningVi": "Anh ấy không phải là người Nhật Bản.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_ac9bad3fb106.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "对不起。你是哪国人？",
+          "pdfPinyin": "Duìbuqǐ. Nǐ shì nǎ guó rén?",
+          "pinyin": "Duìbuqǐ. Nǐ shì nǎ guó rén?",
+          "meaningVi": "Xin lỗi nhé. Bạn là người nước nào?",
+          "highlightWords": [
+            "对不起"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_01b76435c867.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "王开文",
+          "speakerPinyin": "Wáng Kāiwén",
+          "hanzi": "我是美国人。",
+          "pdfPinyin": "Wǒ shì Měiguó rén.",
+          "pinyin": "Wǒ shì Měiguó rén.",
+          "meaningVi": "Tôi là người Mỹ.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_c40cf5296139.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "开文，你要不要喝咖啡？",
+          "pdfPinyin": "Kāiwén, nǐ yào bú yào hē kāfēi?",
+          "pinyin": "Kāiwén, nǐ yào bú yào hē kāfēi?",
+          "meaningVi": "Khai Văn, bạn có muốn uống cà phê không?",
+          "highlightWords": [
+            "要",
+            "咖啡"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_318bcb7fb8bf.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "王开文",
+          "speakerPinyin": "Wáng Kāiwén",
+          "hanzi": "谢谢！我不喝咖啡。我喜欢喝茶。",
+          "pdfPinyin": "Xièxie! Wǒ bù hē kāfēi. Wǒ xǐhuan hē chá.",
+          "pinyin": "Xièxie! Wǒ bù hē kāfēi. Wǒ xǐhuan hē chá.",
+          "meaningVi": "Cảm ơn! Tôi không uống cà phê. Tôi thích uống trà.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_5c989989c1bf.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L02_R02_Q1",
+          "questionZh": "王开文是哪国人？",
+          "questionVi": "Vương Khai Văn là người nước nào?",
+          "options": [
+            "日本人",
+            "美国人",
+            "台湾人"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Lý Minh Hoa tưởng nhầm anh là người Nhật, sau đó Vương Khai Văn trả lời: '我是美国人。'"
+        },
+        {
+          "id": "L02_R02_Q2",
+          "questionZh": "王开文喜欢喝什么？",
+          "questionVi": "Vương Khai Văn thích uống gì?",
+          "options": [
+            "咖啡",
+            "乌龙茶 / 茶",
+            "奶茶"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Cuối hội thoại Vương Khai Văn nói: '我不喝咖啡。我喜欢喝茶。'"
+        }
+      ]
+    },
+    {
+      "id": "L03_R01",
+      "lessonId": "L03",
+      "part": 1,
+      "titleZh": "对话 1：这是我家",
+      "titleVi": "Hội thoại 1: Đây là nhà tôi",
+      "contextVi": "Mã An Đồng đến chơi nhà Trương Di Quân và cùng xem những bức ảnh chụp gia đình cô.",
+      "pdfPage": 2,
+      "defaultPinyinMode": "full",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "张怡君",
+          "speakerPinyin": "Zhāng Yíjūn",
+          "hanzi": "这是我家。请进。",
+          "pdfPinyin": "Zhè shì wǒ jiā. Qǐng jìn.",
+          "pinyin": "Zhè shì wǒ jiā. Qǐng jìn.",
+          "meaningVi": "Đây là nhà mình. Mời vào.",
+          "highlightWords": [
+            "家",
+            "进"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b473b0439df0.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "很漂亮的房子。",
+          "pdfPinyin": "Hěn piàoliang de fángzi.",
+          "pinyin": "Hěn piàoliang de fángzi.",
+          "meaningVi": "Một căn nhà thật xinh đẹp.",
+          "highlightWords": [
+            "漂亮",
+            "房子"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_c43c9a5400d3.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "张怡君",
+          "speakerPinyin": "Zhāng Yíjūn",
+          "stageDirectionVi": "Bước vào trong nhà của Yijun",
+          "hanzi": "请坐！要不要喝茶？",
+          "pdfPinyin": "Qǐng zuò! Yào bú yào hē chá?",
+          "pinyin": "Qǐng zuò! Yào bú yào hē chá?",
+          "meaningVi": "Mời ngồi! Bạn có muốn uống trà không?",
+          "highlightWords": [
+            "坐"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_550d2ca94eb1.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "好，谢谢你。你家有很多照片。",
+          "pdfPinyin": "Hǎo, xièxie nǐ. Nǐ jiā yǒu hěn duō zhàopiàn.",
+          "pinyin": "Hǎo, xièxie nǐ. Nǐ jiā yǒu hěn duō zhàopiàn.",
+          "meaningVi": "Được, cảm ơn bạn. Nhà bạn có rất nhiều ảnh chụp.",
+          "highlightWords": [
+            "有",
+            "多",
+            "照片"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b6efe390e74b.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "张怡君",
+          "speakerPinyin": "Zhāng Yíjūn",
+          "hanzi": "我家人都很喜欢照相。",
+          "pdfPinyin": "Wǒ jiārén dōu hěn xǐhuan zhàoxiàng.",
+          "pinyin": "Wǒ jiārén dōu hěn xǐhuan zhàoxiàng.",
+          "meaningVi": "Người nhà mình đều rất thích chụp ảnh.",
+          "highlightWords": [
+            "家人",
+            "都",
+            "照相"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_de07e242417c.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "这张照片很好看。这是谁？你姐姐吗？",
+          "pdfPinyin": "Zhè zhāng zhàopiàn hěn hǎokàn. Zhè shì shéi? Nǐ jiějie ma?",
+          "pinyin": "Zhè zhāng zhàopiàn hěn hǎokàn. Zhè shì shéi? Nǐ jiějie ma?",
+          "meaningVi": "Bức ảnh này đẹp quá. Đây là ai vậy? Chị gái bạn à?",
+          "highlightWords": [
+            "张",
+            "谁",
+            "姐姐",
+            "吗"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_606a8cec913e.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "张怡君",
+          "speakerPinyin": "Zhāng Yíjūn",
+          "hanzi": "不是，是我妹妹。这是我爸爸、妈妈。",
+          "pdfPinyin": "Bú shì, shì wǒ mèimei. Zhè shì wǒ bàba, māma.",
+          "pinyin": "Bú shì, shì wǒ mèimei. Zhè shì wǒ bàba, māma.",
+          "meaningVi": "Không phải, là em gái mình. Còn đây là bố và mẹ mình.",
+          "highlightWords": [
+            "妹妹",
+            "爸爸",
+            "妈妈"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_d6e1053d9212.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "你家人都很好看。",
+          "pdfPinyin": "Nǐ jiārén dōu hěn hǎokàn.",
+          "pinyin": "Nǐ jiārén dōu hěn hǎokàn.",
+          "meaningVi": "Người nhà bạn ai cũng ưa nhìn cả.",
+          "highlightWords": [
+            "好看"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_89b43a8791b4.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L03_R01_Q1",
+          "questionZh": "张怡君的家人喜欢做什么？",
+          "questionVi": "Người nhà Trương Di Quân thích làm gì?",
+          "options": [
+            "喝咖啡",
+            "照相",
+            "看书"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Trương Di Quân nói: '我家人都很喜欢照相。' (Người nhà mình đều rất thích chụp ảnh)."
+        },
+        {
+          "id": "L03_R01_Q2",
+          "questionZh": "照片里的人是张怡君的姐姐吗？",
+          "questionVi": "Người trong bức ảnh có phải chị gái của Trương Di Quân không?",
+          "options": [
+            "是，是她姐姐",
+            "不是，是她妹妹",
+            "不是，是她妈妈"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Trương Di Quân trả lời: '不是，是我妹妹。'"
+        }
+      ]
+    },
+    {
+      "id": "L03_R02",
+      "lessonId": "L03",
+      "part": 2,
+      "titleZh": "对话 2：你家有几个人？",
+      "titleVi": "Hội thoại 2: Nhà cháu có mấy người?",
+      "contextVi": "Minh Hoa dẫn Điền Trung Thành Nhất về nhà giới thiệu với mẹ mình.",
+      "pdfPage": 6,
+      "defaultPinyinMode": "full",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "明华",
+          "speakerPinyin": "Mínghuá",
+          "hanzi": "田中，欢迎～欢迎！请进。",
+          "pdfPinyin": "Tiánzhōng, huānyíng ~ huānyíng! Qǐng jìn.",
+          "pinyin": "Tiánzhōng, huānyíng ~ huānyíng! Qǐng jìn.",
+          "meaningVi": "Điền Trung, hoan nghênh, hoan nghênh! Mời vào.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_fa1f34058d95.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "谢谢。",
+          "pdfPinyin": "Xièxie.",
+          "pinyin": "Xièxie.",
+          "meaningVi": "Cảm ơn bạn.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_052817e428d8.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "明华",
+          "speakerPinyin": "Mínghuá",
+          "hanzi": "田中，这是我妈妈。",
+          "pdfPinyin": "Tiánzhōng, zhè shì wǒ māma.",
+          "pinyin": "Tiánzhōng, zhè shì wǒ māma.",
+          "meaningVi": "Điền Trung, đây là mẹ mình.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_7c3a52d2f08d.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "伯母，您好。",
+          "pdfPinyin": "Bómǔ, nín hǎo.",
+          "pinyin": "Bómǔ, nín hǎo.",
+          "meaningVi": "Cháu chào bác gái ạ.",
+          "highlightWords": [
+            "伯母"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_1f1f493c433d.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "伯母",
+          "speakerPinyin": "Bómǔ",
+          "hanzi": "你好，你好。来！来！来！请坐！你叫什么名字？",
+          "pdfPinyin": "Nǐ hǎo, nǐ hǎo. Lái! Lái! Lái! Qǐng zuò! Nǐ jiào shénme míngzi?",
+          "pinyin": "Nǐ hǎo, nǐ hǎo. Lái! Lái! Lái! Qǐng zuò! Nǐ jiào shénme míngzi?",
+          "meaningVi": "Chào cháu, chào cháu. Nào, lại đây mời ngồi! Cháu tên là gì?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_6ff0e91e5a25.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "我叫诚一。你们家有很多书。",
+          "pdfPinyin": "Wǒ jiào Chéngyī. Nǐmen jiā yǒu hěn duō shū.",
+          "pinyin": "Wǒ jiào Chéngyī. Nǐmen jiā yǒu hěn duō shū.",
+          "meaningVi": "Cháu tên là Thành Nhất ạ. Nhà bác có rất nhiều sách.",
+          "highlightWords": [
+            "书"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_4de7d1f1dc66.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "明华",
+          "speakerPinyin": "Mínghuá",
+          "hanzi": "都是我哥哥的书。他是老师，他很喜欢看书。",
+          "pdfPinyin": "Dōu shì wǒ gēge de shū. Tā shì lǎoshī, tā hěn xǐhuan kàn shū.",
+          "pinyin": "Dōu shì wǒ gēge de shū. Tā shì lǎoshī, tā hěn xǐhuan kàn shū.",
+          "meaningVi": "Đều là sách của anh trai mình cả. Anh ấy là giáo viên, anh ấy rất thích đọc sách.",
+          "highlightWords": [
+            "哥哥",
+            "老师",
+            "看"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_37c8e682d133.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "伯母",
+          "speakerPinyin": "Bómǔ",
+          "hanzi": "诚一，你家有几个人？你有没有兄弟姐妹？",
+          "pdfPinyin": "Chéngyī, nǐ jiā yǒu jǐ ge rén? Nǐ yǒu méiyǒu xiōngdì jiěmèi?",
+          "pinyin": "Chéngyī, nǐ jiā yǒu jǐ ge rén? Nǐ yǒu méiyǒu xiōngdì jiěmèi?",
+          "meaningVi": "Thành Nhất, nhà cháu có mấy người? Cháu có anh chị em không?",
+          "highlightWords": [
+            "几",
+            "兄弟姐妹"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_83233d20e90b.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "我家有五个人。我有两个妹妹。",
+          "pdfPinyin": "Wǒ jiā yǒu wǔ ge rén. Wǒ yǒu liǎng ge mèimei.",
+          "pinyin": "Wǒ jiā yǒu wǔ ge rén. Wǒ yǒu liǎng ge mèimei.",
+          "meaningVi": "Nhà cháu có 5 người ạ. Cháu có hai em gái.",
+          "highlightWords": [
+            "两"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_a999a28bf2d4.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L03_R02_Q1",
+          "questionZh": "明华家的书是谁的？",
+          "questionVi": "Sách trong nhà Minh Hoa là của ai?",
+          "options": [
+            "明华的妈妈",
+            "明华的哥哥",
+            "田中的哥哥"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Minh Hoa giải thích: '都是我哥哥的书。他是老师，他很喜欢看书。'"
+        },
+        {
+          "id": "L03_R02_Q2",
+          "questionZh": "田中诚一家有几个人？",
+          "questionVi": "Gia đình Điền Trung Thành Nhất có mấy người?",
+          "options": [
+            "三个人",
+            "四个人",
+            "五个人"
+          ],
+          "answerIndex": 2,
+          "explanationVi": "Điền Trung trả lời: '我家有五个人。我有两个妹妹。' (Bố, mẹ, Thành Nhất và 2 em gái)."
+        }
+      ]
+    },
+    {
+      "id": "L04_R01",
+      "lessonId": "L04",
+      "part": 1,
+      "titleZh": "对话 1：明天我们去踢足球",
+      "titleVi": "Hội thoại 1: Ngày mai chúng mình đi đá bóng",
+      "contextVi": "Mã An Đồng và Điền Trung Thành Nhất hỏi thăm sở thích âm nhạc, thể thao và hẹn sáng mai đi đá bóng.",
+      "pdfPage": 2,
+      "defaultPinyinMode": "full",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "田中，你喜欢听音乐吗？",
+          "pdfPinyin": "Tiánzhōng, nǐ xǐhuan tīng yīnyuè ma?",
+          "pinyin": "Tiánzhōng, nǐ xǐhuan tīng yīnyuè ma?",
+          "meaningVi": "Điền Trung, bạn có thích nghe nhạc không?",
+          "highlightWords": [
+            "听",
+            "音乐"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_5a3461d956c0.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "我不喜欢听音乐。我喜欢运动。",
+          "pdfPinyin": "Wǒ bù xǐhuan tīng yīnyuè. Wǒ xǐhuan yùndòng.",
+          "pinyin": "Wǒ bù xǐhuan tīng yīnyuè. Wǒ xǐhuan yùndòng.",
+          "meaningVi": "Mình không thích nghe nhạc. Mình thích vận động thể thao.",
+          "highlightWords": [
+            "运动"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_dbf0dd355f93.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "你喜欢打网球吗？",
+          "pdfPinyin": "Nǐ xǐhuan dǎ wǎngqiú ma?",
+          "pinyin": "Nǐ xǐhuan dǎ wǎngqiú ma?",
+          "meaningVi": "Bạn có thích đánh tennis không?",
+          "highlightWords": [
+            "打",
+            "网球"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_937157183b10.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "我不喜欢打网球。",
+          "pdfPinyin": "Wǒ bù xǐhuan dǎ wǎngqiú.",
+          "pinyin": "Wǒ bù xǐhuan dǎ wǎngqiú.",
+          "meaningVi": "Mình không thích đánh tennis.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_76cd5494ffe2.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "你喜欢做什么？",
+          "pdfPinyin": "Nǐ xǐhuan zuò shénme?",
+          "pinyin": "Nǐ xǐhuan zuò shénme?",
+          "meaningVi": "Thế bạn thích làm gì?",
+          "highlightWords": [
+            "做"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_65c969f186a7.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "打棒球和游泳。你呢？",
+          "pdfPinyin": "Dǎ bàngqiú hé yóuyǒng. Nǐ ne?",
+          "pinyin": "Dǎ bàngqiú hé yóuyǒng. Nǐ ne?",
+          "meaningVi": "Đánh bóng chày và bơi lội. Còn bạn thì sao?",
+          "highlightWords": [
+            "棒球",
+            "游泳"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_d16de255c155.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "我常打篮球，也常踢足球。",
+          "pdfPinyin": "Wǒ cháng dǎ lánqiú, yě cháng tī zúqiú.",
+          "pinyin": "Wǒ cháng dǎ lánqiú, yě cháng tī zúqiú.",
+          "meaningVi": "Mình thường chơi bóng rổ, cũng thường đá bóng nữa.",
+          "highlightWords": [
+            "常",
+            "篮球",
+            "踢",
+            "足球"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_24220e239f54.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "我觉得踢足球很好玩。",
+          "pdfPinyin": "Wǒ juéde tī zúqiú hěn hǎowán.",
+          "pinyin": "Wǒ juéde tī zúqiú hěn hǎowán.",
+          "meaningVi": "Mình thấy đá bóng rất thú vị.",
+          "highlightWords": [
+            "觉得",
+            "好玩"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_cec519fd6e8f.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "明天是周末，我们早上去踢足球，怎么样？",
+          "pdfPinyin": "Míngtiān shì zhōumò, wǒmen zǎoshang qù tī zúqiú, zěnmeyàng?",
+          "pinyin": "Míngtiān shì zhōumò, wǒmen zǎoshang qù tī zúqiú, zěnmeyàng?",
+          "meaningVi": "Ngày mai là cuối tuần, buổi sáng chúng mình đi đá bóng nhé, thấy sao?",
+          "highlightWords": [
+            "明天",
+            "周末",
+            "早上",
+            "怎么样"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_040028fe4c98.mp3"
+        },
+        {
+          "lineNo": 10,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "好啊！",
+          "pdfPinyin": "Hǎo a!",
+          "pinyin": "Hǎo a!",
+          "meaningVi": "Được đấy!",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_04f02d1d38e8.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L04_R01_Q1",
+          "questionZh": "田中诚一喜欢什么运动？",
+          "questionVi": "Điền Trung Thành Nhất thích môn thể thao nào?",
+          "options": [
+            "打网球和听音乐",
+            "打棒球和游泳",
+            "打篮球和打网球"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Điền Trung nói rõ anh không thích nghe nhạc và tennis, mà thích '打棒球和游泳'."
+        },
+        {
+          "id": "L04_R01_Q2",
+          "questionZh": "他们明天早上要做什么？",
+          "questionVi": "Sáng ngày mai họ dự định làm gì?",
+          "options": [
+            "去游泳",
+            "去打棒球",
+            "去踢足球"
+          ],
+          "answerIndex": 2,
+          "explanationVi": "Mã An Đồng rủ: '明天是周末，我们早上去踢足球，怎么样？' và Điền Trung đồng ý."
+        }
+      ]
+    },
+    {
+      "id": "L04_R02",
+      "lessonId": "L04",
+      "part": 2,
+      "titleZh": "对话 2：今天晚上我们去看电影",
+      "titleVi": "Hội thoại 2: Tối nay chúng mình đi xem phim",
+      "contextVi": "Trần Nguyệt Mỹ rủ Bạch Như Ngọc tối nay đi xem phim Đài Loan và cùng đi ăn món Việt.",
+      "pdfPage": 6,
+      "defaultPinyinMode": "partial",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "今天晚上我们去看电影好不好？",
+          "pdfPinyin": "Jīntiān wǎnshang ... qù ... diànyǐng ...",
+          "pinyin": "Jīntiān wǎnshang wǒmen qù kàn diànyǐng hǎo bù hǎo?",
+          "meaningVi": "Tối hôm nay chúng mình đi xem phim được không?",
+          "highlightWords": [
+            "晚上",
+            "看",
+            "电影"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_8e9e1ae7e8a0.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "好啊！你想看美国电影还是台湾电影？",
+          "pdfPinyin": "... a! ... xiǎng ... Měiguó diànyǐng háishì Táiwān diànyǐng?",
+          "pinyin": "Hǎo a! Nǐ xiǎng kàn Měiguó diànyǐng háishì Táiwān diànyǐng?",
+          "meaningVi": "Được chứ! Bạn muốn xem phim Mỹ hay là phim Đài Loan?",
+          "highlightWords": [
+            "美国",
+            "还是"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_a13199a0d59a.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "美国电影，台湾电影，我都想看。",
+          "pdfPinyin": "Měiguó diànyǐng, Táiwān diànyǐng, ... xiǎng ...",
+          "pinyin": "Měiguó diànyǐng, Táiwān diànyǐng, wǒ dōu xiǎng kàn.",
+          "meaningVi": "Phim Mỹ, phim Đài Loan, phim nào mình cũng muốn xem.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_25a2a114e2e4.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "我们看台湾电影吧。",
+          "pdfPinyin": "... Táiwān diànyǐng ba.",
+          "pinyin": "Wǒmen kàn Táiwān diànyǐng ba.",
+          "meaningVi": "Chúng mình xem phim Đài Loan đi.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_da8d4d4685cb.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "好啊，看电影可以学中文。",
+          "pdfPinyin": "... a, ... diànyǐng kěyǐ xué Zhōngwén.",
+          "pinyin": "Hǎo a, kàn diànyǐng kěyǐ xué Zhōngwén.",
+          "meaningVi": "Hay đấy, xem phim có thể học tiếng Trung.",
+          "highlightWords": [
+            "可以",
+            "学"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b7d49d4e0e69.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "晚上要不要一起吃晚饭？",
+          "pdfPinyin": "Wǎnshang yào ... yào yīqǐ chī wǎnfàn?",
+          "pinyin": "Wǎnshang yào bú yào yīqǐ chī wǎnfàn?",
+          "meaningVi": "Buổi tối có muốn cùng nhau ăn cơm tối không?",
+          "highlightWords": [
+            "要",
+            "一起",
+            "晚饭"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_3e0a754ee442.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "好，我们去吃越南菜。",
+          "pdfPinyin": "... qù chī Yuènán cài.",
+          "pinyin": "Hǎo, wǒmen qù chī Yuènán cài.",
+          "meaningVi": "Được, chúng mình đi ăn món Việt nhé.",
+          "highlightWords": [
+            "菜"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_3fb7c4f776aa.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L04_R02_Q1",
+          "questionZh": "她们决定看什么电影？为什么？",
+          "questionVi": "Họ quyết định xem phim gì và vì sao?",
+          "options": [
+            "美国电影，因为很好玩",
+            "台湾电影，因为可以学中文",
+            "越南电影，因为她们喜欢越南"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Bạch Như Ngọc rủ xem phim Đài Loan và Trần Nguyệt Mỹ tán thành: '看电影可以学中文。'"
+        },
+        {
+          "id": "L04_R02_Q2",
+          "questionZh": "她们今天晚上一起吃什么？",
+          "questionVi": "Tối nay họ cùng nhau đi ăn món gì?",
+          "options": [
+            "牛肉面",
+            "台湾小吃",
+            "越南菜"
+          ],
+          "answerIndex": 2,
+          "explanationVi": "Câu cuối Trần Nguyệt Mỹ nói: '好，我们去吃越南菜。'"
+        }
+      ]
+    },
+    {
+      "id": "L05_R01",
+      "lessonId": "L05",
+      "part": 1,
+      "titleZh": "对话 1：请问一共多少钱？",
+      "titleVi": "Hội thoại 1: Xin hỏi tổng cộng bao nhiêu tiền?",
+      "contextVi": "Khách hàng vào quán mua cà phê nóng và bánh bao, chọn kích cỡ, nhờ hâm nóng và thanh toán.",
+      "pdfPage": 2,
+      "defaultPinyinMode": "full",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "老板",
+          "speakerPinyin": "Lǎobǎn",
+          "hanzi": "请问你要买什么？",
+          "pdfPinyin": "Qǐngwèn nǐ yào mǎi shénme?",
+          "pinyin": "Qǐngwèn nǐ yào mǎi shénme?",
+          "meaningVi": "Xin hỏi quý khách muốn mua gì?",
+          "highlightWords": [
+            "买"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_d187e6072653.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "客人",
+          "speakerPinyin": "Kèrén",
+          "hanzi": "一杯热咖啡、两个包子。",
+          "pdfPinyin": "Yì bēi rè kāfēi, liǎng ge bāozi.",
+          "pinyin": "Yì bēi rè kāfēi, liǎng ge bāozi.",
+          "meaningVi": "Một cốc cà phê nóng và hai cái bánh bao.",
+          "highlightWords": [
+            "杯",
+            "热",
+            "包子"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_f04f8e5a7719.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "老板",
+          "speakerPinyin": "Lǎobǎn",
+          "hanzi": "你要大杯？中杯？还是小杯？",
+          "pdfPinyin": "Nǐ yào dàbēi? Zhōngbēi? Háishì xiǎobēi?",
+          "pinyin": "Nǐ yào dàbēi? Zhōngbēi? Háishì xiǎobēi?",
+          "meaningVi": "Bạn muốn lấy cốc lớn, cốc vừa hay là cốc nhỏ?",
+          "highlightWords": [
+            "大杯",
+            "中杯",
+            "还是",
+            "小杯"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_9eb09143e302.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "客人",
+          "speakerPinyin": "Kèrén",
+          "hanzi": "大杯！包子，请帮我微波。",
+          "pdfPinyin": "Dàbēi! Bāozi, qǐng bāng wǒ wéibō.",
+          "pinyin": "Dàbēi! Bāozi, qǐng bāng wǒ wéibō.",
+          "meaningVi": "Cốc lớn nhé! Bánh bao xin giúp tôi quay lò vi sóng.",
+          "highlightWords": [
+            "帮",
+            "微波"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_5e4906821114.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "老板",
+          "speakerPinyin": "Lǎobǎn",
+          "hanzi": "好的！请问外带还是内用？",
+          "pdfPinyin": "Hǎo de! Qǐngwèn wàidài háishì nèiyòng?",
+          "pinyin": "Hǎo de! Qǐngwèn wàidài háishì nèiyòng?",
+          "meaningVi": "Được ngay! Xin hỏi mang đi hay dùng tại quán?",
+          "highlightWords": [
+            "外带",
+            "内用"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b610c932679e.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "客人",
+          "speakerPinyin": "Kèrén",
+          "hanzi": "外带。请问一共多少钱？",
+          "pdfPinyin": "Wàidài. Qǐngwèn yīgòng duōshao qián?",
+          "pinyin": "Wàidài. Qǐngwèn yīgòng duōshao qián?",
+          "meaningVi": "Mang đi ạ. Xin hỏi tổng cộng hết bao nhiêu tiền?",
+          "highlightWords": [
+            "一共",
+            "多少",
+            "钱"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_6a62215a79e3.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "老板",
+          "speakerPinyin": "Lǎobǎn",
+          "hanzi": "咖啡80、包子40，一共120块。",
+          "pdfPinyin": "Kāfēi 80, bāozi 40, yīgòng 120 kuài.",
+          "pinyin": "Kāfēi bāshí, bāozi sìshí, yīgòng yībǎi èrshí kuài.",
+          "meaningVi": "Cà phê 80, bánh bao 40, tổng cộng 120 tệ.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_1099b5995f1d.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L05_R01_Q1",
+          "questionZh": "客人买了几杯咖啡、几个包子？",
+          "questionVi": "Khách hàng đã mua mấy cốc cà phê và mấy cái bánh bao?",
+          "options": [
+            "一杯大杯热咖啡、两个包子",
+            "两杯小杯咖啡、一个包子",
+            "一杯中杯咖啡、两个面包"
+          ],
+          "answerIndex": 0,
+          "explanationVi": "Khách gọi '一杯热咖啡、两个包子' và chọn cỡ '大杯'."
+        },
+        {
+          "id": "L05_R01_Q2",
+          "questionZh": "客人一共要付多少钱？",
+          "questionVi": "Khách hàng phải trả tổng cộng bao nhiêu tiền?",
+          "options": [
+            "80块",
+            "100块",
+            "120块"
+          ],
+          "answerIndex": 2,
+          "explanationVi": "Chủ quán tính: '咖啡80、包子40，一共120块。'"
+        }
+      ]
+    },
+    {
+      "id": "L05_R02",
+      "lessonId": "L05",
+      "part": 2,
+      "titleZh": "对话 2：我想买一只新手机",
+      "titleVi": "Hội thoại 2: Tôi muốn mua một chiếc điện thoại mới",
+      "contextVi": "Điền Trung hỏi Minh Hoa về loại điện thoại mới có thể chụp ảnh và lên mạng.",
+      "pdfPage": 7,
+      "defaultPinyinMode": "full",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "我想买一只新手机。",
+          "pdfPinyin": "Wǒ xiǎng mǎi yì zhī xīn shǒujī.",
+          "pinyin": "Wǒ xiǎng mǎi yì zhī xīn shǒujī.",
+          "meaningVi": "Mình muốn mua một chiếc điện thoại mới.",
+          "highlightWords": [
+            "只",
+            "新",
+            "手机"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_f52809b6cbcc.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "明华",
+          "speakerPinyin": "Mínghuá",
+          "hanzi": "你的手机很好，为什么要买新的？",
+          "pdfPinyin": "Nǐ de shǒujī hěn hǎo, wèishénme yào mǎi xīn de?",
+          "pinyin": "Nǐ de shǒujī hěn hǎo, wèishénme yào mǎi xīn de?",
+          "meaningVi": "Điện thoại của bạn đang tốt lắm mà, sao lại muốn mua cái mới?",
+          "highlightWords": [
+            "为什么"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_1ef14f3ce445.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "我这只手机太旧了，不好看！",
+          "pdfPinyin": "Wǒ zhè zhī shǒujī tài jiù le, bù hǎokàn!",
+          "pinyin": "Wǒ zhè zhī shǒujī tài jiù le, bù hǎokàn!",
+          "meaningVi": "Chiếc điện thoại này của mình cũ quá rồi, không đẹp!",
+          "highlightWords": [
+            "旧"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_ba2df5afc833.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "明华",
+          "speakerPinyin": "Mínghuá",
+          "hanzi": "你想买哪种手机？",
+          "pdfPinyin": "Nǐ xiǎng mǎi nǎ zhǒng shǒujī?",
+          "pinyin": "Nǐ xiǎng mǎi nǎ zhǒng shǒujī?",
+          "meaningVi": "Bạn muốn mua loại điện thoại nào?",
+          "highlightWords": [
+            "哪",
+            "种"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_1d3e6c6442e5.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "能照相，也能上网。",
+          "pdfPinyin": "Néng zhàoxiàng, yě néng shàngwǎng.",
+          "pinyin": "Néng zhàoxiàng, yě néng shàngwǎng.",
+          "meaningVi": "Có thể chụp ảnh, cũng có thể lên mạng nữa.",
+          "highlightWords": [
+            "能",
+            "上网"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_202929a6949e.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "明华",
+          "speakerPinyin": "Mínghuá",
+          "hanzi": "那种手机很好，我哥哥有一只。",
+          "pdfPinyin": "Nà zhǒng shǒujī hěn hǎo, wǒ gēge yǒu yì zhī.",
+          "pinyin": "Nà zhǒng shǒujī hěn hǎo, wǒ gēge yǒu yì zhī.",
+          "meaningVi": "Loại điện thoại đó tốt lắm, anh trai mình có một chiếc.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_e3066c04ba0b.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "贵不贵？一只卖多少钱？",
+          "pdfPinyin": "Guì bú guì? Yì zhī mài duōshao qián?",
+          "pinyin": "Guì bú guì? Yì zhī mài duōshao qián?",
+          "meaningVi": "Có đắt không? Một chiếc bán bao nhiêu tiền?",
+          "highlightWords": [
+            "贵",
+            "卖"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_9e0b209de6b2.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "明华",
+          "speakerPinyin": "Mínghuá",
+          "hanzi": "那种手机不便宜。一只要一万五千多。",
+          "pdfPinyin": "Nà zhǒng shǒujī bù piányi. Yì zhī yào yīwàn wǔqiān duō.",
+          "pinyin": "Nà zhǒng shǒujī bù piányi. Yì zhī yào yīwàn wǔqiān duō.",
+          "meaningVi": "Loại điện thoại đó không rẻ đâu. Một chiếc tốn hơn 15.000 tệ.",
+          "highlightWords": [
+            "便宜",
+            "万"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_0d08bc4f7665.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L05_R02_Q1",
+          "questionZh": "田中为什么要买新手机？",
+          "questionVi": "Vì sao Điền Trung muốn mua điện thoại mới?",
+          "options": [
+            "因为他没有手机",
+            "因为他的手机太旧了，不好看",
+            "因为那种手机很便宜"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Điền Trung nói: '我这只手机太旧了，不好看！'"
+        },
+        {
+          "id": "L05_R02_Q2",
+          "questionZh": "那种新手机一只卖多少钱？",
+          "questionVi": "Loại điện thoại mới đó bán giá bao nhiêu một chiếc?",
+          "options": [
+            "一千五百多",
+            "一万五千多",
+            "五千多"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Minh Hoa báo giá: '一只要一万五千多。' (hơn 15.000)."
+        }
+      ]
+    },
+    {
+      "id": "L06_R01",
+      "lessonId": "L06",
+      "part": 1,
+      "titleZh": "对话 1：牛肉面真好吃",
+      "titleVi": "Hội thoại 1: Mỳ bò thật ngon",
+      "contextVi": "Trần Nguyệt Mỹ và Mã An Đồng nói về các món ăn vặt nổi tiếng của Đài Loan và hẹn đi ăn mỳ bò.",
+      "pdfPage": 2,
+      "defaultPinyinMode": "partial",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "很多人都说，台湾有不少有名的小吃。",
+          "pdfPinyin": "Hěn duō ... shuō, ... yǒu ... shǎo yǒumíng ... xiǎochī.",
+          "pinyin": "Hěn duō rén dōu shuō, Táiwān yǒu bù shǎo yǒumíng de xiǎochī.",
+          "meaningVi": "Rất nhiều người đều nói, Đài Loan có không ít món ăn vặt nổi tiếng.",
+          "highlightWords": [
+            "说",
+            "不少",
+            "有名",
+            "小吃"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_9235dd88604d.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "是啊，牛肉面、小笼包、臭豆腐...都很好吃。",
+          "pdfPinyin": "... niúròu miàn, xiǎolóngbāo, chòudòufu ... hěn hǎochī.",
+          "pinyin": "Shì a, niúròu miàn, xiǎolóngbāo, chòudòufu... dōu hěn hǎochī.",
+          "meaningVi": "Đúng vậy, mỳ bò, tiểu long bao, đậu phụ thối... đều rất ngon.",
+          "highlightWords": [
+            "牛肉面",
+            "小笼包",
+            "臭豆腐",
+            "好吃"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_9fc970db96ea.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "你最喜欢吃什么？",
+          "pdfPinyin": "... zuì xǐhuan chī shénme?",
+          "pinyin": "Nǐ zuì xǐhuan chī shénme?",
+          "meaningVi": "Bạn thích ăn món gì nhất?",
+          "highlightWords": [
+            "最"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_d3cc31b4ea55.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "牛肉面。牛肉好吃，汤也好喝。",
+          "pdfPinyin": "Niúròu miàn. Niúròu ... chī, tāng ... hǎohē.",
+          "pinyin": "Niúròu miàn. Niúròu hǎochī, tāng yě hǎohē.",
+          "meaningVi": "Mỳ bò. Thịt bò ăn ngon mà nước dùng uống cũng ngon.",
+          "highlightWords": [
+            "牛肉",
+            "汤",
+            "好喝"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_424b36da88b7.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "这么好吃？我很想吃。",
+          "pdfPinyin": "Zhème ... hěn xiǎng chī.",
+          "pinyin": "Zhème hǎochī? Wǒ hěn xiǎng chī.",
+          "meaningVi": "Ngon đến thế cơ à? Mình rất muốn ăn thử.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_2671957f6754.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "我知道一家有名的牛肉面店。我们一起去吃，怎么样？",
+          "pdfPinyin": "... zhīdào yì jiā yǒumíng ... niúròu miàndiàn ... zěnmeyàng?",
+          "pinyin": "Wǒ zhīdào yì jiā yǒumíng de niúròu miàndiàn. Wǒmen yīqǐ qù chī, zěnmeyàng?",
+          "meaningVi": "Mình biết một quán mỳ bò nổi tiếng. Chúng mình cùng đi ăn nhé, thấy sao?",
+          "highlightWords": [
+            "知道",
+            "家",
+            "店"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_3b9e8e38b627.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "太好了。",
+          "pdfPinyin": "Tài ... le.",
+          "pinyin": "Tài hǎo le.",
+          "meaningVi": "Tuyệt quá!",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_390240eca388.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "我们明天去，一定要点大碗的。",
+          "pdfPinyin": "... yīdìng ... diǎn dà wǎn ...",
+          "pinyin": "Wǒmen míngtiān qù, yīdìng yào diǎn dà wǎn de.",
+          "meaningVi": "Ngày mai chúng mình đi, nhất định phải gọi tô lớn nhé.",
+          "highlightWords": [
+            "一定",
+            "点",
+            "碗"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_a39e19781b94.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L06_R01_Q1",
+          "questionZh": "马安同最喜欢吃什么？",
+          "questionVi": "Mã An Đồng thích ăn món gì nhất?",
+          "options": [
+            "臭豆腐",
+            "小笼包",
+            "牛肉面"
+          ],
+          "answerIndex": 2,
+          "explanationVi": "Mã An Đồng trả lời: '牛肉面。牛肉好吃，汤也好喝。'"
+        },
+        {
+          "id": "L06_R01_Q2",
+          "questionZh": "他们什么时候去吃牛肉面？",
+          "questionVi": "Khi nào họ đi ăn mỳ bò?",
+          "options": [
+            "今天晚上",
+            "明天",
+            "这个周末"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Câu cuối Mã An Đồng chốt: '我们明天去，一定要点大碗的。'"
+        }
+      ]
+    },
+    {
+      "id": "L06_R02",
+      "lessonId": "L06",
+      "part": 2,
+      "titleZh": "对话 2：我的甜点也做得不错",
+      "titleVi": "Hội thoại 2: Món tráng miệng của mình làm cũng khá ngon",
+      "contextVi": "Trần Nguyệt Mỹ và Điền Trung nói chuyện về món cay, chuyện tự nấu ăn và hẹn cuối tuần đến nhà dạy làm đồ ngọt.",
+      "pdfPage": 8,
+      "defaultPinyinMode": "partial",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "昨天晚上那家餐厅的菜很好吃，可是有一点辣。",
+          "pdfPinyin": "Zuótiān ... nà ... cāntīng ... cài ... kěshì ... yīdiǎn là.",
+          "pinyin": "Zuótiān wǎnshang nà jiā cāntīng de cài hěn hǎochī, kěshì yǒu yīdiǎn là.",
+          "meaningVi": "Tối qua món ăn ở nhà hàng đó rất ngon, nhưng hơi cay một chút.",
+          "highlightWords": [
+            "昨天",
+            "晚上",
+            "餐厅",
+            "可是",
+            "一点",
+            "辣"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_c5b6124bff49.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "我也怕辣，所以我喜欢自己做饭。",
+          "pdfPinyin": "... pà là, suǒyǐ ... zìjǐ zuòfàn.",
+          "pinyin": "Wǒ yě pà là, suǒyǐ wǒ xǐhuan zìjǐ zuòfàn.",
+          "meaningVi": "Mình cũng sợ cay, cho nên mình thích tự nấu cơm.",
+          "highlightWords": [
+            "怕",
+            "自己"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_de32fd2ef728.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "你做饭做得怎么样？",
+          "pdfPinyin": "... zuòfàn zuò de zěnmeyàng?",
+          "pinyin": "Nǐ zuòfàn zuò de zěnmeyàng?",
+          "meaningVi": "Bạn nấu ăn thế nào?",
+          "highlightWords": [
+            "做饭",
+            "得"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_cc06abe50b28.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "我做得不好。你会做饭吗？",
+          "pdfPinyin": "Wǒ zuò de ... huì zuòfàn ma?",
+          "pinyin": "Wǒ zuò de bù hǎo. Nǐ huì zuòfàn ma?",
+          "meaningVi": "Mình nấu không ngon. Bạn có biết nấu ăn không?",
+          "highlightWords": [
+            "不好",
+            "会"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_8d8ebb35555f.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "会。我的甜点也做得不错。",
+          "pdfPinyin": "Huì ... tiándiǎn ... zuò de bùcuò.",
+          "pinyin": "Huì. Wǒ de tiándiǎn yě zuò de bùcuò.",
+          "meaningVi": "Biết chứ. Món tráng miệng mình làm cũng khá ổn đấy.",
+          "highlightWords": [
+            "甜点",
+            "不错"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_4084e0012d91.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "我最喜欢吃甜点。你可以教我吗？",
+          "pdfPinyin": "... zuì ... tiándiǎn ... jiāo ...",
+          "pinyin": "Wǒ zuì xǐhuan chī tiándiǎn. Nǐ kěyǐ jiāo wǒ ma?",
+          "meaningVi": "Mình thích ăn đồ ngọt nhất. Bạn có thể dạy mình được không?",
+          "highlightWords": [
+            "教"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_ca8c8dc8b6ee.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "好的。这个周末，你到我家来。",
+          "pdfPinyin": "... Zhège ... dào ...",
+          "pinyin": "Hǎo de. Zhège zhōumò, nǐ dào wǒ jiā lái.",
+          "meaningVi": "Được thôi. Cuối tuần này bạn đến nhà mình nhé.",
+          "highlightWords": [
+            "到"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_8a058fcd2c71.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "好啊。谢谢你。",
+          "pdfPinyin": "... Xièxie ...",
+          "pinyin": "Hǎo a. Xièxie nǐ.",
+          "meaningVi": "Tuyệt quá. Cảm ơn bạn.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_62a8c04672f8.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L06_R02_Q1",
+          "questionZh": "田中为什么喜欢自己做饭？",
+          "questionVi": "Vì sao Điền Trung thích tự nấu ăn?",
+          "options": [
+            "因为他做饭做得很好",
+            "因为他也怕辣",
+            "因为餐厅太贵了"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Điền Trung nói: '我也怕辣，所以我喜欢自己做饭。'"
+        },
+        {
+          "id": "L06_R02_Q2",
+          "questionZh": "这个周末田中去陈月美家做什么？",
+          "questionVi": "Cuối tuần này Điền Trung đến nhà Trần Nguyệt Mỹ để làm gì?",
+          "options": [
+            "学做甜点",
+            "吃牛肉面",
+            "看台湾电影"
+          ],
+          "answerIndex": 0,
+          "explanationVi": "Điền Trung nhờ Nguyệt Mỹ dạy làm đồ ngọt ('你可以教我吗？') và cô hẹn cuối tuần đến nhà."
+        }
+      ]
+    },
+    {
+      "id": "L07_R01",
+      "lessonId": "L07",
+      "part": 1,
+      "titleZh": "对话 1：他们的学校在花莲的山上",
+      "titleVi": "Hội thoại 1: Trường của họ ở trên núi tại Hoa Liên",
+      "contextVi": "Mã An Đồng kể cho Trần Nguyệt Mỹ nghe về ngôi trường tuyệt đẹp của Di Quân ở Hoa Liên.",
+      "pdfPage": 2,
+      "defaultPinyinMode": "partial",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "听说怡君的学校很漂亮。",
+          "pdfPinyin": "Tīngshuō Yíjūn ... xuéxiào ... piàoliang.",
+          "pinyin": "Tīngshuō Yíjūn de xuéxiào hěn piàoliang.",
+          "meaningVi": "Nghe nói trường của Di Quân đẹp lắm.",
+          "highlightWords": [
+            "听说",
+            "学校"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_cbf17e07be49.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "他们学校在哪里？远不远？",
+          "pdfPinyin": "Tā... xuéxiào zài nǎlǐ? Yuǎn ...?",
+          "pinyin": "Tāmen xuéxiào zài nǎlǐ? Yuǎn bù yuǎn?",
+          "meaningVi": "Trường của họ ở đâu vậy? Có xa không?",
+          "highlightWords": [
+            "哪里",
+            "远"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_8cb67175c1a0.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "有一点远。他们的学校在花莲的山上。",
+          "pdfPinyin": "... yuǎn. Tā... xuéxiào zài Huālián ... shānshàng.",
+          "pinyin": "Yǒu yīdiǎn yuǎn. Tāmen de xuéxiào zài Huālián de shānshàng.",
+          "meaningVi": "Hơi xa một chút. Trường của họ nằm ở trên núi tại Hoa Liên.",
+          "highlightWords": [
+            "花莲",
+            "山上"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_13dadaa88f90.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "山上！那里的风景一定很美。",
+          "pdfPinyin": "Shānshàng! Nàlǐ ... fēngjǐng ... měi.",
+          "pinyin": "Shānshàng! Nàlǐ de fēngjǐng yīdìng hěn měi.",
+          "meaningVi": "Trên núi cơ á! Phong cảnh ở đó nhất định rất đẹp.",
+          "highlightWords": [
+            "风景",
+            "美"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_5fa5d632e03b.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "是的，他们学校前面有海，后面有山，那里真的是一个很漂亮的地方。",
+          "pdfPinyin": "... xuéxiào qiánmiàn ... hǎi, hòumiàn ... shān, nàlǐ zhēnde ... piàoliang ... dìfang.",
+          "pinyin": "Shì de, tāmen xuéxiào qiánmiàn yǒu hǎi, hòumiàn yǒu shān, nàlǐ zhēnde shì yí ge hěn piàoliang de dìfang.",
+          "meaningVi": "Đúng thế, phía trước trường họ có biển, phía sau có núi, nơi đó thật sự là một nơi rất đẹp.",
+          "highlightWords": [
+            "前面",
+            "海",
+            "后面",
+            "山",
+            "真的",
+            "地方"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_01b7ab6fd723.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "我想去看看。我们这个周末一起去吧。",
+          "pdfPinyin": "... zhè ... zhōumò ... ba.",
+          "pinyin": "Wǒ xiǎng qù kànkan. Wǒmen zhège zhōumò yīqǐ qù ba.",
+          "meaningVi": "Mình muốn đến xem thử quá. Cuối tuần này chúng mình cùng đi nhé.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_333c07c952fa.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "好啊。我现在要去学校附近的咖啡店买咖啡。你呢？",
+          "pdfPinyin": "... xiànzài ... xuéxiào fùjìn ... kāfēidiàn mǎi ...",
+          "pinyin": "Hǎo a. Wǒ xiànzài yào qù xuéxiào fùjìn de kāfēidiàn mǎi kāfēi. Nǐ ne?",
+          "meaningVi": "Được đấy. Bây giờ mình muốn ra quán cà phê gần trường mua cà phê. Còn bạn?",
+          "highlightWords": [
+            "现在",
+            "附近"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_7af59eaae98e.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "我去楼下找朋友。我们要一起去上课。",
+          "pdfPinyin": "... lóuxià zhǎo péngyou ... yīqǐ ... shàngkè.",
+          "pinyin": "Wǒ qù lóuxià zhǎo péngyou. Wǒmen yào yīqǐ qù shàngkè.",
+          "meaningVi": "Mình xuống lầu dưới tìm bạn. Tụi mình sắp cùng nhau đi học.",
+          "highlightWords": [
+            "楼下",
+            "找",
+            "朋友",
+            "上课"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_fc79cbf46245.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L07_R01_Q1",
+          "questionZh": "怡君的学校前面和后面有什么？",
+          "questionVi": "Phía trước và phía sau trường của Di Quân có gì?",
+          "options": [
+            "前面有山，后面有海",
+            "前面有海，后面有山",
+            "前面有咖啡店，后面有宿舍"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Mã An Đồng miêu tả: '他们学校前面有海，后面有山'."
+        },
+        {
+          "id": "L07_R01_Q2",
+          "questionZh": "陈月美现在要去做什么？",
+          "questionVi": "Bây giờ Trần Nguyệt Mỹ sắp đi làm gì?",
+          "options": [
+            "去买咖啡",
+            "去花莲看风景",
+            "去楼下找朋友一起去上课"
+          ],
+          "answerIndex": 2,
+          "explanationVi": "Trần Nguyệt Mỹ nói: '我去楼下找朋友。我们要一起去上课。'"
+        }
+      ]
+    },
+    {
+      "id": "L07_R02",
+      "lessonId": "L07",
+      "part": 2,
+      "titleZh": "对话 2：参观怡君的学校",
+      "titleVi": "Hội thoại 2: Tham quan trường của Di Quân",
+      "contextVi": "Trương Di Quân đón Mã An Đồng và Trần Nguyệt Mỹ tới thăm khuôn viên trường mình.",
+      "pdfPage": 8,
+      "defaultPinyinMode": "partial",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "张怡君",
+          "speakerPinyin": "Zhāng Yíjūn",
+          "hanzi": "欢迎你们来。",
+          "pdfPinyin": "Huānyíng ... lái.",
+          "pinyin": "Huānyíng nǐmen lái.",
+          "meaningVi": "Chào mừng các bạn tới chơi.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_c50b9c788271.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "你们学校真远。",
+          "pdfPinyin": "... xuéxiào zhēn ...",
+          "pinyin": "Nǐmen xuéxiào zhēn yuǎn.",
+          "meaningVi": "Trường của các bạn xa thật đấy.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b317f049425d.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "张怡君",
+          "speakerPinyin": "Zhāng Yíjūn",
+          "hanzi": "是啊，不是很近。有一点不方便。",
+          "pdfPinyin": "... jìn ... fāngbiàn.",
+          "pinyin": "Shì a, bú shì hěn jìn. Yǒu yīdiǎn bù fāngbiàn.",
+          "meaningVi": "Đúng vậy, không gần lắm. Hơi bất tiện một chút.",
+          "highlightWords": [
+            "近",
+            "方便"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_6f7384e5f1d2.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "这里的学生在哪里买东西？",
+          "pdfPinyin": "Zhèlǐ ... xuéshēng ... dōngxi?",
+          "pinyin": "Zhèlǐ de xuéshēng zài nǎlǐ mǎi dōngxi?",
+          "meaningVi": "Sinh viên ở đây mua đồ đạc ở đâu?",
+          "highlightWords": [
+            "这里",
+            "学生",
+            "哪里",
+            "东西"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_c9c90582a03b.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "张怡君",
+          "speakerPinyin": "Zhāng Yíjūn",
+          "hanzi": "在学校外面。学校里面没有商店。",
+          "pdfPinyin": "Zài ... wàimiàn. Xuéxiào lǐmiàn ... shāngdiàn.",
+          "pinyin": "Zài xuéxiào wàimiàn. Xuéxiào lǐmiàn méiyǒu shāngdiàn.",
+          "meaningVi": "Ở bên ngoài trường. Bên trong trường không có cửa hàng.",
+          "highlightWords": [
+            "外面",
+            "里面",
+            "商店"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_096c89d5a84e.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "吃饭呢？学校里面有没有餐厅？",
+          "pdfPinyin": "Chīfàn ... Xuéxiào lǐmiàn ... cāntīng?",
+          "pinyin": "Chīfàn ne? Xuéxiào lǐmiàn yǒu méiyǒu cāntīng?",
+          "meaningVi": "Thế còn ăn cơm thì sao? Trong trường có nhà ăn không?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_724afbb01b2f.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "张怡君",
+          "speakerPinyin": "Zhāng Yíjūn",
+          "hanzi": "有！餐厅在学生宿舍的一楼。",
+          "pdfPinyin": "... Cāntīng ... xuéshēng sùshè ... yī lóu.",
+          "pinyin": "Yǒu! Cāntīng zài xuéshēng sùshè de yī lóu.",
+          "meaningVi": "Có chứ! Nhà ăn nằm ở tầng 1 của ký túc xá sinh viên.",
+          "highlightWords": [
+            "宿舍",
+            "一楼"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_42f6ab15d167.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "前面这栋大楼很漂亮。",
+          "pdfPinyin": "Qiánmiàn ... dòng ... lóu ...",
+          "pinyin": "Qiánmiàn zhè dòng dàlóu hěn piàoliang.",
+          "meaningVi": "Tòa nhà lớn phía trước này đẹp quá.",
+          "highlightWords": [
+            "栋",
+            "大楼"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_320efa35a545.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "张怡君",
+          "speakerPinyin": "Zhāng Yíjūn",
+          "hanzi": "这是图书馆。旁边的那栋大楼是教室。图书馆后面有游泳池。",
+          "pdfPinyin": "... túshūguǎn. Pángbiān ... nà dòng lóu ... jiàoshì. Túshūguǎn hòumiàn ... yóuyǒngchí.",
+          "pinyin": "Zhè shì túshūguǎn. Pángbiān de nà dòng dàlóu shì jiàoshì. Túshūguǎn hòumiàn yǒu yóuyǒngchí.",
+          "meaningVi": "Đây là thư viện. Tòa nhà lớn bên cạnh kia là giảng đường. Phía sau thư viện có bể bơi.",
+          "highlightWords": [
+            "图书馆",
+            "旁边",
+            "教室",
+            "游泳池"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_0519e9dbd2df.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L07_R02_Q1",
+          "questionZh": "学校的餐厅在哪里？",
+          "questionVi": "Nhà ăn của trường nằm ở đâu?",
+          "options": [
+            "在学校外面",
+            "在学生宿舍的一楼",
+            "在图书馆后面"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Di Quân chỉ rõ: '餐厅在学生宿舍的一楼。'"
+        },
+        {
+          "id": "L07_R02_Q2",
+          "questionZh": "图书馆后面有什么？",
+          "questionVi": "Phía sau thư viện có gì?",
+          "options": [
+            "游泳池",
+            "商店",
+            "学生宿舍"
+          ],
+          "answerIndex": 0,
+          "explanationVi": "Câu cuối Di Quân nói: '图书馆后面有游泳池。'"
+        }
+      ]
+    },
+    {
+      "id": "L08_R01",
+      "lessonId": "L08",
+      "part": 1,
+      "titleZh": "对话 1：早上九点去KTV",
+      "titleVi": "Hội thoại 1: 9 giờ sáng đi hát Karaoke",
+      "contextVi": "Trần Nguyệt Mỹ hẹn bạn đi hát KTV buổi sáng vì giá rẻ, còn Mã An Đồng bận đi ngân hàng nên hẹn ngày kia đi ăn tối.",
+      "pdfPage": 2,
+      "defaultPinyinMode": "partial",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "月美，你要去哪里？",
+          "pdfPinyin": "Yuèměi ... nǎlǐ?",
+          "pinyin": "Yuèměi, nǐ yào qù nǎlǐ?",
+          "meaningVi": "Nguyệt Mỹ, bạn sắp đi đâu thế?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_7c0ce23bc582.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "去KTV唱歌。我和朋友九点二十分在大安KTV见面。",
+          "pdfPinyin": "... chànggē ... péngyou jiǔ diǎn ... fēn zài Dà'ān ... jiànmiàn.",
+          "pinyin": "Qù KTV chànggē. Wǒ hé péngyou jiǔ diǎn èrshí fēn zài Dà'ān KTV jiànmiàn.",
+          "meaningVi": "Đi KTV hát. Mình và bạn hẹn gặp nhau lúc 9 giờ 20 phút tại KTV Đại An.",
+          "highlightWords": [
+            "KTV",
+            "唱歌",
+            "点",
+            "分",
+            "见面"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_4ab6e28b0d7d.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "早上九点去KTV？为什么？",
+          "pdfPinyin": "Zǎoshang ... Wèishénme?",
+          "pinyin": "Zǎoshang jiǔ diǎn qù KTV? Wèishénme?",
+          "meaningVi": "9 giờ sáng đi hát KTV á? Sao vậy?",
+          "highlightWords": [
+            "为什么"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_d636af8ea542.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "从早上七点到中午十二点最便宜。要不要一起去？",
+          "pdfPinyin": "Cóng ... qī diǎn ... zhōngwǔ ... diǎn zuì piányi ...",
+          "pinyin": "Cóng zǎoshang qī diǎn dào zhōngwǔ shí'èr diǎn zuì piányi. Yào bú yào yīqǐ qù?",
+          "meaningVi": "Từ 7 giờ sáng đến 12 giờ trưa là rẻ nhất. Có muốn đi cùng không?",
+          "highlightWords": [
+            "从",
+            "中午"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_89a7b28568dc.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "我想去，可是我得去银行。下次吧。",
+          "pdfPinyin": "... kěshì ... děi ... yínháng. Xià cì ba.",
+          "pinyin": "Wǒ xiǎng qù, kěshì wǒ děi qù yínháng. Xià cì ba.",
+          "meaningVi": "Mình muốn đi lắm, nhưng mình phải đi ngân hàng. Để lần sau nhé.",
+          "highlightWords": [
+            "得",
+            "银行",
+            "下次"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_bfba298c30f2.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "好啊。下次你一定要来，我想听你唱歌。",
+          "pdfPinyin": "... Xià cì ... tīng ... chànggē.",
+          "pinyin": "Hǎo a. Xià cì nǐ yīdìng yào lái, wǒ xiǎng tīng nǐ chànggē.",
+          "meaningVi": "Được thôi. Lần sau bạn nhất định phải tới nhé, mình muốn nghe bạn hát.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_e2adb9547906.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "没问题。对了，什么时候有空一起吃饭？",
+          "pdfPinyin": "Méi wèntí. Duìle, shénme shíhou ... kòng ... fàn?",
+          "pinyin": "Méi wèntí. Duìle, shénme shíhou yǒukòng yīqǐ chīfàn?",
+          "meaningVi": "Không vấn đề gì. À đúng rồi, khi nào rảnh mình cùng đi ăn cơm nhé?",
+          "highlightWords": [
+            "没问题",
+            "对了",
+            "什么时候",
+            "空"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_3e791eb28ff3.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "后天我有空。你呢？",
+          "pdfPinyin": "Hòutiān ... kòng ...",
+          "pinyin": "Hòutiān wǒ yǒukòng. Nǐ ne?",
+          "meaningVi": "Ngày kia mình rảnh. Còn bạn?",
+          "highlightWords": [
+            "后天"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_39ff34d0be09.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "我也有空。后天晚上七点怎么样？",
+          "pdfPinyin": "... yě yǒu ... Hòutiān ... qī diǎn ...",
+          "pinyin": "Wǒ yě yǒukòng. Hòutiān wǎnshang qī diǎn zěnmeyàng?",
+          "meaningVi": "Mình cũng rảnh. 7 giờ tối ngày kia thì sao?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_ca8a8508884a.mp3"
+        },
+        {
+          "lineNo": 10,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "好啊。再见。",
+          "pdfPinyin": "... Zàijiàn.",
+          "pinyin": "Hǎo a. Zàijiàn.",
+          "meaningVi": "Được đấy. Tạm biệt nhé.",
+          "highlightWords": [
+            "再见"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b7eb91050844.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L08_R01_Q1",
+          "questionZh": "陈月美为什么早上九点去KTV？",
+          "questionVi": "Vì sao Trần Nguyệt Mỹ đi hát KTV lúc 9 giờ sáng?",
+          "options": [
+            "因为晚上她要上课",
+            "因为从早上七点到中午十二点最便宜",
+            "因为大安KTV晚上不开门"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Trần Nguyệt Mỹ giải thích: '从早上七点到中午十二点最便宜。'"
+        },
+        {
+          "id": "L08_R01_Q2",
+          "questionZh": "他们什么时候一起吃饭？",
+          "questionVi": "Khi nào họ hẹn cùng nhau đi ăn cơm?",
+          "options": [
+            "今天中午十二点",
+            "明天晚上七点",
+            "后天晚上七点"
+          ],
+          "answerIndex": 2,
+          "explanationVi": "Hai người chốt hẹn vào '后天晚上七点'."
+        }
+      ]
+    },
+    {
+      "id": "L08_R02",
+      "lessonId": "L08",
+      "part": 2,
+      "titleZh": "对话 2：每天晚上都上书法课",
+      "titleVi": "Hội thoại 2: Tối nào cũng đi học thư pháp",
+      "contextVi": "Mã An Đồng rủ Bạch Như Ngọc chiều đi xem thi đấu bóng rổ và hỏi thăm lớp thư pháp buổi tối của cô.",
+      "pdfPage": 8,
+      "defaultPinyinMode": "partial",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "如玉，你在吃饭啊？",
+          "pdfPinyin": "Rúyù ... zài ...",
+          "pinyin": "Rúyù, nǐ zài chīfàn a?",
+          "meaningVi": "Như Ngọc, bạn đang ăn cơm đấy à?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_0798539b5397.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "是，吃午餐，等一下要上课。你呢？",
+          "pdfPinyin": "... wǔcān, děng yīxià ... shàngkè ...",
+          "pinyin": "Shì, chī wǔcān, děng yīxià yào shàngkè. Nǐ ne?",
+          "meaningVi": "Ừ, mình ăn trưa, lát nữa phải lên lớp. Còn bạn?",
+          "highlightWords": [
+            "午餐"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_0420894332fe.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "我刚下课。对了，下午四点半学校有篮球比赛，你想去看吗？",
+          "pdfPinyin": "... gāng xiàkè. Duìle, xiàwǔ sì diǎn bàn xuéxiào ... lánqiú bǐsài ...",
+          "pinyin": "Wǒ gāng xiàkè. Duìle, xiàwǔ sì diǎn bàn xuéxiào yǒu lánqiú bǐsài, nǐ xiǎng qù kàn ma?",
+          "meaningVi": "Mình vừa tan học. À này, 4 rưỡi chiều ở trường có trận đấu bóng rổ, bạn có muốn đi xem không?",
+          "highlightWords": [
+            "下课",
+            "下午",
+            "半",
+            "比赛"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b9cf2f32991d.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "想啊！比赛几点结束？",
+          "pdfPinyin": "... Bǐsài jǐ diǎn jiéshù?",
+          "pinyin": "Xiǎng a! Bǐsài jǐ diǎn jiéshù?",
+          "meaningVi": "Muốn chứ! Trận đấu mấy giờ kết thúc?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_1272110622ec.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "六点半。你晚上有事吗？",
+          "pdfPinyin": "Liù diǎn bàn ... yǒushì ...",
+          "pinyin": "Liù diǎn bàn. Nǐ wǎnshang yǒushì ma?",
+          "meaningVi": "6 giờ rưỡi. Tối bạn có bận việc gì không?",
+          "highlightWords": [
+            "有事"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_39d50f22977e.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "我最近很忙。每天晚上都上书法课。",
+          "pdfPinyin": "... zuìjìn ... máng. Měitiān ... shūfǎ kè.",
+          "pinyin": "Wǒ zuìjìn hěn máng. Měitiān wǎnshang dōu shàng shūfǎ kè.",
+          "meaningVi": "Dạo này mình bận lắm. Tối nào cũng học lớp thư pháp.",
+          "highlightWords": [
+            "每天",
+            "书法课"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_f2e1df2cde63.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "学得怎么样？",
+          "pdfPinyin": "... de ...",
+          "pinyin": "Xué de zěnmeyàng?",
+          "meaningVi": "Bạn học thế nào rồi?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_83ab2a0db809.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "刚开始学，字写得不好，可是我觉得很有意思。",
+          "pdfPinyin": "Gāng kāishǐ xué ... xiě ... yǒuyìsi.",
+          "pinyin": "Gāng kāishǐ xué, zì xiě de bù hǎo, kěshì wǒ juéde hěn yǒuyìsi.",
+          "meaningVi": "Vừa mới bắt đầu học nên chữ viết chưa đẹp, nhưng mình thấy rất thú vị.",
+          "highlightWords": [
+            "刚",
+            "写",
+            "有意思"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_bec395aae15f.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "我有空，可以去看看吗？",
+          "pdfPinyin": "... kòng, kěyǐ ...",
+          "pinyin": "Wǒ yǒukòng, kěyǐ qù kànkan ma?",
+          "meaningVi": "Mình có thời gian rảnh, có thể đến xem thử được không?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_c53f5fbc512f.mp3"
+        },
+        {
+          "lineNo": 10,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "我得问问老师。",
+          "pdfPinyin": "... děi ... lǎoshī.",
+          "pinyin": "Wǒ děi wènwen lǎoshī.",
+          "meaningVi": "Mình phải hỏi lại thầy/cô giáo đã.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_ae324784a96c.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L08_R02_Q1",
+          "questionZh": "学校的篮球比赛从几点到几点？",
+          "questionVi": "Trận thi đấu bóng rổ của trường diễn ra từ mấy giờ đến mấy giờ?",
+          "options": [
+            "下午四点到六点",
+            "下午四点半到六点半",
+            "晚上六点半到八点半"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Trận đấu bắt đầu lúc '下午四点半' và kết thúc lúc '六点半'."
+        },
+        {
+          "id": "L08_R02_Q2",
+          "questionZh": "白如玉每天晚上做什么？",
+          "questionVi": "Mỗi buổi tối Bạch Như Ngọc làm gì?",
+          "options": [
+            "上书法课",
+            "看篮球比赛",
+            "去KTV唱歌"
+          ],
+          "answerIndex": 0,
+          "explanationVi": "Bạch Như Ngọc nói: '每天晚上都上书法课。'"
+        }
+      ]
+    },
+    {
+      "id": "L09_R01",
+      "lessonId": "L09",
+      "part": 1,
+      "titleZh": "对话 1：坐高铁去台南",
+      "titleVi": "Hội thoại 1: Đi tàu cao tốc đến Đài Nam",
+      "contextVi": "Trần Nguyệt Mỹ bàn kế hoạch đi Đài Nam với Lý Minh Hoa và quyết định chọn tàu cao tốc thay vì tàu hỏa thường.",
+      "pdfPage": 2,
+      "defaultPinyinMode": "partial",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "这个周末我想跟朋友去台南玩。",
+          "pdfPinyin": "... zhōumò ... gēn péngyou ... Táinán wán.",
+          "pinyin": "Zhège zhōumò wǒ xiǎng gēn péngyou qù Táinán wán.",
+          "meaningVi": "Cuối tuần này mình muốn cùng bạn đi Đài Nam chơi.",
+          "highlightWords": [
+            "台南"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_f98b1b4fa13f.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "怎么去？",
+          "pdfPinyin": "Zěnme ...?",
+          "pinyin": "Zěnme qù?",
+          "meaningVi": "Bạn đi bằng gì?",
+          "highlightWords": [
+            "怎么"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_2140eb68b4a4.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "我想坐火车去。",
+          "pdfPinyin": "... zuò huǒchē ...",
+          "pinyin": "Wǒ xiǎng zuò huǒchē qù.",
+          "meaningVi": "Mình tính đi bằng tàu hỏa.",
+          "highlightWords": [
+            "火车"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_f071231ff2cd.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "火车太慢了，要四个多钟头。坐高铁比较快。",
+          "pdfPinyin": "... màn ... zhōngtóu ... gāotiě bǐjiào kuài.",
+          "pinyin": "Huǒchē tài màn le, yào sì ge duō zhōngtóu. Zuò gāotiě bǐjiào kuài.",
+          "meaningVi": "Tàu hỏa chậm lắm, mất hơn 4 tiếng đồng hồ. Đi tàu cao tốc nhanh hơn.",
+          "highlightWords": [
+            "慢",
+            "钟头",
+            "高铁",
+            "比较"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_fd320df4b9f8.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "可是听说，高铁车票非常贵。",
+          "pdfPinyin": "... gāotiě chēpiào fēicháng ...",
+          "pinyin": "Kěshì tīngshuō, gāotiě chēpiào fēicháng guì.",
+          "meaningVi": "Nhưng nghe nói vé tàu cao tốc đắt lắm.",
+          "highlightWords": [
+            "车票"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_e8d70ca51f67.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "高铁车票有一点贵，但是坐高铁又快又舒服。",
+          "pdfPinyin": "gāotiě ... dànshì ... gāotiě yòu kuài yòu shūfu.",
+          "pinyin": "Gāotiě chēpiào yǒu yīdiǎn guì, dànshì zuò gāotiě yòu kuài yòu shūfu.",
+          "meaningVi": "Vé tàu cao tốc hơi đắt một chút, nhưng ngồi tàu cao tốc vừa nhanh vừa thoải mái.",
+          "highlightWords": [
+            "但是",
+            "又快",
+            "又舒服"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_863e2565095b.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "我不知道在哪里买票。",
+          "pdfPinyin": "... piào.",
+          "pinyin": "Wǒ bù zhīdào zài nǎlǐ mǎi piào.",
+          "meaningVi": "Mình không biết mua vé ở đâu.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_a584de65d570.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "在高铁站、网路上或是便利商店都可以。",
+          "pdfPinyin": "... gāotiě zhàn, wǎnglù shàng huòshì biànlì shāngdiàn ...",
+          "pinyin": "Zài gāotiě zhàn, wǎnglù shàng huòshì biànlì shāngdiàn dōu kěyǐ.",
+          "meaningVi": "Ở nhà ga tàu cao tốc, trên mạng hoặc tại cửa hàng tiện lợi đều mua được.",
+          "highlightWords": [
+            "站",
+            "网路上",
+            "或是",
+            "便利商店"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_045cc3c90b8c.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "这么方便。那我坐高铁去。谢谢你。",
+          "pdfPinyin": "... fāngbiàn ...",
+          "pinyin": "Zhème fāngbiàn. Nà wǒ zuò gāotiě qù. Xièxie nǐ.",
+          "meaningVi": "Tiện đến thế cơ à. Vậy mình sẽ đi tàu cao tốc. Cảm ơn bạn nhé.",
+          "highlightWords": [
+            "方便"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_dd7a1c95817e.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L09_R01_Q1",
+          "questionZh": "坐火车去台南要多久？",
+          "questionVi": "Ngồi tàu hỏa đi Đài Nam mất bao lâu?",
+          "options": [
+            "两个钟头",
+            "四个多钟头",
+            "半个钟头"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Lý Minh Hoa nói: '火车太慢了，要四个多钟头。'"
+        },
+        {
+          "id": "L09_R01_Q2",
+          "questionZh": "在哪里可以买高铁车票？",
+          "questionVi": "Có thể mua vé tàu cao tốc ở đâu?",
+          "options": [
+            "只能在高铁站买",
+            "在高铁站、网路上或是便利商店都可以",
+            "只能在学校商店买"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Lý Minh Hoa chỉ dẫn: '在高铁站，网路上或是便利商店都可以。'"
+        }
+      ]
+    },
+    {
+      "id": "L09_R02",
+      "lessonId": "L09",
+      "part": 2,
+      "titleZh": "对话 2：怎么去参观故宫博物院？",
+      "titleVi": "Hội thoại 2: Đi tham quan Bảo tàng Cố Cung bằng gì?",
+      "contextVi": "Mã An Đồng rủ Bạch Như Ngọc ngày mai không có tiết học cùng đi tham quan Bảo tàng Cố Cung.",
+      "pdfPage": 9,
+      "defaultPinyinMode": "partial",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "安同，明天我们没课。你想去哪里？",
+          "pdfPinyin": "Āntóng ... kè ... xiǎng qù ...",
+          "pinyin": "Āntóng, míngtiān wǒmen méi kè. Nǐ xiǎng qù nǎlǐ?",
+          "meaningVi": "An Đồng, ngày mai tụi mình không có tiết học. Bạn muốn đi đâu?",
+          "highlightWords": [
+            "课"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_109238de8b75.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "我要跟同学去参观故宫博物院。",
+          "pdfPinyin": "... yào gēn tóngxué qù cānguān Gùgōng Bówùyuàn.",
+          "pinyin": "Wǒ yào gēn tóngxué qù cānguān Gùgōng Bówùyuàn.",
+          "meaningVi": "Mình định cùng bạn học đi tham quan Bảo tàng Cố Cung.",
+          "highlightWords": [
+            "同学",
+            "参观",
+            "故宫博物院"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b82f8e60d1d9.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "听说那里有很多中国古代的东西。",
+          "pdfPinyin": "... Zhōngguó gǔdài ... dōngxi.",
+          "pinyin": "Tīngshuō nàlǐ yǒu hěn duō Zhōngguó gǔdài de dōngxi.",
+          "meaningVi": "Nghe nói ở đó có rất nhiều cổ vật Trung Quốc thời xưa.",
+          "highlightWords": [
+            "古代"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_0866eda85e0b.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "是啊！你要跟我们去看看吗？",
+          "pdfPinyin": "... yào gēn ... qù ...",
+          "pinyin": "Shì a! Nǐ yào gēn wǒmen qù kànkan ma?",
+          "meaningVi": "Đúng thế! Bạn có muốn đi cùng tụi mình đến xem thử không?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_f342b72a0009.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "好。怎么去？",
+          "pdfPinyin": "... Zěnme ...?",
+          "pinyin": "Hǎo. Zěnme qù?",
+          "meaningVi": "Được đấy. Đi bằng gì bây giờ?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_a4f908a91331.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "我同学骑机车载我。你可以坐公共汽车去。",
+          "pdfPinyin": "... tóngxué qí jīchē zài ... kěyǐ zuò gōnggòng qìchē qù.",
+          "pinyin": "Wǒ tóngxué qí jīchē zài wǒ. Nǐ kěyǐ zuò gōnggòng qìchē qù.",
+          "meaningVi": "Bạn học mình đi xe máy chở mình. Bạn có thể bắt xe buýt tới đó.",
+          "highlightWords": [
+            "骑",
+            "机车",
+            "载",
+            "公共汽车"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_93b71cf5b02b.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "我想坐捷运去比较快。",
+          "pdfPinyin": "... xiǎng zuò jiéyùn qù bǐjiào kuài.",
+          "pinyin": "Wǒ xiǎng zuò jiéyùn qù bǐjiào kuài.",
+          "meaningVi": "Mình nghĩ đi tàu điện ngầm tới đó nhanh hơn.",
+          "highlightWords": [
+            "捷运"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_8cd26fef5317.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "不行，到故宫没有捷运。你要不要坐计程车去？",
+          "pdfPinyin": "Bùxíng, dào Gùgōng méiyǒu jiéyùn. Nǐ yào bú yào zuò jìchéngchē qù?",
+          "pinyin": "Bùxíng, dào Gùgōng méiyǒu jiéyùn. Nǐ yào bú yào zuò jìchéngchē qù?",
+          "meaningVi": "Không được đâu, đến Cố Cung không có tàu điện ngầm. Hay là bạn đi taxi nhé?",
+          "highlightWords": [
+            "行",
+            "计程车"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_83a42356df2b.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "太贵了，我坐公车。骑机车比坐公车快吗？",
+          "pdfPinyin": "Tài guì ... zuò gōngchē. Qí jīchē bǐ zuò gōngchē kuài ...?",
+          "pinyin": "Tài guì le, wǒ zuò gōngchē. Qí jīchē bǐ zuò gōngchē kuài ma?",
+          "meaningVi": "Đắt quá, mình đi xe buýt thôi. Đi xe máy có nhanh hơn đi xe buýt không?",
+          "highlightWords": [
+            "公车"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_a29418c18eaf.mp3"
+        },
+        {
+          "lineNo": 10,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "差不多。",
+          "pdfPinyin": "Chàbùduō.",
+          "pinyin": "Chàbùduō.",
+          "meaningVi": "Cũng xấp xỉ nhau thôi.",
+          "highlightWords": [
+            "差不多"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_0bf4cd8fb0ef.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L09_R02_Q1",
+          "questionZh": "白如玉为什么不坐捷运去故宫？",
+          "questionVi": "Vì sao Bạch Như Ngọc không đi tàu điện ngầm tới Cố Cung?",
+          "options": [
+            "因为捷运太贵了",
+            "因为到故宫没有捷运",
+            "因为捷运太慢了"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Mã An Đồng nhắc: '不行，到故宫没有捷运。'"
+        },
+        {
+          "id": "L09_R02_Q2",
+          "questionZh": "最后白如玉决定怎么去故宫？",
+          "questionVi": "Cuối cùng Bạch Như Ngọc quyết định đi Cố Cung bằng phương tiện gì?",
+          "options": [
+            "坐计程车",
+            "骑机车",
+            "坐公车"
+          ],
+          "answerIndex": 2,
+          "explanationVi": "Taxi quá đắt nên Như Ngọc chốt: '太贵了，我坐公车。'"
+        }
+      ]
+    },
+    {
+      "id": "L10_R01",
+      "lessonId": "L10",
+      "part": 1,
+      "titleZh": "对话 1：下个星期我们放五天的假",
+      "titleVi": "Hội thoại 1: Tuần sau chúng ta được nghỉ 5 ngày",
+      "contextVi": "Mã An Đồng và Điền Trung hỏi thăm kế hoạch nghỉ lễ 5 ngày vào tuần tới.",
+      "pdfPage": 2,
+      "defaultPinyinMode": "partial",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "田中，下个星期我们放五天的假，你要回国吗？",
+          "pdfPinyin": "... xià ge xīngqī ... fàng ... jià ... huíguó ...?",
+          "pinyin": "Tiánzhōng, xià ge xīngqī wǒmen fàng wǔ tiān de jià, nǐ yào huíguó ma?",
+          "meaningVi": "Điền Trung, tuần sau chúng mình được nghỉ 5 ngày, bạn có về nước không?",
+          "highlightWords": [
+            "放假",
+            "回国"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_0a8c5f8b445b.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "不！我打算在家看电视、影片学中文。你呢？",
+          "pdfPinyin": "... dǎsuàn ... diànshì, yǐngpiàn xué ...",
+          "pinyin": "Bù! Wǒ dǎsuàn zài jiā kàn diànshì, yǐngpiàn xué Zhōngwén. Nǐ ne?",
+          "meaningVi": "Không! Mình định ở nhà xem tivi và video học tiếng Trung. Còn bạn?",
+          "highlightWords": [
+            "打算",
+            "影片"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_4796c3e37a31.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "我想跟朋友去玩。",
+          "pdfPinyin": "... xiǎng ... péngyou ... wán.",
+          "pinyin": "Wǒ xiǎng gēn péngyou qù wán.",
+          "meaningVi": "Mình muốn cùng bạn đi chơi.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_31ed2b530dba.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "不错啊。去什么地方？",
+          "pdfPinyin": "... cuò a ... dìfang?",
+          "pinyin": "Bùcuò a. Qù shénme dìfang?",
+          "meaningVi": "Tuyệt đấy. Đi đâu vậy?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b514c9fd1849.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "台东。听说那里的风景非常漂亮。",
+          "pdfPinyin": "Táidōng ... nàlǐ ... fēngjǐng fēicháng piàoliang.",
+          "pinyin": "Táidōng. Tīngshuō nàlǐ de fēngjǐng fēicháng piàoliang.",
+          "meaningVi": "Đài Đông. Nghe nói phong cảnh ở đó vô cùng đẹp.",
+          "highlightWords": [
+            "台东",
+            "非常"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_f18be3598a38.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "我也听说。放假的时候你很常去旅行吗？",
+          "pdfPinyin": "... yě ... Fàngjià ... shíhou ... cháng ... lǚxíng ...?",
+          "pinyin": "Wǒ yě tīngshuō. Fàngjià de shíhou nǐ hěn cháng qù lǚxíng ma?",
+          "meaningVi": "Mình cũng nghe nói thế. Lúc nghỉ lễ bạn có hay đi du lịch không?",
+          "highlightWords": [
+            "旅行"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_0152fe106db1.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "不一定，有时候在家写功课，有时候出去玩。",
+          "pdfPinyin": "... yīdìng, ... shíhou ... xiě gōngkè, ... shíhou chūqù wán.",
+          "pinyin": "Bù yīdìng, yǒu shíhou zài jiā xiě gōngkè, yǒu shíhou chūqù wán.",
+          "meaningVi": "Không hẳn, có lúc ở nhà làm bài tập, có lúc ra ngoài chơi.",
+          "highlightWords": [
+            "有时候",
+            "功课"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_9b10b643fe9e.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "你们什么时候去台东？",
+          "pdfPinyin": "... shíhou ... Táidōng?",
+          "pinyin": "Nǐmen shénme shíhou qù Táidōng?",
+          "meaningVi": "Khi nào các bạn đi Đài Đông?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_d571c9fa9cdf.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "这个星期六下午去。",
+          "pdfPinyin": "... xīngqīliù xiàwǔ ...",
+          "pinyin": "Zhège xīngqīliù xiàwǔ qù.",
+          "meaningVi": "Chiều thứ Bảy tuần này đi.",
+          "highlightWords": [
+            "星期"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_483046481dd9.mp3"
+        },
+        {
+          "lineNo": 10,
+          "speakerZh": "田中",
+          "speakerPinyin": "Tiánzhōng",
+          "hanzi": "要玩多久？",
+          "pdfPinyin": "Yào wán duōjiǔ?",
+          "pinyin": "Yào wán duōjiǔ?",
+          "meaningVi": "Định đi chơi bao lâu?",
+          "highlightWords": [
+            "多久"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_2d58a26b91ed.mp3"
+        },
+        {
+          "lineNo": 11,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "大概玩四、五天。",
+          "pdfPinyin": "Dàgài wán sì, wǔ tiān.",
+          "pinyin": "Dàgài wán sì, wǔ tiān.",
+          "meaningVi": "Chơi khoảng 4, 5 ngày.",
+          "highlightWords": [
+            "大概",
+            "天"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_1d60c5596e20.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L10_R01_Q1",
+          "questionZh": "放假的时候，田中打算做什么？",
+          "questionVi": "Trong kỳ nghỉ, Điền Trung dự định làm gì?",
+          "options": [
+            "回日本",
+            "跟马安同去台东",
+            "在家看电视、影片学中文"
+          ],
+          "answerIndex": 2,
+          "explanationVi": "Điền Trung nói: '我打算在家看电视、影片学中文。'"
+        },
+        {
+          "id": "L10_R01_Q2",
+          "questionZh": "马安同去台东要玩多久？",
+          "questionVi": "Mã An Đồng đi Đài Đông chơi trong bao lâu?",
+          "options": [
+            "两三天",
+            "大概四、五天",
+            "一个星期"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Mã An Đồng trả lời: '大概玩四、五天。'"
+        }
+      ]
+    },
+    {
+      "id": "L10_R02",
+      "lessonId": "L10",
+      "part": 2,
+      "titleZh": "对话 2：带女朋友去猫空喝茶",
+      "titleVi": "Hội thoại 2: Đưa bạn gái đi Miêu Không uống trà",
+      "contextVi": "Điền Trung Thành Nhất xin gợi ý của Lý Minh Hoa về địa điểm đưa bạn gái đi chơi khi cô sang Đài Loan.",
+      "pdfPage": 8,
+      "defaultPinyinMode": "partial",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "我女朋友九月三十号要来台湾看我。",
+          "pdfPinyin": "... nǚpéngyou jiǔyuè sānshí hào ... Táiwān ...",
+          "pinyin": "Wǒ nǚpéngyou jiǔyuè sānshí hào yào lái Táiwān kàn wǒ.",
+          "meaningVi": "Bạn gái mình ngày 30 tháng 9 sẽ sang Đài Loan thăm mình.",
+          "highlightWords": [
+            "女朋友",
+            "月",
+            "号"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_df43d89dcec6.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "你想带她去哪里玩？",
+          "pdfPinyin": "... xiǎng dài ... nǎlǐ wán?",
+          "pinyin": "Nǐ xiǎng dài tā qù nǎlǐ wán?",
+          "meaningVi": "Bạn muốn dẫn cô ấy đi đâu chơi?",
+          "highlightWords": [
+            "带"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_5db76b17e7f6.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "还不知道。你有什么建议？",
+          "pdfPinyin": "... zhīdào ... jiànyì?",
+          "pinyin": "Hái bù zhīdào. Nǐ yǒu shénme jiànyì?",
+          "meaningVi": "Vẫn chưa biết nữa. Bạn có gợi ý nào không?",
+          "highlightWords": [
+            "建议"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_7b947a04f59d.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "台湾夜市很有名。你们应该去逛逛。",
+          "pdfPinyin": "Táiwān yèshì ... yǒumíng ... yīnggāi ... guàngguang.",
+          "pinyin": "Táiwān yèshì hěn yǒumíng. Nǐmen yīnggāi qù guàngguang.",
+          "meaningVi": "Chợ đêm Đài Loan nổi tiếng lắm. Các bạn nên đi dạo thử.",
+          "highlightWords": [
+            "夜市",
+            "应该",
+            "逛"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_ceb3c02e0912.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "谢谢！还有什么好玩的地方？",
+          "pdfPinyin": "Xièxie! Hái ... hǎowán ... dìfang?",
+          "pinyin": "Xièxie! Háiyǒu shénme hǎowán de dìfang?",
+          "meaningVi": "Cảm ơn nhé! Còn có nơi nào chơi vui nữa không?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_a8e9dcf3fc0f.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "台湾的茶也很特别。台北很多茶馆。",
+          "pdfPinyin": "Táiwān ... tèbié. Táiběi ... cháguǎn.",
+          "pinyin": "Táiwān de chá yě hěn tèbié. Táiběi hěn duō cháguǎn.",
+          "meaningVi": "Trà của Đài Loan cũng rất đặc biệt. Ở Đài Bắc có nhiều quán trà lắm.",
+          "highlightWords": [
+            "特别",
+            "茶馆"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_983a04498a4a.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "到哪里喝茶比较好？",
+          "pdfPinyin": "... nǎlǐ ... chá bǐjiào ...?",
+          "pinyin": "Dào nǎlǐ hē chá bǐjiào hǎo?",
+          "meaningVi": "Đến đâu uống trà thì hay hơn nhỉ?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_135c338fa068.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "你们可以去猫空，那里的风景很美。",
+          "pdfPinyin": "... kěyǐ ... Māokōng, nàlǐ ... fēngjǐng ... měi.",
+          "pinyin": "Nǐmen kěyǐ qù Māokōng, nàlǐ de fēngjǐng hěn měi.",
+          "meaningVi": "Các bạn có thể lên Miêu Không, phong cảnh trên đó rất đẹp.",
+          "highlightWords": [
+            "猫空"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_8818781578fa.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "谢谢你，我决定带她去猫空。你也一起来，好不好？",
+          "pdfPinyin": "Xièxie ... juédìng dài ... Māokōng ... yīqǐ ...",
+          "pinyin": "Xièxie nǐ, wǒ juédìng dài tā qù Māokōng. Nǐ yě yīqǐ lái, hǎo bù hǎo?",
+          "meaningVi": "Cảm ơn bạn, mình quyết định sẽ dẫn cô ấy đi Miêu Không. Bạn cũng đi cùng luôn nhé, được không?",
+          "highlightWords": [
+            "决定"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_f582e00dfc7d.mp3"
+        },
+        {
+          "lineNo": 10,
+          "speakerZh": "李明华",
+          "speakerPinyin": "Lǐ Mínghuá",
+          "hanzi": "要是那时候我有空，就跟你们一起来。",
+          "pdfPinyin": "Yàoshi nà shíhou ... kòng, jiù gēn ... yīqǐ ...",
+          "pinyin": "Yàoshi nà shíhou wǒ yǒukòng, jiù gēn nǐmen yīqǐ lái.",
+          "meaningVi": "Nếu lúc đó mình rảnh thì nhất định sẽ đi cùng các bạn.",
+          "highlightWords": [
+            "要是"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_22ee479000bc.mp3"
+        },
+        {
+          "lineNo": 11,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "太好了，谢谢！",
+          "pdfPinyin": "Tài hǎo le, xièxie!",
+          "pinyin": "Tài hǎo le, xièxie!",
+          "meaningVi": "Tuyệt quá, cảm ơn bạn!",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_0f1fe3974d63.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L10_R02_Q1",
+          "questionZh": "田中的女朋友什么时候来台湾？",
+          "questionVi": "Khi nào bạn gái của Điền Trung sang Đài Loan?",
+          "options": [
+            "九月十三号",
+            "九月三十号",
+            "十月九号"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Điền Trung nói ngay câu đầu: '我女朋友九月三十号要来台湾看我。'"
+        },
+        {
+          "id": "L10_R02_Q2",
+          "questionZh": "李明华建议他们去哪里喝茶看风景？",
+          "questionVi": "Lý Minh Hoa gợi ý họ đi đâu uống trà ngắm cảnh?",
+          "options": [
+            "花莲",
+            "台南",
+            "猫空"
+          ],
+          "answerIndex": 2,
+          "explanationVi": "Lý Minh Hoa gợi ý: '你们可以去猫空，那里的风景很美。'"
+        }
+      ]
+    },
+    {
+      "id": "L11_R01",
+      "lessonId": "L11",
+      "part": 1,
+      "titleZh": "对话 1：台湾的水果很好吃",
+      "titleVi": "Hội thoại 1: Trái cây của Đài Loan rất ngon",
+      "contextVi": "Cao Mỹ Linh ăn thử xoài do Trần Nguyệt Mỹ mời và trò chuyện về trái cây Đài Loan – Việt Nam. (Tài liệu gốc không hiển thị Pinyin).",
+      "pdfPage": 2,
+      "defaultPinyinMode": "none",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "高美玲",
+          "speakerPinyin": "Gāo Měilíng",
+          "hanzi": "这个黄色的水果叫什么？",
+          "pdfPinyin": "",
+          "pinyin": "Zhège huángsè de shuǐguǒ jiào shénme?",
+          "meaningVi": "Loại trái cây màu vàng này gọi là gì vậy?",
+          "highlightWords": [
+            "黄色",
+            "水果"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_71527fa76000.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "芒果。给你一块，吃吃看。",
+          "pdfPinyin": "",
+          "pinyin": "Mángguǒ. Gěi nǐ yí kuài, chīchī kàn.",
+          "meaningVi": "Là xoài đấy. Cho bạn một miếng này, ăn thử xem.",
+          "highlightWords": [
+            "芒果",
+            "块",
+            "吃吃看"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_be508318b7d1.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "高美玲",
+          "speakerPinyin": "Gāo Měilíng",
+          "hanzi": "好，谢谢。香香的、甜甜的，很好吃。",
+          "pdfPinyin": "",
+          "pinyin": "Hǎo, xièxie. Xiāngxiāng de, tiántián de, hěn hǎochī.",
+          "meaningVi": "Ừ, cảm ơn bạn. Thơm thơm, ngọt ngọt, ngon thật đấy.",
+          "highlightWords": [
+            "香",
+            "甜"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_4cef25338d0e.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "昨天明华给我们那种水果，红色的，叫什么？",
+          "pdfPinyin": "",
+          "pinyin": "Zuótiān Mínghuá gěi wǒmen nà zhǒng shuǐguǒ, hóngsè de, jiào shénme?",
+          "meaningVi": "Hôm qua loại quả màu đỏ mà Minh Hoa đưa cho tụi mình gọi là gì nhỉ?",
+          "highlightWords": [
+            "给",
+            "红色"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_0f9cfa7e417e.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "高美玲",
+          "speakerPinyin": "Gāo Měilíng",
+          "hanzi": "你说的是西瓜吧！",
+          "pdfPinyin": "",
+          "pinyin": "Nǐ shuō de shì xīguā ba!",
+          "meaningVi": "Ý bạn nói là quả dưa hấu chứ gì!",
+          "highlightWords": [
+            "西瓜"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_25775de9e27f.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "对，对，对。台湾有很多好吃的水果。我以前不喜欢吃水果，现在很喜欢了。",
+          "pdfPinyin": "",
+          "pinyin": "Duì, duì, duì. Táiwān yǒu hěn duō hǎochī de shuǐguǒ. Wǒ yǐqián bù xǐhuan chī shuǐguǒ, xiànzài hěn xǐhuan le.",
+          "meaningVi": "Đúng, đúng rồi. Đài Loan có rất nhiều trái cây ngon. Trước đây mình không thích ăn trái cây, bây giờ thì thích lắm rồi.",
+          "highlightWords": [
+            "以前"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_74c8876b19b5.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "高美玲",
+          "speakerPinyin": "Gāo Měilíng",
+          "hanzi": "越南的水果也很好吃，要是有机会我想吃吃看。",
+          "pdfPinyin": "",
+          "pinyin": "Yuènán de shuǐguǒ yě hěn hǎochī, yàoshi yǒu jīhuì wǒ xiǎng chīchī kàn.",
+          "meaningVi": "Trái cây Việt Nam cũng ngon lắm, nếu có dịp mình rất muốn ăn thử.",
+          "highlightWords": [
+            "要是",
+            "机会"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_9b798f1d1f96.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "陈月美",
+          "speakerPinyin": "Chén Yuèměi",
+          "hanzi": "你来越南，我一定请你吃。",
+          "pdfPinyin": "",
+          "pinyin": "Nǐ lái Yuènán, wǒ yīdìng qǐng nǐ chī.",
+          "meaningVi": "Khi nào bạn sang Việt Nam, nhất định mình sẽ mời bạn ăn.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_662540051128.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L11_R01_Q1",
+          "questionZh": "高美玲觉得芒果怎么样？",
+          "questionVi": "Cao Mỹ Linh cảm thấy quả xoài như thế nào?",
+          "options": [
+            "有一点酸，不好吃",
+            "香香的、甜甜的，很好吃",
+            "红色的，很大"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Mỹ Linh khen: '香香的、甜甜的，很好吃。'"
+        },
+        {
+          "id": "L11_R01_Q2",
+          "questionZh": "昨天明华给她们的水果是什么？",
+          "questionVi": "Loại trái cây hôm qua Minh Hoa cho họ là quả gì?",
+          "options": [
+            "芒果",
+            "西瓜",
+            "苹果"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Quả màu đỏ hôm qua Minh Hoa cho là '西瓜' (dưa hấu)."
+        }
+      ]
+    },
+    {
+      "id": "L11_R02",
+      "lessonId": "L11",
+      "part": 2,
+      "titleZh": "对话 2：这些是我拍的照片",
+      "titleVi": "Hội thoại 2: Đây là những bức ảnh mình chụp",
+      "contextVi": "Điền Trung Thành Nhất cho Mã An Đồng xem ảnh chụp chuyến đi Hoa Liên tháng trước và kể về khách sạn ven biển. (Tài liệu gốc không hiển thị Pinyin).",
+      "pdfPage": 8,
+      "defaultPinyinMode": "none",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "你跟你女朋友上个月去花莲玩，好玩吗？",
+          "pdfPinyin": "",
+          "pinyin": "Nǐ gēn nǐ nǚpéngyou shàng ge yuè qù Huālián wán, hǎowán ma?",
+          "meaningVi": "Tháng trước bạn với bạn gái đi Hoa Liên chơi có vui không?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_fb9487df5c01.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "很好玩。你看！这些是我拍的照片。",
+          "pdfPinyin": "",
+          "pinyin": "Hěn hǎowán. Nǐ kàn! Zhèxiē shì wǒ pāi de zhàopiàn.",
+          "meaningVi": "Vui lắm. Bạn nhìn xem! Đây là những bức ảnh mình chụp này.",
+          "highlightWords": [
+            "拍"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_4d0bd8eb20b7.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "你们笑得很开心。哪一个是你女朋友？",
+          "pdfPinyin": "",
+          "pinyin": "Nǐmen xiào de hěn kāixīn. Nǎ yí ge shì nǐ nǚpéngyou?",
+          "meaningVi": "Các bạn cười tươi quá. Người nào là bạn gái của bạn thế?",
+          "highlightWords": [
+            "笑",
+            "开心"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_44604b09e493.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "穿红衣服的这个。穿黄衣服的是旅馆老板的太太。",
+          "pdfPinyin": "",
+          "pinyin": "Chuān hóng yīfu de zhège. Chuān huáng yīfu de shì lǚguǎn lǎobǎn de tàitai.",
+          "meaningVi": "Là người mặc áo đỏ này. Còn người mặc áo vàng là vợ của ông chủ khách sạn.",
+          "highlightWords": [
+            "穿",
+            "老板",
+            "太太"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_8c07af4b398e.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "她们两个都很漂亮。这两个男的是谁？",
+          "pdfPinyin": "",
+          "pinyin": "Tāmen liǎng ge dōu hěn piàoliang. Zhè liǎng ge nán de shì shéi?",
+          "meaningVi": "Hai cô ấy đều rất xinh. Thế hai người nam này là ai?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_9e88daa718cb.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "矮的是旅馆的老板。高的是他弟弟。",
+          "pdfPinyin": "",
+          "pinyin": "Ǎi de shì lǚguǎn de lǎobǎn. Gāo de shì tā dìdi.",
+          "meaningVi": "Người thấp là ông chủ khách sạn. Người cao là em trai ông ấy.",
+          "highlightWords": [
+            "矮",
+            "高"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_114554e00fc8.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "那家旅馆怎么样？",
+          "pdfPinyin": "",
+          "pinyin": "Nà jiā lǚguǎn zěnmeyàng?",
+          "meaningVi": "Khách sạn đó như thế nào?",
+          "highlightWords": [
+            "旅馆"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_329e4d96a17b.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "很干净。从窗户往外看是蓝色的大海。",
+          "pdfPinyin": "",
+          "pinyin": "Hěn gānjìng. Cóng chuānghu wǎng wài kàn shì lánsè de dàhǎi.",
+          "meaningVi": "Rất sạch sẽ. Từ cửa sổ nhìn ra ngoài là biển lớn xanh biếc.",
+          "highlightWords": [
+            "干净",
+            "窗户",
+            "往",
+            "蓝色",
+            "大海"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_219b1cf275bb.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "真不错。那家旅馆贵吗？",
+          "pdfPinyin": "",
+          "pinyin": "Zhēn bùcuò. Nà jiā lǚguǎn guì ma?",
+          "meaningVi": "Tuyệt thật. Khách sạn đó có đắt không?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_0c73eb0a896f.mp3"
+        },
+        {
+          "lineNo": 10,
+          "speakerZh": "田中诚一",
+          "speakerPinyin": "Tiánzhōng Chéngyī",
+          "hanzi": "因为现在去玩的人比较少，所以旅馆不太贵。",
+          "pdfPinyin": "",
+          "pinyin": "Yīnwèi xiànzài qù wán de rén bǐjiào shǎo, suǒyǐ lǚguǎn bú tài guì.",
+          "meaningVi": "Vì hiện giờ người đi du lịch khá ít nên giá khách sạn không đắt lắm.",
+          "highlightWords": [
+            "因为",
+            "所以"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_f9735ede8050.mp3"
+        },
+        {
+          "lineNo": 11,
+          "speakerZh": "马安同",
+          "speakerPinyin": "Mǎ Āntóng",
+          "hanzi": "下次我也想去住。",
+          "pdfPinyin": "",
+          "pinyin": "Xià cì wǒ yě xiǎng qù zhù.",
+          "meaningVi": "Lần sau mình cũng muốn tới đó ở.",
+          "highlightWords": [
+            "住"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_3210dba7e920.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L11_R02_Q1",
+          "questionZh": "照片里哪一个是田中的女朋友？",
+          "questionVi": "Trong bức ảnh, người nào là bạn gái của Điền Trung?",
+          "options": [
+            "穿黄衣服的那个",
+            "穿红衣服的这个",
+            "高高的那个"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Điền Trung chỉ: '穿红衣服的这个。'"
+        },
+        {
+          "id": "L11_R02_Q2",
+          "questionZh": "为什么那家旅馆不太贵？",
+          "questionVi": "Tại sao khách sạn đó không đắt lắm?",
+          "options": [
+            "因为旅馆不干净",
+            "因为离大海很远",
+            "因为现在去玩的人比较少"
+          ],
+          "answerIndex": 2,
+          "explanationVi": "Điền Trung giải thích: '因为现在去玩的人比较少，所以旅馆不太贵。'"
+        }
+      ]
+    },
+    {
+      "id": "L12_R01",
+      "lessonId": "L12",
+      "part": 1,
+      "titleZh": "对话 1：我是白如玉，来看房子",
+      "titleVi": "Hội thoại 1: Tôi là Bạch Như Ngọc, đến xem nhà",
+      "contextVi": "Bạch Như Ngọc đến xem phòng trọ của chủ nhà họ Lâm, hỏi thăm vị trí tiện ích xung quanh và mạng Internet. (Tài liệu gốc không hiển thị Pinyin).",
+      "pdfPage": 2,
+      "defaultPinyinMode": "none",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "林先生，你好。我是白如玉，来看房子。",
+          "pdfPinyin": "",
+          "pinyin": "Lín xiānsheng, nǐ hǎo. Wǒ shì Bái Rúyù, lái kàn fángzi.",
+          "meaningVi": "Chào ông Lâm. Tôi là Bạch Như Ngọc, đến xem nhà ạ.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_6847f474025a.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "林房东",
+          "speakerPinyin": "Lín fángdōng",
+          "hanzi": "白小姐，你好。请进！这里是客厅，厨房在左边，右边有浴室。",
+          "pdfPinyin": "",
+          "pinyin": "Bái xiǎojiě, nǐ hǎo. Qǐng jìn! Zhèlǐ shì kètīng, chúfáng zài zuǒbiān, yòubiān yǒu yùshì.",
+          "meaningVi": "Chào cô Bạch. Mời vào! Đây là phòng khách, bếp ở bên trái, bên phải có phòng tắm.",
+          "highlightWords": [
+            "房东",
+            "客厅",
+            "厨房",
+            "左边",
+            "右边",
+            "浴室"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_add8cfbb2aba.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "房子很不错。",
+          "pdfPinyin": "",
+          "pinyin": "Fángzi hěn bùcuò.",
+          "meaningVi": "Căn nhà khá đẹp đấy ạ.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_022a3daaabc5.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "林房东",
+          "speakerPinyin": "Lín fángdōng",
+          "hanzi": "这里很方便。附近有超市和捷运站，走路五分钟就到了。",
+          "pdfPinyin": "",
+          "pinyin": "Zhèlǐ hěn fāngbiàn. Fùjìn yǒu chāoshì hé jiéyùn zhàn, zǒulù wǔ fēnzhōng jiù dào le.",
+          "meaningVi": "Ở đây tiện lắm. Gần đây có siêu thị và ga tàu điện, đi bộ 5 phút là tới ngay.",
+          "highlightWords": [
+            "超市",
+            "捷运站"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_de6cdee040a8.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "现在有人租吗？",
+          "pdfPinyin": "",
+          "pinyin": "Xiànzài yǒu rén zū ma?",
+          "meaningVi": "Hiện giờ đã có người thuê chưa ạ?",
+          "highlightWords": [
+            "租"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_2405473429d9.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "林房东",
+          "speakerPinyin": "Lín fángdōng",
+          "hanzi": "有，还有两间空房间。一间是套房，一间不是。",
+          "pdfPinyin": "",
+          "pinyin": "Yǒu, háiyǒu liǎng jiān kōng fángjiān. Yì jiān shì tàofáng, yì jiān bú shì.",
+          "meaningVi": "Có rồi, vẫn còn hai phòng trống. Một phòng là phòng khép kín, một phòng thì không.",
+          "highlightWords": [
+            "还有",
+            "间",
+            "房间",
+            "套房"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_70dcae803054.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "我想看套房。房间里面可以上网吗？",
+          "pdfPinyin": "",
+          "pinyin": "Wǒ xiǎng kàn tàofáng. Fángjiān lǐmiàn kěyǐ shàngwǎng ma?",
+          "meaningVi": "Tôi muốn xem phòng khép kín. Ở trong phòng có lên mạng được không ạ?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_e0ef317b8f13.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "林房东",
+          "speakerPinyin": "Lín fángdōng",
+          "hanzi": "可以。你觉得这间房间怎么样？你想租吗？",
+          "pdfPinyin": "",
+          "pinyin": "Kěyǐ. Nǐ juéde zhè jiān fángjiān zěnmeyàng? Nǐ xiǎng zū ma?",
+          "meaningVi": "Được chứ. Cô thấy căn phòng này thế nào? Cô có muốn thuê không?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_e04e5a8757d6.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "我回去想想，再打电话给你。",
+          "pdfPinyin": "",
+          "pinyin": "Wǒ huíqù xiǎngxiang, zài dǎ diànhuà gěi nǐ.",
+          "meaningVi": "Để tôi về suy nghĩ thêm, rồi sẽ gọi điện lại cho ông nhé.",
+          "highlightWords": [
+            "回去",
+            "再",
+            "打电话"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_9ed6b3f66811.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L12_R01_Q1",
+          "questionZh": "从这栋房子走路去超市和捷运站要多久？",
+          "questionVi": "Từ ngôi nhà này đi bộ ra siêu thị và ga tàu điện mất bao lâu?",
+          "options": [
+            "五分钟",
+            "十五分钟",
+            "半个小时"
+          ],
+          "answerIndex": 0,
+          "explanationVi": "Chủ nhà nói: '附近有超市和捷运站，走路五分钟就到了。'"
+        },
+        {
+          "id": "L12_R01_Q2",
+          "questionZh": "白如玉想看哪一种房间？",
+          "questionVi": "Bạch Như Ngọc muốn xem loại phòng nào?",
+          "options": [
+            "客厅",
+            "套房（有浴室和厕所的房间）",
+            "没有网路的房间"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Bạch Như Ngọc nói: '我想看套房。房间里面可以上网吗？'"
+        }
+      ]
+    },
+    {
+      "id": "L12_R02",
+      "lessonId": "L12",
+      "part": 2,
+      "titleZh": "对话 2：热水机的水好像不热",
+      "titleVi": "Hội thoại 2: Nước của bình nóng lạnh hình như không nóng",
+      "contextVi": "Sau khi chuyển vào ở, Bạch Như Ngọc gọi điện cho chủ nhà báo sửa máy nước nóng và hỏi lắp truyền hình cáp. (Tài liệu gốc không hiển thị Pinyin).",
+      "pdfPage": 8,
+      "defaultPinyinMode": "none",
+      "showTranslationByDefault": false,
+      "lines": [
+        {
+          "lineNo": 1,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "喂？房东先生，你好。我是白如玉。你收到我的房租了吗？",
+          "pdfPinyin": "",
+          "pinyin": "Wéi? Fángdōng xiānsheng, nǐ hǎo. Wǒ shì Bái Rúyù. Nǐ shōudào wǒ de fángzū le ma?",
+          "meaningVi": "A-lô? Chào ông chủ nhà. Tôi là Bạch Như Ngọc đây. Ông đã nhận được tiền thuê nhà của tôi chưa ạ?",
+          "highlightWords": [
+            "喂",
+            "收到",
+            "房租"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_c9bff7f1e1ea.mp3"
+        },
+        {
+          "lineNo": 2,
+          "speakerZh": "林房东",
+          "speakerPinyin": "Lín fángdōng",
+          "hanzi": "我已经收到了。谢谢。你习惯了吗？",
+          "pdfPinyin": "",
+          "pinyin": "Wǒ yǐjīng shōudào le. Xièxie. Nǐ xíguàn le ma?",
+          "meaningVi": "Tôi đã nhận được rồi. Cảm ơn cô. Cô ở đã quen chưa?",
+          "highlightWords": [
+            "已经",
+            "习惯"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_9e8bb2ff7343.mp3"
+        },
+        {
+          "lineNo": 3,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "习惯了。可是有一个问题，热水机的水好像不热。",
+          "pdfPinyin": "",
+          "pinyin": "Xíguàn le. Kěshì yǒu yí ge wèntí, rèshuǐjī de shuǐ hǎoxiàng bú rè.",
+          "meaningVi": "Quen rồi ạ. Nhưng có một vấn đề là nước của bình nóng lạnh hình như không nóng.",
+          "highlightWords": [
+            "问题",
+            "热水机",
+            "水",
+            "好像"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_1ebc4987897c.mp3"
+        },
+        {
+          "lineNo": 4,
+          "speakerZh": "林房东",
+          "speakerPinyin": "Lín fángdōng",
+          "hanzi": "今天我会去看看。你什么时候有空？晚上可以吗？",
+          "pdfPinyin": "",
+          "pinyin": "Jīntiān wǒ huì qù kànkan. Nǐ shénme shíhou yǒukòng? Wǎnshang kěyǐ ma?",
+          "meaningVi": "Hôm nay tôi sẽ qua xem thử. Khi nào cô có nhà? Buổi tối có được không?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_964825200336.mp3"
+        },
+        {
+          "lineNo": 5,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "不好意思，今天晚上我有事。",
+          "pdfPinyin": "",
+          "pinyin": "Bù hǎoyìsi, jīntiān wǎnshang wǒ yǒushì.",
+          "meaningVi": "Ngại quá, tối hôm nay tôi có việc bận rồi.",
+          "highlightWords": [
+            "不好意思"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_1a8daa61fca0.mp3"
+        },
+        {
+          "lineNo": 6,
+          "speakerZh": "林房东",
+          "speakerPinyin": "Lín fángdōng",
+          "hanzi": "没关系。明天下午呢？",
+          "pdfPinyin": "",
+          "pinyin": "Méi guānxi. Míngtiān xiàwǔ ne?",
+          "meaningVi": "Không sao đâu. Thế chiều ngày mai thì sao?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_c83833a8c6b6.mp3"
+        },
+        {
+          "lineNo": 7,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "好，我在家等你。",
+          "pdfPinyin": "",
+          "pinyin": "Hǎo, wǒ zài jiā děng nǐ.",
+          "meaningVi": "Vâng, tôi ở nhà đợi ông nhé.",
+          "highlightWords": [
+            "等"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_8aca9bfba517.mp3"
+        },
+        {
+          "lineNo": 8,
+          "speakerZh": "林房东",
+          "speakerPinyin": "Lín fángdōng",
+          "hanzi": "那我明天下午两点到。还有问题吗？",
+          "pdfPinyin": "",
+          "pinyin": "Nà wǒ míngtiān xiàwǔ liǎng diǎn dào. Háiyǒu wèntí ma?",
+          "meaningVi": "Vậy 2 giờ chiều mai tôi tới. Còn vấn đề gì nữa không?",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_07215010d45f.mp3"
+        },
+        {
+          "lineNo": 9,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "我想买电视。请问，可以帮我装有线电视吗？",
+          "pdfPinyin": "",
+          "pinyin": "Wǒ xiǎng mǎi diànshì. Qǐngwèn, kěyǐ bāng wǒ zhuāng yǒuxiàn diànshì ma?",
+          "meaningVi": "Tôi muốn mua tivi. Xin hỏi ông có thể giúp tôi lắp truyền hình cáp được không?",
+          "highlightWords": [
+            "电视",
+            "装",
+            "有线"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_13c46a7604d4.mp3"
+        },
+        {
+          "lineNo": 10,
+          "speakerZh": "林房东",
+          "speakerPinyin": "Lín fángdōng",
+          "hanzi": "可以！不过你得自己付钱。",
+          "pdfPinyin": "",
+          "pinyin": "Kěyǐ! Búguò nǐ děi zìjǐ fù qián.",
+          "meaningVi": "Được chứ! Có điều cô phải tự trả tiền cáp đấy nhé.",
+          "highlightWords": [
+            "付钱"
+          ],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_b5ef46e55837.mp3"
+        },
+        {
+          "lineNo": 11,
+          "speakerZh": "白如玉",
+          "speakerPinyin": "Bái Rúyù",
+          "hanzi": "好的，谢谢你。",
+          "pdfPinyin": "",
+          "pinyin": "Hǎo de, xièxie nǐ.",
+          "meaningVi": "Vâng ạ, cảm ơn ông.",
+          "highlightWords": [],
+          "translationSource": "supplemented",
+          "audio": "assets/audio/tts_7b11b7ad90e5.mp3"
+        }
+      ],
+      "comprehensionQuestions": [
+        {
+          "id": "L12_R02_Q1",
+          "questionZh": "林房东什么时候去白如玉家看热水机？",
+          "questionVi": "Khi nào chủ nhà họ Lâm đến nhà Bạch Như Ngọc kiểm tra máy nước nóng?",
+          "options": [
+            "今天晚上",
+            "明天下午两点",
+            "这个周末"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Tối nay Như Ngọc bận nên ông Lâm hẹn: '那我明天下午两点到。'"
+        },
+        {
+          "id": "L12_R02_Q2",
+          "questionZh": "装有线电视谁要付钱？",
+          "questionVi": "Ai phải trả tiền lắp truyền hình cáp?",
+          "options": [
+            "林房东付钱",
+            "白如玉自己付钱",
+            "不用付钱"
+          ],
+          "answerIndex": 1,
+          "explanationVi": "Ông chủ nhà nói rõ: '可以！不过你得自己付钱。'"
+        }
+      ]
+    }
+  ]
+}

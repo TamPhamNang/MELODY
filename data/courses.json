@@ -1,0 +1,78 @@
+{
+  "version": "1.1.0",
+  "defaultCourseId": "hsk1",
+  "courses": [
+    {
+      "id": "hsk1",
+      "code": "HSK 1",
+      "shortLabel": "HSK 1",
+      "titleVi": "HSK 1 · Nhập môn",
+      "titleZh": "入门级",
+      "status": "ready",
+      "lessonRangeLabel": "Bài 2 – 12",
+      "descriptionVi": "Nền tảng giao tiếp tiếng Trung, phát âm Pinyin, chữ Hán cơ bản và 11 chủ đề đời sống thực tế.",
+      "dataFiles": {
+        "lessons": "./data/lessons.json",
+        "vocabulary": "./data/vocabulary.json",
+        "grammar": "./data/grammar.json",
+        "reading": "./data/reading.json",
+        "exercises": "./data/exercises.json",
+        "strokes": "./data/strokes.json"
+      }
+    },
+    {
+      "id": "hsk2",
+      "code": "HSK 2",
+      "shortLabel": "HSK 2",
+      "titleVi": "HSK 2 · Sơ cấp",
+      "titleZh": "初级",
+      "status": "coming_soon",
+      "lessonRangeLabel": "Đang chờ nạp dữ liệu",
+      "descriptionVi": "Mở rộng giao tiếp sinh hoạt, câu so sánh, bổ ngữ kết quả, bổ ngữ thời lượng và câu phức.",
+      "dataFiles": {
+        "lessons": "./data/hsk2/lessons.json",
+        "vocabulary": "./data/hsk2/vocabulary.json",
+        "grammar": "./data/hsk2/grammar.json",
+        "reading": "./data/hsk2/reading.json",
+        "exercises": "./data/hsk2/exercises.json",
+        "strokes": "./data/strokes.json"
+      }
+    },
+    {
+      "id": "hsk3",
+      "code": "HSK 3",
+      "shortLabel": "HSK 3",
+      "titleVi": "HSK 3 · Trung cấp 1",
+      "titleZh": "中级一",
+      "status": "coming_soon",
+      "lessonRangeLabel": "Đang chờ nạp dữ liệu",
+      "descriptionVi": "Giao tiếp độc lập trong học tập, công việc, du lịch với câu chữ 把, câu bị động 被 và bổ ngữ xu hướng.",
+      "dataFiles": {
+        "lessons": "./data/hsk3/lessons.json",
+        "vocabulary": "./data/hsk3/vocabulary.json",
+        "grammar": "./data/hsk3/grammar.json",
+        "reading": "./data/hsk3/reading.json",
+        "exercises": "./data/hsk3/exercises.json",
+        "strokes": "./data/strokes.json"
+      }
+    },
+    {
+      "id": "hsk4",
+      "code": "HSK 4",
+      "shortLabel": "HSK 4",
+      "titleVi": "HSK 4 · Trung cấp 2",
+      "titleZh": "中级二",
+      "status": "coming_soon",
+      "lessonRangeLabel": "Đang chờ nạp dữ liệu",
+      "descriptionVi": "Thảo luận đa chủ đề xã hội, văn hóa, kinh tế, đọc hiểu đoạn văn dài và phân biệt từ gần nghĩa.",
+      "dataFiles": {
+        "lessons": "./data/hsk4/lessons.json",
+        "vocabulary": "./data/hsk4/vocabulary.json",
+        "grammar": "./data/hsk4/grammar.json",
+        "reading": "./data/hsk4/reading.json",
+        "exercises": "./data/hsk4/exercises.json",
+        "strokes": "./data/strokes.json"
+      }
+    }
+  ]
+}

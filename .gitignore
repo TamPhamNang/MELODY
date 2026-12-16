@@ -1,0 +1,10 @@
+# Không đưa thư mục tài liệu PDF gốc cá nhân lên GitHub công khai
+Tài liệu/
+documents/
+*.pdf
+
+# Tệp hệ thống & trình soạn thảo
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
