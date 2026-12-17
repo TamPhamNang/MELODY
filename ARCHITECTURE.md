@@ -29,7 +29,7 @@
 - **Phong cách:** **Modern Chinese Style (Tân Trung Hoa)** — trang nhã như trang sách giấy tuyên ngà, điểm nhấn đỏ son ấn chương và vàng đồng cổ, không lòe loẹt.
 - **Nhãn giao diện tối giản, tự nhiên:** **KHÔNG** chèn các cụm giải thích thừa trong ngoặc đơn lên nút bấm, tiêu đề hay `<option>` kiểu như ~~`(không cần theo thứ tự)`~~, ~~`(Tất cả bài)`~~, ~~`(Bài 9)`~~, ~~`(372 từ)`~~, ~~`(HSK 1)`~~, ~~`(Bút thuận & Tự khớp)`~~. Giữ nhãn ngắn gọn, dứt khoát (`Từ vựng`, `Flashcard`, `Tập viết có mẫu`, `Tất cả 11 bài`).
 - **Biểu tượng (Icons):** Chỉ sử dụng **inline SVG vector** đồng bộ nét mảnh (`stroke-width="1.8"` – `"2"`), không dùng Emoji làm icon nút bấm điều hướng.
-- **Chống cache trình duyệt (`Cache-Busting`):** Mỗi khi sửa tệp `.css` hoặc `.js`, **bắt buộc tăng tham số `?v=N`** đồng bộ trên toàn bộ thẻ `<link rel="stylesheet">` và `<script src="...">` trong `index.html` (hiện tại đang là **`?v=12`**).
+- **Chống cache trình duyệt (`Cache-Busting`):** Mỗi khi sửa tệp `.css` hoặc `.js`, **bắt buộc tăng tham số `?v=N`** đồng bộ trên toàn bộ thẻ `<link rel="stylesheet">` và `<script src="...">` trong `index.html` (hiện tại đang là **`?v=17`**).
 
 ---
 
@@ -37,7 +37,7 @@
 
 ```text
 D:\ZHONGGUO\
-├── index.html                      # Khung SPA duy nhất: Sidebar, Topbar, Mobile Bottom Nav, Modals, nạp CSS/JS (?v=12)
+├── index.html                      # Khung SPA duy nhất: Sidebar, Topbar, Mobile Bottom Nav, Modals (#book-picker-modal, #lesson-picker-modal), nạp CSS/JS (?v=17)
 ├── ARCHITECTURE.md                 # [TỆP NÀY] Bản thiết kế kiến trúc & lộ trình bàn giao AI (phải cập nhật khi thêm/sửa/xóa)
 ├── AGENTS.md                       # Quy tắc tự động nạp cho mọi AI Agent (bắt buộc đọc & đồng bộ ARCHITECTURE.md)
 ├── README.md                       # Tài liệu giới thiệu dự án công khai trên GitHub
@@ -62,8 +62,9 @@ D:\ZHONGGUO\
 │   └── responsive.css              # Hệ thống Responsive đa màn hình & Mobile App UX (Bottom Tab Bar, Bottom-Sheet Modal, minmax(0,1fr))
 │
 ├── data/
-│   ├── courses.json                # Danh mục đa cấp độ (hsk1: "ready"; hsk2, hsk3, hsk4: "coming_soon" dựng sẵn khung mở rộng)
-│   ├── SCHEMA_EXPANSION.md         # Hướng dẫn 3 bước nạp thêm dữ liệu HSK 2, 3, 4 không cần sửa code
+│   ├── books.json                  # Danh mục Đa Đầu Sách (B01: "Tiếng Trung Nhập Môn – Quyển 1" [tên tạm thời, nhớ hỏi lại], B02: "coming_soon")
+│   ├── courses.json                # Danh mục đa cấp độ tương thích ngược (hsk1: "ready"; hsk2..hsk4: "coming_soon")
+│   ├── SCHEMA_EXPANSION.md         # Hướng dẫn 3 bước nạp thêm đầu sách mới (data/books/<bookId>/) không cần sửa code
 │   ├── lessons.json                # Metadata 11 bài học (L02 – L12: tiêu đề, tóm tắt, thống kê số lượng, defaultPinyinMode)
 │   ├── vocabulary.json             # 372 mục từ vựng chuẩn hóa (0 trùng ID/Hán tự, có appearInLessons, variants, example, audio)
 │   ├── grammar.json                # 39 chủ điểm ngữ pháp (công thức, giải thích Việt, scale, examples, usageNotes, commonMistakes)
@@ -83,7 +84,7 @@ D:\ZHONGGUO\
     ├── writing.js                  # Phân hệ #/writing: Canvas Mễ tự cách (Chuột + Cảm ứng), 2 bố cục & 2 chế độ (Bút thuận Auto-Snap + Tự viết)
     ├── reading.js                  # Phân hệ #/reading: 22 hội thoại (defaultPinyinMode), phát cả bài, luyện nói từng câu, câu hỏi đọc hiểu
     ├── practice.js                 # Phân hệ #/practice: 6 dạng bài tập (Trắc nghiệm, Nối câu, Điền từ, Xếp câu, Dịch câu, Nghe hiểu MP3)
-    ├── game.js                     # Phân hệ #/game: Trò chơi "Đại dương Từ vựng" ẩn hoàn toàn Pinyin gợi ý, tự nhớ & gõ Pinyin đẩy lùi cá mập
+    ├── game.js                     # Phân hệ #/game: Đại dương Từ vựng (cảnh biển chuyển động đa tầng, ẩn 100% Pinyin, tự bung Fullscreen 100dvh trên Mobile)
     ├── notebook.js                 # Phân hệ #/notebook: 5 ngăn Sổ tay (Từ yêu thích, Ngữ pháp đã lưu, Câu tự đặt ghép âm, Câu làm sai, Ghi chú)
     ├── statistics.js               # Phân hệ #/statistics: KPI tổng quan, Trung tâm Ôn tập SRS, Biểu đồ 7 ngày, Tiến độ 11 bài, Sao lưu & Đặt lại
     └── main.js                     # Bootstrapper: Nạp courses.json + data, Dashboard 今日学习, Chọn bài tự do, Tap-to-Define, Spotlight Ctrl+K
@@ -97,7 +98,7 @@ Toàn bộ các tệp JS viết theo mẫu IIFE `(function(window) { "use strict
 
 1. **`HSKHub.storage`** (`js/storage.js`):
    - `init()`, `readKey(k)`, `writeKey(k, v)`, `getSettings()`, `updateSettings(partial)`
-   - `getMeta()`, `getActiveCourseId()`, `setActiveCourseId(cid)`, `getActiveLessonForCourse(cid)`, `setLastActiveLesson(lid, cid)`
+   - `getMeta()`, `getActiveCourseId()`, `setActiveCourseId(cid)`, `getActiveBookId()`, `setActiveBookId(bid)`, `getActiveLessonForCourse(cid)`, `setLastActiveLesson(lid, cid)`
    - `recordStudyActivity(type, amount)`, `getSummaryStats()`, `getTodayKey()`
    - `getVocabEntry(vocabId)`, `recordVocabAnswer(vocabId, isCorrect)`, `setVocabManualStatus(vocabId, status)`
    - `isFavorite(category, id)`, `toggleFavorite(category, id)` (`category`: `"vocabulary"` | `"grammar"`)
@@ -118,13 +119,13 @@ Toàn bộ các tệp JS viết theo mẫu IIFE `(function(window) { "use strict
    - `HSKHub.writing` (`renderWritingPage`, `ensureStrokesLoaded`, `resetStrokesCache`)
    - `HSKHub.reading` (`renderReadingPage`, `stopSequentialPlayback`)
    - `HSKHub.practice` (`renderPracticePage`)
-   - `HSKHub.game` (`renderGamePage`, `stopActiveGame`)
+   - `HSKHub.game` (`renderGamePage`, `stopActiveGame`, `cleanMeaningForClue`)
    - `HSKHub.notebook` (`renderNotebookPage`)
    - `HSKHub.statistics` (`renderStatisticsPage`)
 5. **`HSKHub.state` & `HSKHub.utils`** (`js/main.js`):
-   - `HSKHub.state`: `{ loaded, courses, activeCourse, lessons, vocabulary, grammar, reading, exercises }`
-   - `HSKHub.utils`: `{ escapeHtml, showToast, refreshTopbarStreak, refreshCourseAndLessonChrome, formatPinyinHtml, renderInteractiveChineseHtml, showWordPopover, closeWordPopover, formatLessonZhNumber, getLessonNumber, getActiveCourse }`
-   - Hàm toàn cục: `HSKHub.speak(text, btn)`, `HSKHub.switchCourse(courseId)`, `HSKHub.selectLessonFreely(lessonId, jumpRoute)`, `HSKHub.closeMobileSidebar()`
+   - `HSKHub.state`: `{ loaded, courses, activeCourse, books, loadedBooks, activeBook, lessons, vocabulary, grammar, reading, exercises }`
+   - `HSKHub.utils`: `{ escapeHtml, showToast, refreshTopbarStreak, refreshCourseAndLessonChrome, formatPinyinHtml, renderInteractiveChineseHtml, showWordPopover, closeWordPopover, formatLessonZhNumber, getLessonNumber, getActiveCourse, getVisibleBooks, getActiveBook, switchActiveBook, matchesLessonScope, describeLessonScope, renderLessonSelectOptionsHtml, renderLessonPillsHtml }`
+   - Hàm toàn cục: `HSKHub.speak(text, btn)`, `HSKHub.switchCourse(courseId)`, `HSKHub.switchBook(bookId, rerender)`, `HSKHub.openBookPicker()`, `HSKHub.selectLessonFreely(lessonId, jumpRoute)`, `HSKHub.closeMobileSidebar()`
 
 ---
 
@@ -153,12 +154,17 @@ Toàn bộ các tệp JS viết theo mẫu IIFE `(function(window) { "use strict
 
 ## 5. Đặc tả Schema Dữ liệu, Hệ Tọa Độ Bút Thuận & `LocalStorage`
 
-### 5.1. Cơ chế Chọn bài Tự do & Mở rộng Đa cấp `HSK 1 – 4`
-- **Chọn bài tự do (Non-linear Study):** Người học có thể chọn `"ALL"` (gộp toàn bộ các bài) hoặc nhảy tới bất kỳ `lessonId` nào (`L02`..`L12`) ở mọi nơi; trong Flashcard có thêm chế độ `"CUSTOM"` cho phép gộp nhiều bài không liền nhau.
-- **Lấy số thứ tự bài:** Luôn gọi `HSKHub.utils.getLessonNumber(lessonId)` và `HSKHub.utils.formatLessonZhNumber(num)` (hỗ trợ `1..99`: `第一课`..`第九十九课`). **CẤM** viết `parseInt(id.replace("L", ""))` vì sẽ lỗi `NaN` khi mở rộng sang ID dạng `H2_L01`.
-- **Cơ chế tự ẩn cấp độ chưa có tài liệu (`data/courses.json`):**
-  - Hiện tại `hsk1` có `"status": "ready"`; còn `hsk2`, `hsk3`, `hsk4` có `"status": "coming_soon"`.
-  - Hàm `getReadyCourses()` trong `js/main.js` tự động **ẩn hoàn toàn** thanh chuyển cấp độ trên Sidebar và trong Modal khi chỉ có `<= 1` cấp `"ready"`. Khi sau này thêm JSON vào `data/hsk2/` và đổi `"status": "ready"`, giao diện chọn cấp độ sẽ tự bật mà không cần sửa JS/HTML (chi tiết tại `data/SCHEMA_EXPANSION.md`).
+### 5.1. Kiến trúc Đa Đầu Sách (`data/books.json`), Chân Sidebar & Cửa sổ Lưới Chọn Đầu Sách
+- **Tổ chức theo Từng Đầu sách (`Single-Active-Book Architecture` – Đã chốt với chủ dự án):**
+  - Mọi bài học, từ vựng, ngữ pháp, hội thoại và bài tập đều được nạp từ `data/books.json` theo đầu sách đang được chọn (`activeBookId`). Khi chọn một đầu sách, toàn bộ bài học, số liệu thống kê và bộ lọc trên 10 phân hệ của web gói gọn riêng trong đầu sách đó.
+  - Chỉ những đầu sách có `"status": "ready"` mới hiển thị (tự động ẩn các mục `"coming_soon"` để giao diện không có khung chờ rác).
+  - **GHI NHỚ QUAN TRỌNG CẦN HỎI LẠI CHỦ DỰ ÁN:** Tên đầu sách `B01` hiện đặt tạm là **`"Tiếng Trung Nhập Môn – Quyển 1"`** (`中文入门 · 第一册`) theo chỉ định tạm thời của chủ dự án (`"tạm thời để là 2, sau này nhớ hỏi lại"`). **Khi thêm đầu sách mới hoặc chốt bản chính thức, AI Agent BẮT BUỘC phải hỏi lại chủ dự án để xác nhận tên chính thức của đầu sách số 1.**
+- **Quy chuẩn Giao diện Chọn Đầu Sách (Phương án A – Bất biến từ chủ dự án):**
+  1. **Dưới logo `MELODY` trên Sidebar:** Tuyệt đối **không** đặt danh sách nút đầu sách dưới logo để không làm vỡ bố cục khi số lượng sách tăng lên nhiều.
+  2. **Chân Sidebar (`.sidebar-footer` -> `#sidebar-book-picker-btn`):** Không đặt tag `[HSK 1]` / `[Quyển 1]` cũ; chỉ hiển thị **tên bộ sách đang được chọn** và khi bấm vào sẽ mở cửa sổ `#book-picker-modal`.
+  3. **Cửa sổ Lưới Chọn Đầu Sách (`#book-picker-modal` -> `.book-product-grid`):** Chia ở dạng lưới CSS Grid như trang trưng bày sản phẩm (`auto-fill` trên Desktop, `2 cột` trên Mobile), mỗi thẻ (`.book-product-card`) **CHỈ hiển thị đúng Số thứ tự (`1`, `2`, `3`...) + Tên đầu sách**, tuyệt đối không nhồi thêm chữ Hán, số từ, số bài, thanh tiến độ hay huy hiệu phụ.
+- **Chọn bài tự do (Non-linear Study):** Trong phạm vi đầu sách đang chọn, người học có thể chọn `"ALL"` (tất cả bài trong quyển) hoặc nhảy tới bất kỳ `lessonId` nào (`L02`..`L12`) ở mọi nơi; trong Flashcard có thêm chế độ `"CUSTOM"` cho phép gộp nhiều bài không liền nhau.
+- **Lấy số thứ tự bài:** Luôn gọi `HSKHub.utils.getLessonNumber(lessonId)` và `HSKHub.utils.formatLessonZhNumber(num)` (hỗ trợ `1..99`: `第一课`..`第九十九课`). **CẤM** viết `parseInt(id.replace("L", ""))` vì sẽ lỗi `NaN` khi mở rộng sang ID dạng `B02_L01`.
 
 ### 5.2. Quy tắc Hiển thị Pinyin Mặc định trong `data/reading.json` (Bất biến từ chủ dự án)
 Mỗi bài đọc trong `data/reading.json` có trường `defaultPinyinMode`:
@@ -203,8 +209,8 @@ Mỗi bài đọc trong `data/reading.json` có trường `defaultPinyinMode`:
   - Đã kiểm thử hoàn chỉnh trên cả Desktop `1280×800` và Điện thoại `375×812` (`0` lỗi Console, `0` lỗi mạng, `0` tràn ngang).
 
 ### 6.2. Hướng Mở rộng Tiếp theo (Khi có thêm tài liệu hoặc yêu cầu mới)
-1. **Bổ sung cấp độ `HSK 2`, `HSK 3`, `HSK 4`:** Thực hiện theo 3 bước trong `data/SCHEMA_EXPANSION.md` (thêm JSON vào `data/hsk2/`... và đổi `"status": "ready"` trong `data/courses.json`; bổ sung `.mp3` mới vào `assets/audio/` + `data/audio-manifest.json` và nét chữ mới vào `data/strokes.json`).
-2. **Mở rộng đề thi thử tổng hợp (Mock Test HSK):** Có thể tạo phân hệ thi bấm giờ tổng hợp Nghe – Đọc dựa trên kho dữ liệu `vocabulary.json`, `reading.json` và `exercises.json`.
+1. **Bổ sung các Đầu sách mới (`Quyển 2`, `Quyển 3`...) & Xác nhận lại tên `Quyển 1`:** Thực hiện theo 3 bước trong `data/SCHEMA_EXPANSION.md` (thêm JSON vào `data/books/b02/`... và đổi `"status": "ready"` trong `data/books.json`; bổ sung `.mp3` mới vào `assets/audio/` + `data/audio-manifest.json` và nét chữ mới vào `data/strokes.json`). **Lưu ý bắt buộc:** Nhớ hỏi lại chủ dự án tên chính thức của đầu sách `B01` (đang để tạm là `"Tiếng Trung Nhập Môn – Quyển 1"`).
+2. **Mở rộng đề thi thử tổng hợp (Mock Test):** Có thể tạo phân hệ thi bấm giờ tổng hợp Nghe – Đọc dựa trên kho dữ liệu theo từng đầu sách hoặc gộp nhiều đầu sách.
 
 ---
 
@@ -229,4 +235,5 @@ Trước mỗi lần hoàn thành tính năng hoặc chạy `git commit`, AI Age
 | :--- | :---: | :--- |
 | **Giai đoạn 1 – 3 & `beta`** | `3a8204c` | Xây dựng kho dữ liệu JSON (11 bài, 372 từ, 39 ngữ pháp, 22 bài đọc, 33 bài tập, 433 chữ bút thuận) + 1.362 tệp MP3 tĩnh. Hoàn thành khung SPA **MELODY**, logo mèo nốt nhạc SVG, ẩn vĩnh viễn mọi trình xem PDF gốc, thiết lập chọn bài tự do & khung đa cấp độ `courses.json` (tự ẩn HSK 2–4 khi chưa có dữ liệu), hoàn thiện 4 phân hệ Từ vựng, Flashcard 6 chế độ, Ngữ pháp, Luyện viết Canvas. |
 | **Bản `beta 1.1` (Mobile UI)** | `603d810` | Thiết lập giao diện chuẩn ứng dụng di động (`?v=8`): thêm `#mobile-bottom-nav` 5 tab cố định đáy, `.sidebar-mobile-tools` chỉnh tốc độ âm thanh & thanh điệu trên mobile, Modal dạng Bottom-Sheet, dải từ luyện viết vuốt ngang, khóa `minmax(0, 1fr)` triệt tiêu tràn ngang ở màn hình `375px`. |
-| **Bản `beta 1.2` (`?v=12`)** | `beta 1.2` | Hoàn thiện toàn bộ 10 phân hệ SPA (`js/reading.js`, `js/practice.js`, `js/notebook.js`, `js/statistics.js`, `js/pronunciation.js`, `js/game.js`); thiết lập `ARCHITECTURE.md` + `AGENTS.md`; bổ sung dải nút lọc & chia nhóm Từ loại; tích hợp Luyện nói & chấm phát âm qua Mic; ra mắt trò chơi Đại dương Từ vựng ẩn 100% Pinyin gợi ý (chỉ hiện ô trống `_` để tự nhớ & gõ Pinyin đẩy lùi cá mập trên cả PC lẫn bàn phím ảo Mobile). |
+| **Bản `beta 1.2` (`?v=12`)** | `e94114b` | Hoàn thiện toàn bộ 10 phân hệ SPA (`js/reading.js`, `js/practice.js`, `js/notebook.js`, `js/statistics.js`, `js/pronunciation.js`, `js/game.js`); thiết lập `ARCHITECTURE.md` + `AGENTS.md`; bổ sung dải nút lọc & chia nhóm Từ loại; tích hợp Luyện nói & chấm phát âm qua Mic; ra mắt trò chơi Đại dương Từ vựng ẩn 100% Pinyin gợi ý (chỉ hiện ô trống `_` để tự nhớ & gõ Pinyin đẩy lùi cá mập trên cả PC lẫn bàn phím ảo Mobile). |
+| **Bản `beta 1.2.1` (`?v=17`)** | `beta 1.2.1` | Tái cấu trúc danh mục bài học theo từng **Đầu sách (`data/books.json`, tên tạm `B01`: `"Tiếng Trung Nhập Môn – Quyển 1"`)**; bỏ dải nút dưới logo `MELODY` & thay chân Sidebar bằng nút tên bộ sách đang chọn mở cửa sổ lưới **`#book-picker-modal`** (`.book-product-grid` tối giản chỉ hiện **Số thứ tự + Tên đầu sách**); nâng cấp đồ họa cảnh biển chuyển động đa tầng, lọc sạch chú thích ngoặc trong gợi ý cá mập và tự động bung **Toàn màn hình (`100vw × 100dvh`)** kèm bàn phím cảm ứng lớn cho Trò chơi Đại dương Từ vựng trên điện thoại. |

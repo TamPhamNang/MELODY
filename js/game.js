@@ -1,11 +1,11 @@
 /* ==========================================================================
    GAME.JS – Trò chơi "Đại dương Từ vựng · Gõ chữ đẩy lùi cá mập" (#/game)
-   - Lấy cảm hứng từ game gõ chữ dưới đại dương: đàn cá mập mang từ vựng bơi từ
-     phải sang trái về phía Mèo Thợ Lặn MELODY.
-   - Gõ đúng Pinyin không dấu (hỗ trợ cả bàn phím vật lý PC lẫn bàn phím cảm ứng
-     tích hợp sẵn cho điện thoại) để thắp sáng từng chữ cái, đẩy lùi cá mập và
-     nghe phát âm tiếng Trung chuẩn ngay khi diệt xong!
-   - Hỗ trợ lọc theo Bài học, Từ loại, 3 chế độ gợi ý và 3 mức tốc độ bơi.
+   - Bối cảnh đại dương đa tầng sống động: sóng mặt nước, luồng nắng đung đưa,
+     hạt lân tinh, đàn cá xa, sứa phát sáng, bọt khí, san hô & rong biển đu đưa.
+   - Ẩn 100% Pinyin gợi ý (kể cả chú thích Pinyin phụ trong nghĩa tiếng Việt),
+     chỉ hiển thị số ô trống "_" để người học tự nhớ & gõ Pinyin không dấu.
+   - Tự động bung Toàn màn hình kèm bàn phím cảm ứng lớn khi bắt đầu chơi trên
+     điện thoại để nhìn rõ và bấm phím thoải mái.
    ========================================================================== */
 
 (function (window) {
@@ -57,6 +57,59 @@
       .replace(/[^a-z]/g, "");
   }
 
+  /** Làm sạch nghĩa tiếng Việt trên thẻ cá mập:
+   *  - Loại bỏ hoàn toàn mọi chú thích trong ngoặc đơn/ngoặc vuông để tuyệt đối không lọt Pinyin hay chữ Hán phụ
+   *  - Rút gọn 1-2 nghĩa chính ngắn gọn để thẻ cá mập trên điện thoại luôn thoáng, dễ đọc
+   */
+  function cleanMeaningForClue(rawMeaning) {
+    const raw = String(rawMeaning || "").trim();
+    if (!raw) return "";
+
+    let cleaned = raw
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/\[[^\]]*\]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (!cleaned) {
+      // Trường hợp cả chuỗi nằm trong ngoặc: bóc ngoặc nhưng xóa sạch Hán tự & từ Pinyin có dấu
+      cleaned = raw
+        .replace(/[()[\]]/g, " ")
+        .replace(/[\u4e00-\u9fff]+/g, " ")
+        .replace(/\S*[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]\S*/gi, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    const parts = cleaned
+      .split(/[;；/]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    let primary = parts[0] || cleaned;
+
+    const commaParts = primary
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (commaParts.length > 2) {
+      primary = `${commaParts[0]}, ${commaParts[1]}`;
+    }
+
+    primary = primary.replace(/^[,.;:\-–—\s]+|[,.;:\-–—\s]+$/g, "");
+    if (primary.length > 24) {
+      primary = primary.slice(0, 23).trim() + "…";
+    }
+    return primary;
+  }
+
+  function exitNativeFullscreenSafe() {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch (_) {}
+  }
+
   function stopActiveGame() {
     if (activeRafId) {
       cancelAnimationFrame(activeRafId);
@@ -66,50 +119,217 @@
       window.removeEventListener("keydown", activeKeyHandler);
       activeKeyHandler = null;
     }
+    document.body.classList.remove("is-game-fullscreen");
+    exitNativeFullscreenSafe();
   }
 
-  /** SVG Cá mập đại dương phong cách hoạt hình sắc nét */
+  /** SVG Cá mập đại dương có đuôi vẫy và bọt nước bơi mượt */
   function renderSharkSvg() {
     return `
-      <svg class="shark-svg" viewBox="0 0 150 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- Đuôi cá mập -->
-        <path d="M118 35L144 16L135 35L144 53L118 35Z" fill="#4BA3C7"/>
-        <!-- Vây lưng -->
-        <path d="M62 19L78 3L84 21Z" fill="#4BA3C7"/>
-        <!-- Thân cá mập -->
-        <path d="M10 36C18 20 46 15 80 18C104 20 118 28 124 35C118 43 102 50 78 51C46 52 20 47 10 36Z" fill="#6EC6E6"/>
-        <!-- Bụng trắng sáng -->
-        <path d="M15 39C28 48 56 50 86 48C101 47 112 43 118 39C98 42 52 43 15 39Z" fill="#E6F7FC"/>
-        <!-- Vây ngực -->
-        <path d="M56 43L70 59L77 45Z" fill="#4BA3C7"/>
-        <!-- Mắt & Khe mang -->
-        <circle cx="31" cy="31" r="3.2" fill="#13293D"/>
-        <circle cx="30" cy="30" r="1.1" fill="#FFFFFF"/>
-        <path d="M47 28V38M52 28V38M57 29V37" stroke="#2D7D9F" stroke-width="1.6" stroke-linecap="round"/>
+      <div class="shark-swim-wrap" aria-hidden="true">
+        <svg class="shark-svg" viewBox="0 0 156 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sharkBodyGrad" x1="16" y1="14" x2="112" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#84D9F6"/>
+              <stop offset="55%" stop-color="#53B4DA"/>
+              <stop offset="100%" stop-color="#2D82A8"/>
+            </linearGradient>
+          </defs>
+          <!-- Đuôi cá mập vẫy nhịp nhàng -->
+          <g class="shark-tail-fin">
+            <path d="M117 35L145 14L135 35L145 54L117 35Z" fill="#3C97BE"/>
+          </g>
+          <!-- Bọt nước nhỏ sau đuôi -->
+          <circle cx="149" cy="26" r="2.2" fill="rgba(210, 248, 255, 0.55)"/>
+          <circle cx="152" cy="41" r="1.6" fill="rgba(210, 248, 255, 0.4)"/>
+          <!-- Vây lưng -->
+          <path d="M60 19L77 2.5L84 21Z" fill="#3C97BE"/>
+          <!-- Thân cá mập -->
+          <path d="M10 36C18 19.5 46 14.5 80 17.5C104 19.5 118 28 124 35C118 43 102 50 78 51C46 52 20 47 10 36Z" fill="url(#sharkBodyGrad)"/>
+          <!-- Viền sáng sống lưng -->
+          <path d="M18 29C34 20 62 18 96 22" stroke="rgba(225, 251, 255, 0.55)" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Bụng trắng sáng -->
+          <path d="M15 39C28 48 56 50 86 48C101 47 112 43 118 39C98 42 52 43 15 39Z" fill="#EAF9FD"/>
+          <!-- Vây ngực -->
+          <path d="M55 43L69 60L77 45Z" fill="#358CB2"/>
+          <!-- Mắt & Khe mang -->
+          <circle cx="31" cy="31" r="3.4" fill="#0F2436"/>
+          <circle cx="29.9" cy="29.9" r="1.2" fill="#FFFFFF"/>
+          <path d="M47 28V38M52 28V38M57 29V37" stroke="#226888" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  /** SVG Mèo Thợ Lặn MELODY trong mũ lặn thủy tinh phát sáng */
+  function renderCatDiverSvg() {
+    return `
+      <svg viewBox="0 0 76 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="38" cy="40" r="29" fill="rgba(164, 238, 255, 0.14)" stroke="#9AE7FF" stroke-width="2.2"/>
+        <path d="M18 27C23 19 31 15 40 15" stroke="rgba(255,255,255,0.48)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M21 35L22 19L32.5 29.5Z" fill="#FFFDF9"/>
+        <path d="M55 35L54 19L43.5 29.5Z" fill="#FFFDF9"/>
+        <path d="M23.5 32.8L24.2 23.8L30.5 30Z" fill="#E8C98E"/>
+        <path d="M52.5 32.8L51.8 23.8L45.5 30Z" fill="#E8C98E"/>
+        <ellipse cx="38" cy="42" rx="16.5" ry="14" fill="#FFFDF9"/>
+        <circle cx="31.8" cy="40.5" r="2.4" fill="#262421"/>
+        <circle cx="44.2" cy="40.5" r="2.4" fill="#262421"/>
+        <circle cx="31" cy="39.7" r="0.85" fill="#FFFDF9"/>
+        <circle cx="43.4" cy="39.7" r="0.85" fill="#FFFDF9"/>
+        <path d="M36.4 43.5H39.6L38 45.4Z" fill="#A83232"/>
+        <path d="M33.8 46.3Q35.9 48.5 38 46.1Q40.1 48.5 42.2 46.3" stroke="#262421" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="58" cy="18" r="3.4" fill="rgba(176, 240, 255, 0.62)"/>
+        <circle cx="65" cy="10" r="2.2" fill="rgba(176, 240, 255, 0.48)"/>
       </svg>
     `;
   }
 
-  /** SVG Mèo Thợ Lặn MELODY canh giữ bờ trái */
-  function renderCatDiverSvg() {
-    return `
-      <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="36" cy="38" r="27" fill="rgba(255, 253, 249, 0.16)" stroke="#8CE0FF" stroke-width="2"/>
-        <path d="M20 33L21 18L31 28Z" fill="#FFFDF9"/>
-        <path d="M52 33L51 18L41 28Z" fill="#FFFDF9"/>
-        <path d="M22.5 31L23 22.5L29 28.5Z" fill="#E8C98E"/>
-        <path d="M49.5 31L49 22.5L43 28.5Z" fill="#E8C98E"/>
-        <ellipse cx="36" cy="40" rx="16" ry="13.5" fill="#FFFDF9"/>
-        <circle cx="30" cy="38.5" r="2.3" fill="#262421"/>
-        <circle cx="42" cy="38.5" r="2.3" fill="#262421"/>
-        <circle cx="29.3" cy="37.8" r="0.8" fill="#FFFDF9"/>
-        <circle cx="41.3" cy="37.8" r="0.8" fill="#FFFDF9"/>
-        <path d="M34.5 41.5H37.5L36 43.3Z" fill="#A83232"/>
-        <path d="M32 44.2Q34 46.3 36 44Q38 46.3 40 44.2" stroke="#262421" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="54" cy="18" r="3" fill="rgba(140,224,255,0.55)"/>
-        <circle cx="60" cy="11" r="2" fill="rgba(140,224,255,0.45)"/>
+  /** Dựng bối cảnh Đại dương đa tầng có hoạt ảnh (Sóng, Nắng, Lân tinh, Đàn cá, Sứa, Bọt khí, San hô & Rong biển) */
+  function renderOceanBackdropHtml() {
+    const bubblesSpec = [
+      { left: 7, size: 7, dur: 6.4, delay: -1.2 },
+      { left: 14, size: 11, dur: 8.2, delay: -4.5 },
+      { left: 23, size: 6, dur: 7.1, delay: -2.8 },
+      { left: 32, size: 13, dur: 9.6, delay: -6.1 },
+      { left: 41, size: 8, dur: 6.9, delay: -0.7 },
+      { left: 49, size: 10, dur: 8.8, delay: -3.4 },
+      { left: 58, size: 6, dur: 6.2, delay: -5.2 },
+      { left: 66, size: 14, dur: 10.4, delay: -2.1 },
+      { left: 74, size: 8, dur: 7.5, delay: -4.9 },
+      { left: 82, size: 11, dur: 8.9, delay: -1.8 },
+      { left: 89, size: 7, dur: 6.7, delay: -3.9 },
+      { left: 95, size: 9, dur: 7.9, delay: -6.6 }
+    ];
+
+    const planktonSpec = [
+      { left: 12, top: 22, size: 5, delay: 0 },
+      { left: 28, top: 36, size: 4, delay: -1.6 },
+      { left: 45, top: 18, size: 6, delay: -3.1 },
+      { left: 62, top: 44, size: 5, delay: -2.2 },
+      { left: 78, top: 28, size: 6, delay: -4.0 },
+      { left: 88, top: 54, size: 4, delay: -0.9 },
+      { left: 35, top: 64, size: 5, delay: -2.7 },
+      { left: 70, top: 68, size: 4, delay: -3.8 }
+    ];
+
+    const bubblesHtml = bubblesSpec
+      .map(
+        (b) =>
+          `<span class="ocean-bubble" style="left:${b.left}%; width:${b.size}px; height:${b.size}px; animation-duration:${b.dur}s; animation-delay:${b.delay}s;"></span>`
+      )
+      .join("");
+
+    const planktonHtml = planktonSpec
+      .map(
+        (p) =>
+          `<span class="ocean-plankton-dot" style="left:${p.left}%; top:${p.top}%; width:${p.size}px; height:${p.size}px; animation-delay:${p.delay}s;"></span>`
+      )
+      .join("");
+
+    const fishSchoolSvg = `
+      <svg viewBox="0 0 120 42" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 14C24 9 34 9 40 14C34 19 24 19 18 14ZM18 14L10 9V19L18 14Z"/>
+        <path d="M48 8C53 4 61 4 66 8C61 12 53 12 48 8ZM48 8L42 4V12L48 8Z"/>
+        <path d="M56 24C62 19 72 19 78 24C72 29 62 29 56 24ZM56 24L48 19V29L56 24Z"/>
+        <path d="M86 15C91 11 99 11 104 15C99 19 91 19 86 15ZM86 15L80 11V19L86 15Z"/>
+        <path d="M30 31C35 27 43 27 48 31C43 35 35 35 30 31ZM30 31L24 27V35L30 31Z"/>
       </svg>
     `;
+
+    const jellyfishSvg = `
+      <svg viewBox="0 0 48 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 26C8 14 15 6 24 6C33 6 40 14 40 26C35 29 29 27 24 29C19 27 13 29 8 26Z" fill="rgba(176, 242, 255, 0.42)" stroke="rgba(216, 250, 255, 0.65)" stroke-width="1.3"/>
+        <path d="M14 22C16 14 20 10 24 10" stroke="rgba(255,255,255,0.55)" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M15 28C13 38 16 46 13 56" stroke="rgba(182, 242, 255, 0.5)" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M21 29C20 40 23 48 21 59" stroke="rgba(182, 242, 255, 0.55)" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M28 29C29 39 26 48 29 58" stroke="rgba(182, 242, 255, 0.55)" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M34 28C36 37 33 46 36 55" stroke="rgba(182, 242, 255, 0.45)" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    return `
+      <div class="ocean-scene-backdrop" aria-hidden="true">
+        <!-- Ánh sáng & Sóng gợn mặt biển -->
+        <div class="ocean-surface-glow"></div>
+        <svg class="ocean-wave-track" viewBox="0 0 1200 44" preserveAspectRatio="none">
+          <path d="M0 18 Q 75 4, 150 18 T 300 18 T 450 18 T 600 18 T 750 18 T 900 18 T 1050 18 T 1200 18 V0 H0 Z" fill="rgba(195, 248, 255, 0.45)"/>
+        </svg>
+        <svg class="ocean-wave-track ocean-wave-track--slow" viewBox="0 0 1200 44" preserveAspectRatio="none">
+          <path d="M0 24 Q 100 8, 200 24 T 400 24 T 600 24 T 800 24 T 1000 24 T 1200 24 V0 H0 Z" fill="rgba(142, 232, 255, 0.35)"/>
+        </svg>
+
+        <!-- Luồng tia nắng xuyên làn nước -->
+        <div class="ocean-godrays">
+          <div class="ocean-ray ocean-ray--1"></div>
+          <div class="ocean-ray ocean-ray--2"></div>
+          <div class="ocean-ray ocean-ray--3"></div>
+          <div class="ocean-ray ocean-ray--4"></div>
+        </div>
+
+        <!-- Hạt lân tinh lấp lánh -->
+        ${planktonHtml}
+
+        <!-- Đàn cá nhỏ tầng xa & Sứa phát sáng -->
+        <div class="ocean-fish-school ocean-fish-school--a" style="color:#B4EEFF;">${fishSchoolSvg}</div>
+        <div class="ocean-fish-school ocean-fish-school--b" style="color:#9EE4FF; transform:scaleX(-1);">${fishSchoolSvg}</div>
+        <div class="ocean-jellyfish ocean-jellyfish--1">${jellyfishSvg}</div>
+        <div class="ocean-jellyfish ocean-jellyfish--2">${jellyfishSvg}</div>
+
+        <!-- Bọt khí bay lên -->
+        <div class="ocean-bubbles-layer">${bubblesHtml}</div>
+
+        <!-- Đáy đại dương: đồi cát đa tầng, đình đá cổ chìm, san hô & rong biển đu đưa -->
+        <svg class="ocean-seabed-svg" viewBox="0 0 1200 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tầng đồi ngầm xa -->
+          <path d="M0 98 Q 180 62, 390 88 T 810 82 T 1200 94 V140 H0 Z" fill="#052640" opacity="0.82"/>
+
+          <!-- Bóng cổng đá cổ phong chìm dưới đáy biển xa -->
+          <g opacity="0.28" fill="#0D466C">
+            <rect x="915" y="42" width="6" height="48" rx="2"/>
+            <rect x="949" y="42" width="6" height="48" rx="2"/>
+            <path d="M904 44 Q 935 32, 966 44 L962 49 Q 935 40, 908 49 Z"/>
+            <path d="M910 55 H960 V59 H910 Z"/>
+          </g>
+
+          <!-- Cụm san hô tầng trung -->
+          <path d="M168 106 C164 88 152 80 156 72 C160 66 168 76 171 86 C173 72 178 62 184 64 C190 66 184 82 181 92 C188 80 198 74 202 80 C205 86 193 96 186 106 Z" fill="#C85A70" opacity="0.46"/>
+          <path d="M742 108 C738 92 728 84 732 76 C736 70 744 79 747 89 C750 74 756 66 762 69 C767 72 761 86 758 96 C766 86 774 82 777 87 C780 92 768 100 761 108 Z" fill="#D9824C" opacity="0.42"/>
+          <path d="M1045 112 C1041 96 1033 88 1037 81 C1041 75 1048 84 1050 92 C1054 79 1060 72 1065 75 C1070 78 1063 91 1060 100 Z" fill="#9B62B8" opacity="0.38"/>
+
+          <!-- Tầng đồi cát giữa -->
+          <path d="M0 110 Q 220 84, 470 104 T 940 98 T 1200 108 V140 H0 Z" fill="#041E34"/>
+
+          <!-- Rừng rong biển đung đưa theo dòng nước -->
+          <g class="ocean-kelp" fill="#177E75" opacity="0.68">
+            <path d="M62 136 C54 110 72 92 60 66 C53 50 65 38 62 28 C72 40 64 54 71 70 C81 94 65 112 72 136 Z"/>
+            <path d="M78 136 C72 116 86 100 77 80 C72 68 80 56 78 48 C86 58 80 70 86 84 C93 102 81 118 86 136 Z"/>
+          </g>
+          <g class="ocean-kelp ocean-kelp--slow" fill="#1E9488" opacity="0.58">
+            <path d="M276 138 C268 114 284 96 274 74 C268 60 278 48 275 38 C284 50 277 62 283 76 C292 98 278 116 284 138 Z"/>
+          </g>
+          <g class="ocean-kelp ocean-kelp--fast" fill="#15736B" opacity="0.64">
+            <path d="M518 138 C510 112 528 94 516 70 C510 56 520 42 517 32 C527 44 519 58 526 74 C535 96 520 114 527 138 Z"/>
+            <path d="M534 138 C528 118 541 104 533 86 C529 76 536 66 534 58 C542 66 537 78 542 90 C548 106 538 120 542 138 Z"/>
+          </g>
+          <g class="ocean-kelp ocean-kelp--slow" fill="#1B8A7F" opacity="0.62">
+            <path d="M852 138 C844 112 862 94 850 68 C843 52 854 40 851 30 C861 42 853 56 860 72 C870 96 854 114 861 138 Z"/>
+          </g>
+          <g class="ocean-kelp ocean-kelp--fast" fill="#177E75" opacity="0.66">
+            <path d="M1116 138 C1108 112 1125 94 1114 68 C1108 54 1118 40 1115 30 C1125 42 1117 56 1124 72 C1133 94 1118 114 1125 138 Z"/>
+            <path d="M1132 138 C1127 118 1139 102 1131 84 C1127 72 1134 62 1132 54 C1140 64 1135 76 1140 88 C1146 104 1136 120 1140 138 Z"/>
+          </g>
+
+          <!-- Thềm cát tiền cảnh & Sao biển -->
+          <path d="M0 122 Q 260 104, 560 120 T 1200 116 V140 H0 Z" fill="#031525"/>
+          <polygon points="370,123 373,128 379,129 374,132 376,137 370,134 364,137 366,132 361,129 367,128" fill="#E2845C" opacity="0.55"/>
+          <polygon points="975,121 977,125 982,126 978,129 979,133 975,130 971,133 972,129 968,126 973,125" fill="#E8B05C" opacity="0.48"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  function isMobileOrCompactViewport() {
+    return (window.innerWidth || 1024) <= 860;
   }
 
   function renderGamePage(container, query) {
@@ -121,7 +341,7 @@
     ];
     const savedLesson = HSKHub.storage.getSummaryStats().lastActiveLesson;
     const initialLesson = (query && query.lesson) || savedLesson || "ALL";
-    const isTouchViewport = (window.innerWidth || 1024) <= 860 || "ontouchstart" in window;
+    const isTouchViewport = isMobileOrCompactViewport() || "ontouchstart" in window;
 
     const bestInit = loadBestStats();
 
@@ -131,18 +351,18 @@
       clueMode: "hanzi_vi", // 'hanzi_vi' | 'hanzi_only' | 'vi_only'
       speedLevel: "normal", // 'relax' | 'normal' | 'fast'
       showTouchKeyboard: isTouchViewport,
+      isFullscreen: false,
       status: "ready",      // 'ready' | 'playing' | 'paused' | 'gameover'
       lives: 3,
       score: 0,
       combo: 0,
       wordsCleared: 0,
       charsTypedCorrect: 0,
-      startedAtMs: 0,
       elapsedPlayMs: 0,
       lastFrameTs: 0,
       spawnCooldownMs: 0,
       wave: 1,
-      sharks: [],           // [{ uid, word, key, typedLen, xPct, lane, speedPctPerSec, repelled }]
+      sharks: [],           // [{ uid, word, cleanVi, key, typedLen, xPct, lane, speedPctPerSec, repelled }]
       lockedSharkUid: null,
       missedWords: [],
       highScore: bestInit.highScore,
@@ -154,7 +374,7 @@
 
     function getCandidatePool() {
       return (HSKHub.state.vocabulary || []).filter((w) => {
-        if (state.lesson !== "ALL" && !(w.appearInLessons || [w.lessonId]).includes(state.lesson)) {
+        if (!HSKHub.utils.matchesLessonScope(w, state.lesson)) {
           return false;
         }
         if (
@@ -178,7 +398,7 @@
 
     container.innerHTML = `
       <div class="module-page">
-        <div class="module-banner">
+        <div class="module-banner game-page-header">
           <div>
             <h2 class="module-banner-title">
               <span>Đại dương Từ vựng</span>
@@ -190,6 +410,9 @@
           </div>
 
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-bronze btn-sm" id="gm-banner-fs-btn">
+              Toàn màn hình
+            </button>
             <button type="button" class="btn btn-secondary btn-sm" id="gm-toggle-kb-btn">
               ${state.showTouchKeyboard ? "Ẩn bàn phím ảo" : "Hiện bàn phím ảo"}
             </button>
@@ -197,16 +420,10 @@
         </div>
 
         <!-- THANH CẤU HÌNH BÀI HỌC, TỪ LOẠI, GỢI Ý & TỐC ĐỘ -->
-        <div class="book-card" style="padding: var(--space-3) var(--space-4);">
+        <div class="book-card game-config-card" style="padding: var(--space-3) var(--space-4);">
           <div class="filter-bar">
             <select id="gm-lesson-select" class="select-control" aria-label="Chọn bài học">
-              <option value="ALL" ${state.lesson === "ALL" ? "selected" : ""}>Tất cả ${HSKHub.state.lessons.length} bài</option>
-              ${HSKHub.state.lessons
-                .map(
-                  (l) =>
-                    `<option value="${l.id}" ${state.lesson === l.id ? "selected" : ""}>Bài ${l.number}: ${escapeHtml(l.titleZh)}</option>`
-                )
-                .join("")}
+              ${HSKHub.utils.renderLessonSelectOptionsHtml(state.lesson)}
             </select>
 
             <select id="gm-pos-select" class="select-control" aria-label="Chọn từ loại">
@@ -232,64 +449,72 @@
           </div>
         </div>
 
-        <!-- SÂN KHẤU ĐẠI DƯƠNG -->
-        <div class="shark-ocean-arena" id="gm-ocean-arena" tabindex="0" aria-label="Khung trò chơi gõ từ đẩy lùi cá mập">
-          <!-- Tia nắng mặt nước -->
-          <div class="ocean-sunbeams" aria-hidden="true"></div>
+        <!-- KHUNG BAO TRÒ CHƠI (TỰ BUNG TOÀN MÀN HÌNH 100dvh KHI BẮT ĐẦU CHƠI TRÊN ĐIỆN THOẠI) -->
+        <div class="game-stage-shell" id="gm-stage-shell">
+          <!-- SÂN KHẤU ĐẠI DƯƠNG -->
+          <div class="shark-ocean-arena" id="gm-ocean-arena" tabindex="0" aria-label="Khung trò chơi gõ từ đẩy lùi cá mập">
+            ${renderOceanBackdropHtml()}
 
-          <!-- HUD TRÊN CÙNG (MẠNG TIM, WPM, ĐIỂM, ĐỢT) -->
-          <div class="ocean-hud">
-            <div class="ocean-hud-left">
-              <span class="ocean-pill" id="gm-hud-wave">Đợt 1</span>
-              <span class="ocean-pill" id="gm-hud-combo">Combo x0</span>
+            <!-- HUD TRÊN CÙNG (MẠNG TIM, WPM, ĐIỂM, ĐỢT, TẠM DỪNG, TOÀN MÀN HÌNH) -->
+            <div class="ocean-hud">
+              <div class="ocean-hud-left">
+                <span class="ocean-pill" id="gm-hud-wave">Đợt 1</span>
+                <span class="ocean-pill" id="gm-hud-combo">Combo x0</span>
+              </div>
+
+              <div class="ocean-hud-right">
+                <div class="ocean-hearts" id="gm-hud-hearts" aria-label="Số mạng còn lại"></div>
+                <span class="ocean-pill topbar-hide-mobile"><strong id="gm-hud-wpm">0</strong> WPM</span>
+                <span class="ocean-pill">Điểm: <strong id="gm-hud-score">0</strong></span>
+                <span class="ocean-pill topbar-hide-mobile">Kỷ lục: <strong id="gm-hud-best">${state.highScore}</strong></span>
+                <button type="button" class="ocean-ctrl-btn" id="gm-pause-btn" style="display:none;">Tạm dừng</button>
+                <button type="button" class="ocean-ctrl-btn" id="gm-fullscreen-btn" title="Bật / Tắt chế độ toàn màn hình">
+                  Toàn màn hình
+                </button>
+              </div>
             </div>
 
-            <div class="ocean-hud-right">
-              <div class="ocean-hearts" id="gm-hud-hearts" aria-label="Số mạng còn lại"></div>
-              <span class="ocean-pill"><strong id="gm-hud-wpm">0</strong> WPM</span>
-              <span class="ocean-pill">Điểm: <strong id="gm-hud-score">0</strong></span>
-              <span class="ocean-pill topbar-hide-mobile">Kỷ lục: <strong id="gm-hud-best">${state.highScore}</strong></span>
-              <button type="button" class="ocean-ctrl-btn" id="gm-pause-btn" style="display:none;">Tạm dừng</button>
+            <!-- MÈO THỢ LẶN BÊN BỜ TRÁI -->
+            <div class="ocean-diver-guard" aria-hidden="true">
+              ${renderCatDiverSvg()}
+            </div>
+
+            <!-- LỚP CHỨA ĐÀN CÁ MẬP ĐANG BƠI -->
+            <div class="ocean-sharks-layer" id="gm-sharks-layer"></div>
+
+            <!-- LỚP PHỦ BẮT ĐẦU / TẠM DỪNG / KẾT THÚC -->
+            <div class="ocean-overlay" id="gm-overlay"></div>
+
+            <!-- DÒNG HƯỚNG DẪN ĐÁY ĐẠI DƯƠNG -->
+            <div class="ocean-floor-bar">
+              <span>Gõ chữ cái Pinyin không dấu để đẩy lùi cá mập · Chạm vào cá mập hoặc nhấn ⌫ để đổi mục tiêu</span>
             </div>
           </div>
 
-          <!-- MÈO THỢ LẶN BÊN BỜ TRÁI -->
-          <div class="ocean-diver-guard" aria-hidden="true">
-            ${renderCatDiverSvg()}
+          <!-- BÀN PHÍM CẢM ỨNG QWERTY TÍCH HỢP CHO ĐIỆN THOẠI -->
+          <div class="shark-touch-keyboard" id="gm-touch-kb" style="display:${state.showTouchKeyboard ? "flex" : "none"};" aria-label="Bàn phím cảm ứng gõ Pinyin">
+            <div class="shark-kb-target-bar" id="gm-kb-target-bar">
+              <span>Chạm chữ cái đầu Pinyin hoặc chạm vào cá mập để khóa mục tiêu</span>
+            </div>
+            ${[
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+              ["z", "x", "c", "v", "b", "n", "m", "BACK"]
+            ]
+              .map(
+                (row) => `
+              <div class="shark-kb-row">
+                ${row
+                  .map((k) =>
+                    k === "BACK"
+                      ? `<button type="button" class="shark-kb-key shark-kb-key--wide" data-gm-key="BACKSPACE" aria-label="Bỏ khóa đổi mục tiêu">⌫</button>`
+                      : `<button type="button" class="shark-kb-key" data-gm-key="${k}">${k}</button>`
+                  )
+                  .join("")}
+              </div>`
+              )
+              .join("")}
           </div>
-
-          <!-- LỚP CHỨA ĐÀN CÁ MẬP ĐANG BƠI -->
-          <div class="ocean-sharks-layer" id="gm-sharks-layer"></div>
-
-          <!-- LỚP PHỦ BẮT ĐẦU / TẠM DỪNG / KẾT THÚC -->
-          <div class="ocean-overlay" id="gm-overlay"></div>
-
-          <!-- DÒNG HƯỚNG DẪN ĐÁY ĐẠI DƯƠNG -->
-          <div class="ocean-floor-bar">
-            <span>Gõ đủ chữ cái Pinyin không dấu để đẩy lùi cá mập · Bấm phím Esc hoặc ⌫ để đổi mục tiêu</span>
-          </div>
-        </div>
-
-        <!-- BÀN PHÍM CẢM ỨNG QWERTY TÍCH HỢP CHO ĐIỆN THOẠI -->
-        <div class="shark-touch-keyboard" id="gm-touch-kb" style="display:${state.showTouchKeyboard ? "flex" : "none"};" aria-label="Bàn phím cảm ứng gõ Pinyin">
-          ${[
-            ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
-            ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
-            ["z", "x", "c", "v", "b", "n", "m", "BACK"]
-          ]
-            .map(
-              (row) => `
-            <div class="shark-kb-row">
-              ${row
-                .map((k) =>
-                  k === "BACK"
-                    ? `<button type="button" class="shark-kb-key shark-kb-key--wide" data-gm-key="BACKSPACE" aria-label="Bỏ chọn mục tiêu">⌫</button>`
-                    : `<button type="button" class="shark-kb-key" data-gm-key="${k}">${k}</button>`
-                )
-                .join("")}
-            </div>`
-            )
-            .join("")}
         </div>
       </div>
     `;
@@ -298,12 +523,16 @@
     const posSelect = container.querySelector("#gm-pos-select");
     const clueSelect = container.querySelector("#gm-clue-select");
     const speedSelect = container.querySelector("#gm-speed-select");
+    const bannerFsBtn = container.querySelector("#gm-banner-fs-btn");
     const toggleKbBtn = container.querySelector("#gm-toggle-kb-btn");
+    const stageShellEl = container.querySelector("#gm-stage-shell");
     const touchKbEl = container.querySelector("#gm-touch-kb");
+    const kbTargetBarEl = container.querySelector("#gm-kb-target-bar");
     const arenaEl = container.querySelector("#gm-ocean-arena");
     const sharksLayer = container.querySelector("#gm-sharks-layer");
     const overlayEl = container.querySelector("#gm-overlay");
     const pauseBtn = container.querySelector("#gm-pause-btn");
+    const fullscreenBtn = container.querySelector("#gm-fullscreen-btn");
 
     const hudWave = container.querySelector("#gm-hud-wave");
     const hudCombo = container.querySelector("#gm-hud-combo");
@@ -312,18 +541,73 @@
     const hudScore = container.querySelector("#gm-hud-score");
     const hudBest = container.querySelector("#gm-hud-best");
 
+    function setFullscreenMode(enable) {
+      state.isFullscreen = Boolean(enable);
+      document.body.classList.toggle("is-game-fullscreen", state.isFullscreen);
+      stageShellEl.classList.toggle("is-fullscreen", state.isFullscreen);
+
+      if (state.isFullscreen && (isMobileOrCompactViewport() || "ontouchstart" in window)) {
+        state.showTouchKeyboard = true;
+        touchKbEl.style.display = "flex";
+        toggleKbBtn.textContent = "Ẩn bàn phím ảo";
+      }
+
+      if (!state.isFullscreen) {
+        exitNativeFullscreenSafe();
+      }
+
+      fullscreenBtn.textContent = state.isFullscreen ? "Thu nhỏ" : "Toàn màn hình";
+      fullscreenBtn.classList.toggle("ocean-ctrl-btn--exit", state.isFullscreen);
+      updateTargetBarDom();
+    }
+
+    function updateTargetBarDom() {
+      if (!kbTargetBarEl) return;
+      if (state.status !== "playing") {
+        kbTargetBarEl.innerHTML = `<span>Bấm <strong>Bắt đầu chơi</strong> rồi gõ Pinyin không dấu trên bàn phím bên dưới</span>`;
+        return;
+      }
+
+      const locked = state.sharks.find((s) => !s.repelled && s.uid === state.lockedSharkUid);
+      if (!locked) {
+        kbTargetBarEl.innerHTML = `<span>Gõ chữ cái đầu hoặc <strong>chạm vào cá mập</strong> để khóa mục tiêu</span>`;
+        return;
+      }
+
+      const clueLabel =
+        state.clueMode === "vi_only"
+          ? escapeHtml(locked.cleanVi)
+          : state.clueMode === "hanzi_only"
+          ? `<strong style="font-family:var(--font-serif-zh); font-size:1.05rem; color:#FFE5A3;">${escapeHtml(locked.word.hanzi)}</strong>`
+          : `<strong style="font-family:var(--font-serif-zh); font-size:1.05rem; color:#FFE5A3;">${escapeHtml(locked.word.hanzi)}</strong> · <span>${escapeHtml(locked.cleanVi)}</span>`;
+
+      const slotsText = locked.key
+        .split("")
+        .map((ch, idx) => (idx < locked.typedLen ? ch.toUpperCase() : "_"))
+        .join(" ");
+
+      kbTargetBarEl.innerHTML = `
+        <div style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+          ${clueLabel}
+        </div>
+        <div style="font-weight:700; letter-spacing:0.06em; color:#FFB969; flex-shrink:0;">
+          ${escapeHtml(slotsText)}
+        </div>
+      `;
+    }
+
     function updateHudDom() {
       hudWave.textContent = `Đợt ${state.wave}`;
       hudCombo.textContent = `Combo x${state.combo}`;
-      hudWpm.textContent = String(computeCurrentWpm());
+      if (hudWpm) hudWpm.textContent = String(computeCurrentWpm());
       hudScore.textContent = String(state.score);
-      hudBest.textContent = String(state.highScore);
+      if (hudBest) hudBest.textContent = String(state.highScore);
 
       let heartsHtml = "";
       for (let i = 0; i < 3; i++) {
         const alive = i < state.lives;
         heartsHtml += `
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="${alive ? "#FF6B81" : "rgba(255,255,255,0.2)"}" stroke="${alive ? "#FF6B81" : "rgba(255,255,255,0.35)"}" stroke-width="1.8" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="${alive ? "#FF6B81" : "rgba(255,255,255,0.2)"}" stroke="${alive ? "#FF6B81" : "rgba(255,255,255,0.35)"}" stroke-width="1.8" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
         `;
@@ -331,6 +615,7 @@
       hudHearts.innerHTML = heartsHtml;
       pauseBtn.style.display = state.status === "playing" || state.status === "paused" ? "inline-flex" : "none";
       pauseBtn.textContent = state.status === "paused" ? "Tiếp tục" : "Tạm dừng";
+      updateTargetBarDom();
     }
 
     function renderOverlay() {
@@ -344,22 +629,40 @@
       overlayEl.style.display = "flex";
 
       if (state.status === "ready") {
+        const mobileNotice = isMobileOrCompactViewport()
+          ? `<div style="font-size:0.78rem; color:#9EE6FF;">Khi bắt đầu, trò chơi tự động bung toàn màn hình để nhìn rõ & bấm phím dễ dàng.</div>`
+          : "";
         overlayEl.innerHTML = `
           <div class="ocean-modal-card">
             <span class="seal-tag">词汇海洋</span>
-            <h3 style="font-size:1.35rem; color:#FFFDF9;">Sẵn sàng săn từ đẩy lùi cá mập!</h3>
-            <p style="font-size:0.9rem; color:rgba(255,253,249,0.84);">
-              Bộ từ đang chọn có <strong>${poolCount} từ vựng</strong>. Hãy gõ trực tiếp các chữ cái Pinyin không dấu trên bàn phím để đẩy lùi cá mập trước khi chúng chạm tới Mèo Thợ Lặn!
+            <h3 style="font-size:1.32rem; color:#FFFDF9;">Sẵn sàng săn từ đẩy lùi cá mập!</h3>
+            <p style="font-size:0.88rem; color:rgba(255,253,249,0.86);">
+              Bộ từ đang chọn có <strong>${poolCount} từ vựng</strong>. Hãy tự nhớ và gõ các chữ cái Pinyin không dấu để đẩy lùi cá mập trước khi chúng chạm tới Mèo Thợ Lặn!
             </p>
+            ${mobileNotice}
             ${
               poolCount === 0
-                ? `<p style="color:#FFB4A2; font-weight:600;">Bộ lọc hiện tại không có từ vựng nào. Hãy chọn Bài học hoặc Từ loại khác ở thanh trên!</p>`
-                : `<button type="button" class="btn btn-primary" id="gm-start-btn" style="min-width:190px;">Bắt đầu chơi</button>`
+                ? `<p style="color:#FFB4A2; font-weight:600;">Bộ lọc hiện tại không có từ vựng nào. Hãy chọn Bài học hoặc Từ loại khác!</p>`
+                : `<div style="display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:center;">
+                     <button type="button" class="btn btn-primary" id="gm-start-btn" style="min-width:185px;">Bắt đầu chơi</button>
+                     ${
+                       state.isFullscreen
+                         ? `<button type="button" class="btn btn-secondary" id="gm-exit-fs-ready">Đổi bài học</button>`
+                         : ""
+                     }
+                   </div>`
             }
           </div>
         `;
         const startBtn = overlayEl.querySelector("#gm-start-btn");
         if (startBtn) startBtn.addEventListener("click", startNewGame);
+        const exitReadyBtn = overlayEl.querySelector("#gm-exit-fs-ready");
+        if (exitReadyBtn) {
+          exitReadyBtn.addEventListener("click", () => {
+            setFullscreenMode(false);
+            renderOverlay();
+          });
+        }
         return;
       }
 
@@ -369,12 +672,24 @@
             <h3 style="font-size:1.3rem; color:#FFFDF9;">Đang tạm dừng</h3>
             <div style="display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:center;">
               <button type="button" class="btn btn-primary" id="gm-resume-btn">Tiếp tục chơi</button>
-              <button type="button" class="btn btn-secondary" id="gm-restart-btn">Chơi ván mới</button>
+              <button type="button" class="btn btn-bronze" id="gm-restart-btn">Chơi ván mới</button>
+              ${
+                state.isFullscreen
+                  ? `<button type="button" class="btn btn-secondary" id="gm-exit-fs-pause">Thu nhỏ · Đổi bài</button>`
+                  : ""
+              }
             </div>
           </div>
         `;
         overlayEl.querySelector("#gm-resume-btn").addEventListener("click", resumeGame);
         overlayEl.querySelector("#gm-restart-btn").addEventListener("click", startNewGame);
+        const exitPauseBtn = overlayEl.querySelector("#gm-exit-fs-pause");
+        if (exitPauseBtn) {
+          exitPauseBtn.addEventListener("click", () => {
+            setFullscreenMode(false);
+            renderOverlay();
+          });
+        }
         return;
       }
 
@@ -388,8 +703,8 @@
         overlayEl.innerHTML = `
           <div class="ocean-modal-card">
             <span class="badge badge-bronze">Kết thúc lượt chơi</span>
-            <h3 style="font-size:1.4rem; color:#FFFDF9;">Đã đẩy lùi ${state.wordsCleared} cá mập!</h3>
-            <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; font-size:0.95rem; color:#FFFDF9;">
+            <h3 style="font-size:1.38rem; color:#FFFDF9;">Đã đẩy lùi ${state.wordsCleared} cá mập!</h3>
+            <div style="display:flex; gap:0.9rem; justify-content:center; flex-wrap:wrap; font-size:0.92rem; color:#FFFDF9;">
               <span>Điểm: <strong>${state.score}</strong></span>
               <span>Tốc độ: <strong>${finalWpm} WPM</strong></span>
               <span>Kỷ lục: <strong>${state.highScore}</strong></span>
@@ -397,14 +712,14 @@
 
             ${
               state.missedWords.length > 0
-                ? `<div style="width:100%; text-align:left; background:rgba(0,0,0,0.28); padding:0.65rem 0.85rem; border-radius:var(--radius-md); max-height:130px; overflow-y:auto;">
-                    <div style="font-size:0.76rem; color:rgba(255,253,249,0.72); margin-bottom:4px;">Các từ để lọt · bấm để nghe:</div>
+                ? `<div style="width:100%; text-align:left; background:rgba(0,0,0,0.32); padding:0.6rem 0.8rem; border-radius:var(--radius-md); max-height:120px; overflow-y:auto;">
+                    <div style="font-size:0.75rem; color:rgba(255,253,249,0.75); margin-bottom:4px;">Các từ để lọt · bấm để nghe:</div>
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
                       ${state.missedWords
                         .map(
                           (w) =>
                             `<button type="button" class="ocean-pill" data-gm-review-speak="${escapeHtml(w.hanzi)}" style="cursor:pointer; border:1px solid rgba(255,255,255,0.3);">
-                              ${escapeHtml(w.hanzi)} · ${escapeHtml(w.meaningVi)}
+                              ${escapeHtml(w.hanzi)} · ${escapeHtml(cleanMeaningForClue(w.meaningVi))}
                              </button>`
                         )
                         .join("")}
@@ -415,7 +730,12 @@
 
             <div style="display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:center;">
               <button type="button" class="btn btn-primary" id="gm-again-btn">Chơi lại ngay</button>
-              <a href="#/vocabulary${state.lesson !== "ALL" ? `?lesson=${state.lesson}` : ""}" class="btn btn-secondary">Ôn lại từ vựng</a>
+              ${
+                state.isFullscreen
+                  ? `<button type="button" class="btn btn-bronze" id="gm-exit-fs-over">Thu nhỏ · Đổi bài</button>`
+                  : ""
+              }
+              <a href="#/vocabulary${state.lesson !== "ALL" ? `?lesson=${encodeURIComponent(state.lesson)}` : ""}" class="btn btn-secondary">Ôn từ vựng</a>
             </div>
           </div>
         `;
@@ -424,10 +744,17 @@
           b.addEventListener("click", () => HSKHub.speak(b.getAttribute("data-gm-review-speak")));
         });
         overlayEl.querySelector("#gm-again-btn").addEventListener("click", startNewGame);
+        const exitOverBtn = overlayEl.querySelector("#gm-exit-fs-over");
+        if (exitOverBtn) {
+          exitOverBtn.addEventListener("click", () => {
+            setFullscreenMode(false);
+            renderOverlay();
+          });
+        }
       }
     }
 
-    /** Không bao giờ hiện sẵn Pinyin trên cá mập: chỉ hiện số ô trống "_" và mở dần những chữ cái người chơi tự nhớ & gõ đúng */
+    /** Tuyệt đối không hiện sẵn Pinyin trên cá mập: chỉ hiện ô trống "_" và thắp sáng chữ cái đã gõ đúng */
     function buildSharkLettersHtml(shark) {
       const letters = shark.key.split("");
       const isLocked = shark.uid === state.lockedSharkUid;
@@ -445,14 +772,14 @@
         .join("");
     }
 
-    function buildSharkClueHtml(word) {
+    function buildSharkClueHtml(word, cleanVi) {
       if (state.clueMode === "hanzi_only") {
         return `<span class="shark-clue-hz">${escapeHtml(word.hanzi)}</span>`;
       }
       if (state.clueMode === "vi_only") {
-        return `<span class="shark-clue-vi">${escapeHtml(word.meaningVi)}</span>`;
+        return `<span class="shark-clue-vi">${escapeHtml(cleanVi)}</span>`;
       }
-      return `<span class="shark-clue-hz">${escapeHtml(word.hanzi)}</span><span class="shark-clue-vi">${escapeHtml(word.meaningVi)}</span>`;
+      return `<span class="shark-clue-hz">${escapeHtml(word.hanzi)}</span><span class="shark-clue-vi">${escapeHtml(cleanVi)}</span>`;
     }
 
     function spawnOneShark() {
@@ -462,10 +789,10 @@
       const activeSharks = state.sharks.filter((s) => !s.repelled);
       if (activeSharks.length >= 3) return;
 
-      // Chọn làn bơi (0, 1, 2) đang trống hoặc có cá mập đã bơi xa khỏi điểm xuất phát
+      // Chia 3 làn bơi rộng rãi không chồng lấn nhau trên cả màn hình dọc lẫn ngang
       const lanes = [0, 1, 2].filter((ln) => {
         const sameLane = activeSharks.filter((s) => s.lane === ln);
-        return sameLane.every((s) => s.xPct < 58);
+        return sameLane.every((s) => s.xPct < 54);
       });
       if (lanes.length === 0) return;
       const lane = lanes[Math.floor(Math.random() * lanes.length)];
@@ -481,34 +808,55 @@
 
       const word = candidates[Math.floor(Math.random() * candidates.length)];
       const key = pinyinToTypingKey(word.pinyin);
+      const cleanVi = cleanMeaningForClue(word.meaningVi);
 
-      const baseSpeedMap = { relax: 5.2, normal: 7.5, fast: 10.6 };
-      const baseSpeed = baseSpeedMap[state.speedLevel] || 7.5;
-      const waveBoost = Math.min(5.5, (state.wave - 1) * 0.65);
-      // Từ dài bơi chậm hơn một chút để công bằng
+      const baseSpeedMap = { relax: 5.0, normal: 7.2, fast: 10.2 };
+      const baseSpeed = baseSpeedMap[state.speedLevel] || 7.2;
+      const waveBoost = Math.min(5.2, (state.wave - 1) * 0.62);
       const lenFactor = Math.max(0.72, 1.08 - key.length * 0.03);
 
+      const isMobile = isMobileOrCompactViewport();
       const shark = {
         uid: uidCounter++,
         word,
+        cleanVi,
         key,
         typedLen: 0,
-        xPct: 83,
+        xPct: isMobile ? 82 : 86,
         lane,
         speedPctPerSec: (baseSpeed + waveBoost) * lenFactor,
         repelled: false
       };
 
+      const laneTopPct = isMobile ? [4, 36, 68][lane] : [8, 38, 68][lane];
+      const isLongKey = key.length >= 7;
       const el = document.createElement("div");
-      el.className = "shark-entity";
+      el.className = `shark-entity${isLongKey ? " shark-entity--long" : ""}`;
       el.dataset.uid = String(shark.uid);
-      el.style.top = `${15 + lane * 25}%`;
+      el.style.top = `${laneTopPct}%`;
       el.style.left = `${shark.xPct}%`;
       el.innerHTML = `
-        <div class="shark-clue-tag">${buildSharkClueHtml(word)}</div>
+        <div class="shark-clue-tag">${buildSharkClueHtml(word, cleanVi)}</div>
         ${renderSharkSvg()}
         <div class="shark-word-bar" data-shark-letters>${buildSharkLettersHtml(shark)}</div>
       `;
+
+      // Cho phép người chơi trên điện thoại chạm trực tiếp vào cá mập để chọn khóa mục tiêu đó
+      el.addEventListener("pointerdown", (ev) => {
+        if (state.status !== "playing" || shark.repelled) return;
+        ev.stopPropagation();
+        if (state.lockedSharkUid !== shark.uid) {
+          const prevLocked = state.sharks.find((s) => s.uid === state.lockedSharkUid);
+          state.lockedSharkUid = shark.uid;
+          if (prevLocked) {
+            prevLocked.typedLen = 0;
+            updateSharkDom(prevLocked);
+          }
+          updateSharkDom(shark);
+          updateTargetBarDom();
+        }
+      });
+
       sharksLayer.appendChild(el);
       shark.el = el;
       state.sharks.push(shark);
@@ -546,15 +894,14 @@
         shark.el.classList.add("is-repelled");
         setTimeout(() => {
           if (shark.el) shark.el.remove();
-        }, 420);
+        }, 430);
       }
 
       state.sharks = state.sharks.filter((s) => s.uid !== shark.uid);
       updateHudDom();
 
-      // Sinh ngay cá mập tiếp theo nếu màn hình đang trống
       if (state.sharks.filter((s) => !s.repelled).length === 0) {
-        state.spawnCooldownMs = 220;
+        state.spawnCooldownMs = 200;
       }
     }
 
@@ -569,6 +916,7 @@
             locked.typedLen = 0;
             updateSharkDom(locked);
           }
+          updateTargetBarDom();
         }
         return;
       }
@@ -583,13 +931,11 @@
 
       function charMatchesExpected(typed, expected) {
         if (typed === expected) return true;
-        // Chấp nhận cả 'u' lẫn 'v' cho nguyên âm ü (đã chuẩn hóa thành 'v' trong key)
         if (expected === "v" && typed === "u") return true;
         return false;
       }
 
       if (!target) {
-        // Tự động khóa vào con cá mập gần bờ trái nhất có chữ cái đầu khớp phím vừa gõ
         const matching = active
           .filter((s) => charMatchesExpected(ch, s.key[0]))
           .sort((a, b) => a.xPct - b.xPct);
@@ -646,20 +992,21 @@
       state.spawnCooldownMs -= dtMs;
       if (state.spawnCooldownMs <= 0) {
         spawnOneShark();
-        const intervalBase = state.speedLevel === "fast" ? 1700 : state.speedLevel === "relax" ? 2700 : 2150;
-        state.spawnCooldownMs = Math.max(1050, intervalBase - (state.wave - 1) * 95);
+        const intervalBase = state.speedLevel === "fast" ? 1750 : state.speedLevel === "relax" ? 2750 : 2200;
+        state.spawnCooldownMs = Math.max(1080, intervalBase - (state.wave - 1) * 95);
       }
 
       const dtSec = dtMs / 1000;
       const breached = [];
 
+      const breachLimitPct = isMobileOrCompactViewport() ? 16 : 11;
       state.sharks.forEach((s) => {
         if (s.repelled) return;
         s.xPct -= s.speedPctPerSec * dtSec;
         if (s.el) {
           s.el.style.left = `${s.xPct}%`;
         }
-        if (s.xPct <= 7.5) {
+        if (s.xPct <= breachLimitPct) {
           breached.push(s);
         }
       });
@@ -695,6 +1042,12 @@
 
     function startNewGame() {
       if (getCandidatePool().length === 0) return;
+
+      // Trên điện thoại & màn hình nhỏ: tự động bung Toàn màn hình ngay khi bắt đầu chơi!
+      if (isMobileOrCompactViewport() && !state.isFullscreen) {
+        setFullscreenMode(true);
+      }
+
       sharksLayer.innerHTML = "";
       state.sharks = [];
       state.lockedSharkUid = null;
@@ -712,7 +1065,7 @@
 
       updateHudDom();
       renderOverlay();
-      arenaEl.focus();
+      arenaEl.focus({ preventScroll: true });
 
       if (activeRafId) cancelAnimationFrame(activeRafId);
       activeRafId = requestAnimationFrame(stepFrame);
@@ -757,7 +1110,13 @@
         return;
       }
       if (e.key === "Escape") {
-        handleTypedChar("ESCAPE");
+        if (state.status === "playing" && state.lockedSharkUid !== null) {
+          handleTypedChar("ESCAPE");
+        } else if (state.isFullscreen) {
+          if (state.status === "playing") pauseGame();
+          setFullscreenMode(false);
+          renderOverlay();
+        }
         return;
       }
       if (/^[a-zA-Z]$/.test(e.key)) {
@@ -773,6 +1132,8 @@
     touchKbEl.querySelectorAll("[data-gm-key]").forEach((btn) => {
       btn.addEventListener("pointerdown", (e) => {
         e.preventDefault();
+        btn.classList.add("is-pressed");
+        setTimeout(() => btn.classList.remove("is-pressed"), 110);
         handleTypedChar(btn.getAttribute("data-gm-key"));
       });
     });
@@ -782,6 +1143,18 @@
       touchKbEl.style.display = state.showTouchKeyboard ? "flex" : "none";
       toggleKbBtn.textContent = state.showTouchKeyboard ? "Ẩn bàn phím ảo" : "Hiện bàn phím ảo";
     });
+
+    fullscreenBtn.addEventListener("click", () => {
+      setFullscreenMode(!state.isFullscreen);
+      renderOverlay();
+    });
+
+    if (bannerFsBtn) {
+      bannerFsBtn.addEventListener("click", () => {
+        setFullscreenMode(true);
+        renderOverlay();
+      });
+    }
 
     pauseBtn.addEventListener("click", () => {
       if (state.status === "playing") pauseGame();
@@ -802,6 +1175,7 @@
       }
       sharksLayer.innerHTML = "";
       state.sharks = [];
+      state.lockedSharkUid = null;
       state.status = "ready";
       updateHudDom();
       renderOverlay();
@@ -818,6 +1192,7 @@
 
   HSKHub.game = {
     renderGamePage,
-    stopActiveGame
+    stopActiveGame,
+    cleanMeaningForClue
   };
 })(window);

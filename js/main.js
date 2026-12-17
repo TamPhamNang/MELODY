@@ -8,11 +8,14 @@
 
   const HSKHub = (window.HSKHub = window.HSKHub || {});
 
-  /* Kho dữ liệu kiến thức nạp động theo Cấp độ (HSK 1, 2, 3, 4...) */
+  /* Kho dữ liệu kiến thức nạp động theo Đầu sách đang chọn (data/books.json) */
   HSKHub.state = {
     loaded: false,
     courses: [],
     activeCourse: null,
+    books: [],
+    loadedBooks: [], // Danh sách các đầu sách có status === "ready" kèm dataset riêng
+    activeBook: null, // Đầu sách đang được chọn để học trên toàn trang
     lessons: [],
     vocabulary: [],
     grammar: [],
@@ -284,89 +287,119 @@
     }
   }
 
-  /** Cập nhật nhãn nút Chọn bài tự do trên thanh Topbar & Sidebar
-   *  Lưu ý kiến trúc: Khi mới chỉ có 1 cấp độ có status === "ready" (hiện tại là HSK 1),
-   *  thanh chuyển cấp độ HSK 2/3/4 sẽ tự động ẩn để giao diện gọn gàng. Khi sau này
-   *  bật thêm cấp độ mới sang "ready" trong data/courses.json, thanh chọn cấp sẽ tự hiện!
-   */
-  function getReadyCourses() {
-    return (HSKHub.state.courses || []).filter((c) => c.status === "ready");
+  /** Cập nhật nhãn nút Chọn bài trên thanh Topbar & Tên bộ sách ở chân Sidebar */
+  function getVisibleBooks() {
+    return (HSKHub.state.loadedBooks || []).slice();
+  }
+
+  function getActiveBook() {
+    const visible = getVisibleBooks();
+    const savedBid = HSKHub.storage.getActiveBookId();
+    return (
+      HSKHub.state.activeBook ||
+      visible.find((b) => b.id === savedBid) ||
+      visible[0] || {
+        id: "B01",
+        code: "Quyển 1",
+        levelBadge: "Nhập môn",
+        titleVi: "Tiếng Trung Nhập Môn – Quyển 1",
+        shortTitleVi: "Nhập Môn – Quyển 1",
+        titleZh: "中文入门 · 第一册",
+        dataset: { lessons: [], vocabulary: [], grammar: [], reading: [], exercises: [] }
+      }
+    );
+  }
+
+  /** Kiểm tra một mục dữ liệu có thuộc bài học đang chọn ("ALL" hoặc "<lessonId>") hay không */
+  function matchesLessonScope(item, scopeVal) {
+    if (!scopeVal || scopeVal === "ALL") return true;
+    if (!item) return false;
+    const sc = String(scopeVal);
+    if (Array.isArray(item.appearInLessons)) {
+      return item.appearInLessons.includes(sc) || item.lessonId === sc;
+    }
+    if (item.lessonId) return item.lessonId === sc;
+    if (item.id) return item.id === sc;
+    return false;
+  }
+
+  /** Mô tả ngắn gọn phạm vi bài học đang chọn trong đầu sách hiện tại */
+  function describeLessonScope(scopeVal) {
+    const activeBook = getActiveBook();
+    if (!scopeVal || scopeVal === "ALL") {
+      return {
+        shortLabel: "Tất cả bài",
+        fullLabel: `Tất cả ${HSKHub.state.lessons.length} bài · ${activeBook.titleVi}`
+      };
+    }
+
+    const lessonObj = (HSKHub.state.lessons || []).find((l) => l.id === scopeVal);
+    if (lessonObj) {
+      return {
+        shortLabel: `Bài ${lessonObj.number}`,
+        fullLabel: `Bài ${lessonObj.number}: ${lessonObj.titleZh} – ${lessonObj.titleVi}`
+      };
+    }
+
+    return {
+      shortLabel: "Chọn bài",
+      fullLabel: "Chọn bài học"
+    };
+  }
+
+  /** Tạo danh sách <option> bài học của đầu sách đang chọn */
+  function renderLessonSelectOptionsHtml(selectedScope, extraOpts) {
+    const opts = extraOpts || {};
+    const lessons = HSKHub.state.lessons || [];
+    const sc = selectedScope || "ALL";
+
+    let html = `<option value="ALL" ${sc === "ALL" ? "selected" : ""}>Tất cả ${lessons.length} bài</option>`;
+
+    if (opts.includeCustom) {
+      html += `<option value="CUSTOM" ${sc === "CUSTOM" ? "selected" : ""}>Chọn nhiều bài...</option>`;
+    }
+
+    lessons.forEach((l) => {
+      const suffix = opts.withVi ? ` – ${escapeHtml(l.titleVi)}` : "";
+      html += `<option value="${l.id}" ${sc === l.id ? "selected" : ""}>Bài ${l.number}: ${escapeHtml(l.titleZh)}${suffix}</option>`;
+    });
+
+    if (opts.includeFlashcardExtras) {
+      html += `<option value="REVIEW" ${sc === "REVIEW" ? "selected" : ""}>Đang học & Cần ôn</option>`;
+      html += `<option value="FAV" ${sc === "FAV" ? "selected" : ""}>★ Từ vựng Yêu thích</option>`;
+    }
+
+    return html;
+  }
+
+  /** Tạo dải nút chọn nhanh (pills) theo bài học của đầu sách đang chọn */
+  function renderLessonPillsHtml(selectedScope, dataAttrName) {
+    const lessons = HSKHub.state.lessons || [];
+    const sc = selectedScope || "ALL";
+
+    let html = `<button type="button" class="lesson-pill ${sc === "ALL" ? "is-active" : ""}" ${dataAttrName}="ALL">Tất cả bài</button>`;
+    lessons.forEach((l) => {
+      html += `<button type="button" class="lesson-pill ${sc === l.id ? "is-active" : ""}" ${dataAttrName}="${l.id}" title="${escapeHtml(l.titleZh)} – ${escapeHtml(l.titleVi)}">Bài ${l.number}</button>`;
+    });
+    return html;
   }
 
   function refreshCourseAndLessonChrome() {
-    const course = getActiveCourse();
-    const readyCourses = getReadyCourses();
-    const hasMultipleReadyCourses = readyCourses.length > 1;
+    const activeBook = getActiveBook();
     const stats = HSKHub.storage.getSummaryStats();
     const activeLessonId = stats.lastActiveLesson;
-    const lessonObj = (HSKHub.state.lessons || []).find((l) => l.id === activeLessonId);
 
     const pickerLabel = document.getElementById("quick-lesson-picker-label");
     if (pickerLabel) {
-      const prefix = hasMultipleReadyCourses ? `${course.shortLabel || course.code} · ` : "";
-      if (activeLessonId === "ALL") {
-        pickerLabel.textContent = `${prefix}Tất cả bài`;
-      } else if (lessonObj) {
-        pickerLabel.textContent = `${prefix}Bài ${lessonObj.number}`;
-      } else {
-        pickerLabel.textContent = `${prefix}Chọn bài`;
-      }
+      const desc = describeLessonScope(activeLessonId);
+      pickerLabel.textContent = desc.shortLabel;
     }
 
-    const footerRange = document.getElementById("sidebar-footer-range");
-    const footerLevel = document.getElementById("sidebar-footer-level");
-    if (footerRange) {
-      const lessons = HSKHub.state.lessons || [];
-      if (lessons.length > 0) {
-        footerRange.textContent = `${course.titleZh} · Bài ${lessons[0].number} – ${lessons[lessons.length - 1].number}`;
-      } else {
-        footerRange.textContent = course.lessonRangeLabel || course.titleVi;
-      }
-    }
-    if (footerLevel) {
-      footerLevel.textContent = course.code;
-    }
-
-    const switcher = document.getElementById("sidebar-course-switcher");
-    if (switcher) {
-      if (!hasMultipleReadyCourses) {
-        switcher.style.display = "none";
-        switcher.innerHTML = "";
-      } else {
-        switcher.style.display = "grid";
-        switcher.style.gridTemplateColumns = `repeat(${Math.min(4, readyCourses.length)}, 1fr)`;
-        switcher.innerHTML = readyCourses
-          .map((c) => {
-            const isCurrent = c.id === course.id;
-            return `<button type="button" class="level-chip ${isCurrent ? "is-active" : ""}" data-switch-course="${c.id}" title="${escapeHtml(c.titleVi)}">
-              ${escapeHtml(c.shortLabel || c.code)}
-            </button>`;
-          })
-          .join("");
-
-        switcher.querySelectorAll("[data-switch-course]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const cid = btn.getAttribute("data-switch-course");
-            handleCourseSwitchRequest(cid);
-          });
-        });
-      }
+    const sidebarBookNameEl = document.getElementById("sidebar-book-name");
+    if (sidebarBookNameEl) {
+      sidebarBookNameEl.textContent = activeBook.titleVi;
     }
   }
-
-  HSKHub.utils = {
-    escapeHtml,
-    showToast,
-    refreshTopbarStreak,
-    refreshCourseAndLessonChrome,
-    formatPinyinHtml,
-    renderInteractiveChineseHtml,
-    showWordPopover,
-    closeWordPopover,
-    formatLessonZhNumber,
-    getLessonNumber,
-    getActiveCourse
-  };
 
   /* ========================================================================
      2. ĐIỀU KHIỂN SIDEBAR DI ĐỘNG
@@ -391,8 +424,87 @@
   }
 
   /* ========================================================================
-     3. TẢI DỮ LIỆU KIẾN THỨC ĐA CẤP ĐỘ TỪ ./data/courses.json (HSK 1, 2, 3, 4)
+     3. TẢI DỮ LIỆU KIẾN THỨC ĐA ĐẦU SÁCH TỪ ./data/books.json (CHỌN TỪNG QUYỂN)
      ======================================================================== */
+
+  function tagBookItems(bookMeta, rawDataset) {
+    const tag = (item) =>
+      Object.assign({}, item, {
+        bookId: bookMeta.id,
+        bookCode: bookMeta.code,
+        bookTitleVi: bookMeta.titleVi,
+        bookShortVi: bookMeta.shortTitleVi || bookMeta.code
+      });
+
+    return {
+      lessons: (rawDataset.lessons || []).map(tag),
+      vocabulary: (rawDataset.vocabulary || []).map(tag),
+      grammar: (rawDataset.grammar || []).map(tag),
+      reading: (rawDataset.reading || []).map(tag),
+      exercises: (rawDataset.exercises || []).map(tag)
+    };
+  }
+
+  /** Đồng bộ kho dữ liệu HSKHub.state theo duy nhất đầu sách đang được chọn */
+  function syncActiveBookDataset() {
+    const visibleBooks = getVisibleBooks();
+    if (!visibleBooks.length) return;
+
+    let activeBid = HSKHub.storage.getActiveBookId();
+    let activeBook = visibleBooks.find((b) => b.id === activeBid);
+    if (!activeBook) {
+      activeBook = visibleBooks[0];
+      activeBid = activeBook.id;
+      HSKHub.storage.setActiveBookId(activeBid);
+    }
+    HSKHub.state.activeBook = activeBook;
+
+    const ds = activeBook.dataset;
+    HSKHub.state.lessons = ds.lessons.slice();
+    HSKHub.state.vocabulary = ds.vocabulary.slice();
+    HSKHub.state.grammar = ds.grammar.slice();
+    HSKHub.state.reading = ds.reading.slice();
+    HSKHub.state.exercises = ds.exercises.slice();
+
+    vocabLookupByHanzi = null;
+
+    // Đảm bảo bài học đang lưu thuộc quyển sách hiện tại (hoặc "ALL")
+    const meta = HSKHub.storage.getMeta();
+    const statsCur = HSKHub.storage.getSummaryStats();
+    const curScope = statsCur.lastActiveLesson || meta.lastActiveLesson || "L02";
+    const isValid = curScope === "ALL" || HSKHub.state.lessons.some((l) => l.id === curScope);
+
+    if (!isValid) {
+      const savedForBook =
+        meta.activeLessonsByBook &&
+        meta.activeLessonsByBook[activeBook.id] &&
+        HSKHub.state.lessons.some((l) => l.id === meta.activeLessonsByBook[activeBook.id])
+          ? meta.activeLessonsByBook[activeBook.id]
+          : HSKHub.state.lessons[0]
+          ? HSKHub.state.lessons[0].id
+          : "ALL";
+      HSKHub.storage.setLastActiveLesson(savedForBook, getActiveCourse().id);
+    }
+  }
+
+  function switchActiveBook(bookId, rerenderRoute) {
+    const visible = getVisibleBooks();
+    const target = visible.find((b) => b.id === bookId);
+    if (!target) return;
+    HSKHub.storage.setActiveBookId(target.id);
+    syncActiveBookDataset();
+    refreshCourseAndLessonChrome();
+    showToast(`Đã chọn đầu sách: ${target.titleVi}`);
+    if (rerenderRoute) {
+      const cur = HSKHub.router.getCurrentRoute();
+      if (cur.path === "/dashboard") {
+        const container = document.getElementById("app-view");
+        if (container) renderDashboard(container);
+      } else {
+        selectLessonFreely("ALL");
+      }
+    }
+  }
 
   async function loadCoursesRegistry() {
     try {
@@ -422,24 +534,38 @@
     }
   }
 
-  async function loadCourseKnowledgeData(courseId) {
-    if (!HSKHub.state.courses.length) {
-      await loadCoursesRegistry();
+  async function loadBooksRegistry() {
+    try {
+      const res = await fetch("./data/books.json");
+      if (!res.ok) throw new Error("Fallback default B01");
+      const doc = await res.json();
+      HSKHub.state.books = Array.isArray(doc.books) ? doc.books : [];
+    } catch (_) {
+      HSKHub.state.books = [
+        {
+          id: "B01",
+          code: "Quyển 1",
+          levelBadge: "Nhập môn",
+          titleVi: "Tiếng Trung Nhập Môn – Quyển 1",
+          shortTitleVi: "Nhập Môn – Quyển 1",
+          titleZh: "中文入门 · 第一册",
+          status: "ready",
+          dataFiles: {
+            lessons: "./data/lessons.json",
+            vocabulary: "./data/vocabulary.json",
+            grammar: "./data/grammar.json",
+            reading: "./data/reading.json",
+            exercises: "./data/exercises.json",
+            strokes: "./data/strokes.json"
+          }
+        }
+      ];
     }
-    let course = HSKHub.state.courses.find((c) => c.id === courseId && c.status === "ready");
-    if (!course) {
-      course = HSKHub.state.courses.find((c) => c.status === "ready") || HSKHub.state.courses[0];
-    }
+  }
 
-    const files = course.dataFiles;
-    const endpoints = [
-      files.lessons,
-      files.vocabulary,
-      files.grammar,
-      files.reading,
-      files.exercises
-    ];
-
+  async function fetchSingleBookDataset(bookMeta) {
+    const files = bookMeta.dataFiles;
+    const endpoints = [files.lessons, files.vocabulary, files.grammar, files.reading, files.exercises];
     const responses = await Promise.all(
       endpoints.map((url) =>
         fetch(url).then((res) => {
@@ -448,32 +574,50 @@
         })
       )
     );
+    return tagBookItems(bookMeta, {
+      lessons: responses[0].lessons || [],
+      vocabulary: responses[1].items || [],
+      grammar: responses[2].items || [],
+      reading: responses[3].items || [],
+      exercises: responses[4].items || []
+    });
+  }
 
-    HSKHub.state.activeCourse = course;
-    HSKHub.state.lessons = responses[0].lessons || [];
-    HSKHub.state.vocabulary = responses[1].items || [];
-    HSKHub.state.grammar = responses[2].items || [];
-    HSKHub.state.reading = responses[3].items || [];
-    HSKHub.state.exercises = responses[4].items || [];
-    HSKHub.state.loaded = true;
-    vocabLookupByHanzi = null; // Tạo lại bảng tra nhanh từ điển cho cấp độ mới
-
-    // Đảm bảo bài đang chọn hợp lệ với cấp độ hiện tại (hoặc chế độ ALL tự do)
-    const savedLesson = HSKHub.storage.getActiveLessonForCourse(course.id);
-    const validLesson =
-      savedLesson === "ALL" || HSKHub.state.lessons.some((l) => l.id === savedLesson);
-    if (!validLesson && HSKHub.state.lessons[0]) {
-      HSKHub.storage.setLastActiveLesson(HSKHub.state.lessons[0].id, course.id);
+  async function loadCourseKnowledgeData(courseId) {
+    if (!HSKHub.state.courses.length) {
+      await loadCoursesRegistry();
     }
+    if (!HSKHub.state.books.length) {
+      await loadBooksRegistry();
+    }
+
+    let course = HSKHub.state.courses.find((c) => c.id === courseId && c.status === "ready");
+    if (!course) {
+      course = HSKHub.state.courses.find((c) => c.status === "ready") || HSKHub.state.courses[0];
+    }
+    HSKHub.state.activeCourse = course;
+
+    const readyBooks = HSKHub.state.books.filter((b) => b.status === "ready");
+    const booksToLoad = readyBooks.length > 0 ? readyBooks : HSKHub.state.books.slice(0, 1);
+
+    const loadedBooks = await Promise.all(
+      booksToLoad.map(async (bMeta) => {
+        const dataset = await fetchSingleBookDataset(bMeta);
+        return Object.assign({}, bMeta, { dataset });
+      })
+    );
+
+    HSKHub.state.loadedBooks = loadedBooks;
+    HSKHub.state.loaded = true;
+
+    syncActiveBookDataset();
   }
 
   async function handleCourseSwitchRequest(courseId) {
     const target = HSKHub.state.courses.find((c) => c.id === courseId);
     if (!target) return;
     if (target.status !== "ready") {
-      showToast(
-        `${target.code} đã được dựng sẵn khung dữ liệu mở rộng (${target.dataFiles.lessons}). Chỉ cần nạp file JSON và bật status "ready" là học được ngay!`
-      );
+      showToast(`${target.code} đang ở trạng thái chờ bổ sung dữ liệu.`);
       return;
     }
     if (HSKHub.state.activeCourse && HSKHub.state.activeCourse.id === target.id) return;
@@ -485,14 +629,14 @@
         HSKHub.writing.resetStrokesCache();
       }
       refreshCourseAndLessonChrome();
-      showToast(`Đã chuyển sang cấp độ ${target.titleVi}!`);
+      showToast(`Đã chuyển sang ${target.titleVi}!`);
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     } catch (err) {
       showToast(`Chưa thể nạp dữ liệu ${target.code}: ${err.message}`);
     }
   }
 
-  /** Nhảy tự do tới bất kỳ bài học nào (hoặc ALL = Học tự do tất cả bài) */
+  /** Nhảy tự do tới bất kỳ bài học nào trong đầu sách hiện tại (hoặc "ALL") */
   function selectLessonFreely(lessonId, jumpRoute) {
     const course = getActiveCourse();
     HSKHub.storage.setLastActiveLesson(lessonId, course.id);
@@ -524,6 +668,27 @@
     }
   }
 
+  HSKHub.utils = {
+    escapeHtml,
+    showToast,
+    refreshTopbarStreak,
+    refreshCourseAndLessonChrome,
+    formatPinyinHtml,
+    renderInteractiveChineseHtml,
+    showWordPopover,
+    closeWordPopover,
+    formatLessonZhNumber,
+    getLessonNumber,
+    getActiveCourse,
+    getVisibleBooks,
+    getActiveBook,
+    switchActiveBook,
+    matchesLessonScope,
+    describeLessonScope,
+    renderLessonSelectOptionsHtml,
+    renderLessonPillsHtml
+  };
+
   /* ========================================================================
      4. GIAO DIỆN DASHBOARD – TRANG CHỦ (今日学习)
      ======================================================================== */
@@ -546,71 +711,158 @@
     return `${weekdays[now.getDay()]}, ngày ${d} tháng ${m} năm ${y} · ${y}年${m}月${d}号 ${zhWeekdays[now.getDay()]}`;
   }
 
+  /** Tính tiến độ học từ vựng riêng của từng đầu sách */
+  function computeBookProgressSummary(bookEntry) {
+    const ds = (bookEntry && bookEntry.dataset) || { lessons: [], vocabulary: [], grammar: [], reading: [], exercises: [] };
+    const vocabProg = HSKHub.storage.readKey("vocabularyProgress") || {};
+    const totalWords = ds.vocabulary.length;
+    let learned = 0;
+    let mastered = 0;
+    ds.vocabulary.forEach((w) => {
+      const entry = vocabProg[w.id];
+      if (entry && entry.status && entry.status !== "new") learned++;
+      if (entry && entry.status === "mastered") mastered++;
+    });
+    const pct = totalWords > 0 ? Math.min(100, Math.round((learned / totalWords) * 100)) : 0;
+    return {
+      lessonsCount: ds.lessons.length,
+      totalWords,
+      grammarCount: ds.grammar.length,
+      readingCount: ds.reading.length,
+      exercisesCount: ds.exercises.length,
+      learned,
+      mastered,
+      pct
+    };
+  }
+
+  /** Vẽ thẻ một bài học đơn lẻ dùng chung cho cả Kiểu 1 (Accordion) và Kiểu 2 (Bookshelf) */
+  function renderSingleLessonCardHtml(lesson, activeScopeId) {
+    const isCurrent = activeScopeId === lesson.id;
+    const pinyinBadge =
+      lesson.defaultPinyinMode === "none"
+        ? "Hội thoại ẩn Pinyin"
+        : lesson.defaultPinyinMode === "partial" || lesson.defaultPinyinMode === "mixed"
+        ? "Pinyin từ mới"
+        : "Đầy đủ Pinyin";
+
+    return `
+      <article class="book-card lesson-card ${isCurrent ? "book-card--accent-left" : ""}">
+        <div>
+          <div class="lesson-card-header">
+            <span class="lesson-num-badge">${formatLessonZhNumber(lesson.number)} · Bài ${lesson.number}</span>
+            <span class="badge ${isCurrent ? "badge-cinnabar" : "badge-bronze"}">
+              ${isCurrent ? "Đang ghim học" : pinyinBadge}
+            </span>
+          </div>
+
+          <h3 class="lesson-title-zh">${escapeHtml(lesson.titleZh)}</h3>
+          <div class="lesson-title-pinyin">${escapeHtml(lesson.titlePinyin)}</div>
+          <div class="lesson-title-vi">${escapeHtml(lesson.titleVi)}</div>
+          <p class="lesson-summary" style="margin-top: 0.5rem;">${escapeHtml(lesson.summaryVi)}</p>
+        </div>
+
+        <div>
+          <div class="lesson-counts-row">
+            <span class="lesson-count-chip"><strong>${lesson.counts.vocabulary}</strong> từ</span>
+            <span class="lesson-count-chip"><strong>${lesson.counts.grammar}</strong> ngữ pháp</span>
+            <span class="lesson-count-chip"><strong>${lesson.counts.dialogues}</strong> hội thoại</span>
+            <span class="lesson-count-chip"><strong>${lesson.counts.exercises}</strong> bài tập</span>
+          </div>
+
+          <div class="lesson-card-actions" style="margin-top: 0.85rem; flex-wrap:wrap;">
+            <a href="#/vocabulary?lesson=${lesson.id}" class="btn btn-primary btn-sm" data-quick-save-lesson="${lesson.id}">
+              Từ vựng
+            </a>
+            <a href="#/flashcard?lesson=${lesson.id}" class="btn btn-bronze btn-sm" data-quick-save-lesson="${lesson.id}">
+              Flashcard
+            </a>
+            <a href="#/grammar?lesson=${lesson.id}" class="btn btn-secondary btn-sm" data-quick-save-lesson="${lesson.id}">
+              Ngữ pháp
+            </a>
+            <a href="#/writing?lesson=${lesson.id}" class="btn btn-secondary btn-sm" data-quick-save-lesson="${lesson.id}">
+              Viết
+            </a>
+            <a href="#/reading?lesson=${lesson.id}" class="btn btn-secondary btn-sm" data-quick-save-lesson="${lesson.id}">
+              Đọc
+            </a>
+            <button type="button" class="btn btn-icon btn-sm" data-speak="${escapeHtml(lesson.titleZh)}" aria-label="Nghe phát âm tiêu đề ${escapeHtml(lesson.titleZh)}" title="Nghe đọc tiêu đề">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>`;
+  }
+
   function renderDashboard(container) {
     const stats = HSKHub.storage.getSummaryStats();
     const course = getActiveCourse();
+    const activeBook = getActiveBook();
     const greeting = getGreetingByHour();
     const totalLessons = HSKHub.state.lessons.length;
     const totalVocab = HSKHub.state.vocabulary.length;
     const totalGrammar = HSKHub.state.grammar.length;
     const totalReading = HSKHub.state.reading.length;
 
-    const isFreeAllMode = stats.lastActiveLesson === "ALL";
+    const rawScope = stats.lastActiveLesson || "ALL";
+    const isFreeAllMode = rawScope === "ALL";
     const activeLesson = isFreeAllMode
       ? null
-      : HSKHub.state.lessons.find((l) => l.id === stats.lastActiveLesson) || HSKHub.state.lessons[0];
+      : HSKHub.state.lessons.find((l) => l.id === rawScope) || HSKHub.state.lessons[0];
 
     const scopeParam = isFreeAllMode || !activeLesson ? "ALL" : activeLesson.id;
-    const scopeShortLabel = isFreeAllMode || !activeLesson ? "Tất cả bài" : `Bài ${activeLesson.number}`;
-
     const goalPct = Math.min(100, Math.round((stats.todayWordsStudied / stats.dailyGoalWords) * 100));
     const goalOptions = [5, 10, 15, 20];
 
+    const encodedScope = encodeURIComponent(scopeParam);
     const modules = [
       {
-        route: `#/vocabulary?lesson=${scopeParam}`,
+        route: `#/vocabulary?lesson=${encodedScope}`,
         zh: "词汇",
         title: "Từ vựng",
         desc: `${totalVocab} từ vựng chuẩn hóa, tìm kiếm Hán tự, Pinyin, nghĩa & phát âm.`,
         icon: `<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>`
       },
       {
-        route: `#/flashcard?lesson=${scopeParam}`,
+        route: `#/flashcard?lesson=${encodedScope}`,
         zh: "闪卡",
         title: "Flashcard & 6 Chế độ",
         desc: "Lật thẻ, nhận diện nghĩa, nhớ Hán tự, chọn Pinyin, nghe & gõ chữ.",
         icon: `<rect x="2" y="6" width="16" height="12" rx="2"></rect><path d="M6 2h14a2 2 0 0 1 2 2v10"></path>`
       },
       {
-        route: `#/grammar?lesson=${scopeParam}`,
+        route: `#/grammar?lesson=${encodedScope}`,
         zh: "语法",
         title: "Ngữ pháp",
         desc: `${totalGrammar} chủ điểm công thức, câu mẫu khẳng định/phủ định & bài tập áp dụng nhanh.`,
         icon: `<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>`
       },
       {
-        route: `#/writing?lesson=${scopeParam}`,
+        route: `#/writing?lesson=${encodedScope}`,
         zh: "汉字",
         title: "Luyện viết Hán tự",
         desc: "Ô Mễ tự cách, chấm bút thuận tự khớp nét Khải thư & tự viết nhớ từ.",
         icon: `<path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>`
       },
       {
-        route: `#/reading?lesson=${scopeParam}`,
+        route: `#/reading?lesson=${encodedScope}`,
         zh: "阅读对话",
         title: "Luyện đọc Hội thoại",
         desc: `${totalReading} bài hội thoại theo tiến độ giáo trình kèm nút bật/tắt Pinyin & Dịch nghĩa.`,
         icon: `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>`
       },
       {
-        route: `#/practice?lesson=${scopeParam}`,
+        route: `#/practice?lesson=${encodedScope}`,
         zh: "综合练习",
         title: "Luyện tập củng cố",
         desc: `${HSKHub.state.exercises.length} bài tập nối câu, điền khuyết, xếp câu & dịch Việt–Trung.`,
         icon: `<path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>`
       },
       {
-        route: `#/game?lesson=${scopeParam}`,
+        route: `#/game?lesson=${encodedScope}`,
         zh: "词汇海洋",
         title: "Trò chơi gõ từ",
         desc: "Gõ Pinyin không dấu đẩy lùi đàn cá mập, rèn tốc độ phản xạ & nghe phát âm.",
@@ -632,15 +884,23 @@
       }
     ];
 
+    const heroDescHtml =
+      isFreeAllMode || !activeLesson
+        ? `Đang học <strong>${escapeHtml(activeBook.titleVi)}</strong> · tổng hợp ${totalLessons} bài học, ${totalVocab} từ vựng, ${totalGrammar} ngữ pháp và ${totalReading} hội thoại.`
+        : `<strong>${formatLessonZhNumber(activeLesson.number)} · ${escapeHtml(activeLesson.titleZh)}</strong> — ${escapeHtml(activeLesson.titleVi)}. ${escapeHtml(activeLesson.summaryVi)}`;
+
     container.innerHTML = `
       <div class="dashboard-stack">
-        <!-- KHU VỰC NỔI BẬT: 今日学习 (HỌC TẬP HÔM NAY – TỰ CHỌN BÀI KHÔNG BẮT BUỘC THỨ TỰ) -->
+        <!-- KHU VỰC NỔI BẬT: 今日学习 -->
         <section class="hero-today" aria-labelledby="hero-today-heading">
           <div class="hero-watermark" aria-hidden="true">学</div>
 
           <div class="hero-left">
             <div class="hero-greeting-meta">
               <span class="seal-tag">今日学习</span>
+              <button type="button" class="active-book-pill-btn" data-open-book-picker title="Đổi đầu sách">
+                <span>${escapeHtml(activeBook.titleVi)}</span>
+              </button>
               <span class="hero-date">${escapeHtml(formatCurrentDateVi())}</span>
             </div>
 
@@ -653,46 +913,34 @@
               <label for="hero-free-lesson-select" style="font-size:0.88rem; font-weight:700; color:var(--text-secondary);">
                 Bài học:
               </label>
-              <select id="hero-free-lesson-select" class="select-control hero-lesson-select" style="width:auto; min-width:240px; font-weight:600;">
-                <option value="ALL" ${isFreeAllMode ? "selected" : ""}>Tất cả ${totalLessons} bài</option>
-                ${HSKHub.state.lessons
-                  .map(
-                    (l) =>
-                      `<option value="${l.id}" ${!isFreeAllMode && activeLesson && activeLesson.id === l.id ? "selected" : ""}>Bài ${l.number}: ${escapeHtml(l.titleZh)} – ${escapeHtml(l.titleVi)}</option>`
-                  )
-                  .join("")}
+              <select id="hero-free-lesson-select" class="select-control hero-lesson-select" style="width:auto; min-width:250px; font-weight:600;">
+                ${renderLessonSelectOptionsHtml(scopeParam, { withVi: true })}
               </select>
             </div>
 
-            <p class="hero-desc">
-              ${
-                isFreeAllMode || !activeLesson
-                  ? `Tổng hợp toàn bộ <strong>${totalLessons} bài học</strong> · ${totalVocab} từ vựng, ${totalGrammar} chủ điểm ngữ pháp và ${totalReading} bài hội thoại.`
-                  : `<strong>${formatLessonZhNumber(activeLesson.number)} · ${escapeHtml(activeLesson.titleZh)}</strong> — ${escapeHtml(activeLesson.titleVi)}. ${escapeHtml(activeLesson.summaryVi)}`
-              }
-            </p>
+            <p class="hero-desc">${heroDescHtml}</p>
 
             <div class="hero-actions">
-              <a href="#/vocabulary?lesson=${scopeParam}" class="btn btn-primary">
+              <a href="#/vocabulary?lesson=${encodedScope}" class="btn btn-primary">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <polygon points="5 3 19 12 5 21 5 3"></polygon>
                 </svg>
                 <span>Từ vựng</span>
               </a>
 
-              <a href="#/flashcard?lesson=${scopeParam}" class="btn btn-bronze">
+              <a href="#/flashcard?lesson=${encodedScope}" class="btn btn-bronze">
                 <span>Flashcard</span>
               </a>
 
-              <a href="#/writing?lesson=${scopeParam}" class="btn btn-secondary">
+              <a href="#/writing?lesson=${encodedScope}" class="btn btn-secondary">
                 <span>Luyện viết</span>
               </a>
 
-              <a href="#/grammar?lesson=${scopeParam}" class="btn btn-secondary">
+              <a href="#/grammar?lesson=${encodedScope}" class="btn btn-secondary">
                 <span>Ngữ pháp</span>
               </a>
 
-              <a href="#/game?lesson=${scopeParam}" class="btn btn-secondary">
+              <a href="#/game?lesson=${encodedScope}" class="btn btn-secondary">
                 <span>Trò chơi</span>
               </a>
             </div>
@@ -707,7 +955,7 @@
             <div>
               <div class="goal-stats-row">
                 <span>Từ vựng học trong ngày</span>
-                <span><strong class="goal-number">${stats.todayWordsStudied}</strong> / ${stats.dailyGoalWords} từ (${goalPct}%)</span>
+                <span><strong class="goal-number">${stats.todayWordsStudied}</strong> / ${stats.dailyGoalWords} từ · ${goalPct}%</span>
               </div>
               <div class="progress-track" role="progressbar" aria-valuenow="${goalPct}" aria-valuemin="0" aria-valuemax="100">
                 <div class="progress-fill" style="width: ${goalPct}%;"></div>
@@ -748,7 +996,7 @@
                 <span class="stat-hanzi-badge" aria-hidden="true">法</span>
               </div>
               <div class="stat-value">${stats.completedGrammar} <span class="stat-total">/ ${totalGrammar}</span></div>
-              <div class="stat-caption">Phân bổ từ Bài 2 đến Bài 12</div>
+              <div class="stat-caption">${escapeHtml(activeBook.shortTitleVi || activeBook.titleVi)}</div>
             </div>
 
             <div class="book-card stat-card">
@@ -766,7 +1014,7 @@
                 <span class="stat-hanzi-badge" aria-hidden="true">温</span>
               </div>
               <div class="stat-value">${stats.reviewQueueCount}</div>
-              <div class="stat-caption">Lặp lại ngắt quãng (SRS) & câu sai</div>
+              <div class="stat-caption">Lặp lại ngắt quãng & câu sai</div>
             </div>
           </div>
         </section>
@@ -849,103 +1097,51 @@
                    </div>`
                 : `<div class="empty-state-box">
                      <p>Bạn chưa thực hiện bài luyện tập nào.</p>
-                     <a href="#/practice?lesson=${scopeParam}" class="btn btn-secondary btn-sm">Xem ${HSKHub.state.exercises.length} bài luyện tập</a>
+                     <a href="#/practice?lesson=${encodedScope}" class="btn btn-secondary btn-sm">Xem ${HSKHub.state.exercises.length} bài luyện tập</a>
                    </div>`
             }
           </div>
         </section>
 
-        <!-- DANH MỤC BÀI HỌC -->
+        <!-- DANH MỤC BÀI HỌC CỦA ĐẦU SÁCH ĐANG CHỌN -->
         <section aria-labelledby="lessons-roadmap-heading">
-          <div class="section-header">
+          <div class="section-header" style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); flex-wrap:wrap;">
             <div class="section-title-group">
               <h2 class="section-title" id="lessons-roadmap-heading">Danh mục ${totalLessons} bài học</h2>
               <span class="section-title-zh">课程目录</span>
             </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-book-picker>
+              <span>${escapeHtml(activeBook.titleVi)}</span>
+            </button>
           </div>
 
           <div class="lessons-grid">
-            ${HSKHub.state.lessons
-              .map((lesson) => {
-                const isCurrent = !isFreeAllMode && activeLesson && lesson.id === activeLesson.id;
-                const pinyinBadge =
-                  lesson.defaultPinyinMode === "none"
-                    ? "Hội thoại ẩn Pinyin"
-                    : lesson.defaultPinyinMode === "partial" || lesson.defaultPinyinMode === "mixed"
-                    ? "Pinyin từ mới"
-                    : "Đầy đủ Pinyin";
-                return `
-                  <article class="book-card lesson-card ${isCurrent ? "book-card--accent-left" : ""}">
-                    <div>
-                      <div class="lesson-card-header">
-                        <span class="lesson-num-badge">${formatLessonZhNumber(lesson.number)} · Bài ${lesson.number}</span>
-                        <span class="badge ${isCurrent ? "badge-cinnabar" : "badge-bronze"}">
-                          ${isCurrent ? "Đang ghim học" : pinyinBadge}
-                        </span>
-                      </div>
-
-                      <h3 class="lesson-title-zh">${escapeHtml(lesson.titleZh)}</h3>
-                      <div class="lesson-title-pinyin">${escapeHtml(lesson.titlePinyin)}</div>
-                      <div class="lesson-title-vi">${escapeHtml(lesson.titleVi)}</div>
-                      <p class="lesson-summary" style="margin-top: 0.5rem;">${escapeHtml(lesson.summaryVi)}</p>
-                    </div>
-
-                    <div>
-                      <div class="lesson-counts-row">
-                        <span class="lesson-count-chip"><strong>${lesson.counts.vocabulary}</strong> từ</span>
-                        <span class="lesson-count-chip"><strong>${lesson.counts.grammar}</strong> ngữ pháp</span>
-                        <span class="lesson-count-chip"><strong>${lesson.counts.dialogues}</strong> hội thoại</span>
-                        <span class="lesson-count-chip"><strong>${lesson.counts.exercises}</strong> bài tập</span>
-                      </div>
-
-                      <div class="lesson-card-actions" style="margin-top: 0.85rem; flex-wrap:wrap;">
-                        <a href="#/vocabulary?lesson=${lesson.id}" class="btn btn-primary btn-sm" data-quick-save-lesson="${lesson.id}">
-                          Từ vựng
-                        </a>
-                        <a href="#/flashcard?lesson=${lesson.id}" class="btn btn-bronze btn-sm" data-quick-save-lesson="${lesson.id}">
-                          Flashcard
-                        </a>
-                        <a href="#/grammar?lesson=${lesson.id}" class="btn btn-secondary btn-sm" data-quick-save-lesson="${lesson.id}">
-                          Ngữ pháp
-                        </a>
-                        <a href="#/writing?lesson=${lesson.id}" class="btn btn-secondary btn-sm" data-quick-save-lesson="${lesson.id}">
-                          Viết
-                        </a>
-                        <a href="#/reading?lesson=${lesson.id}" class="btn btn-secondary btn-sm" data-quick-save-lesson="${lesson.id}">
-                          Đọc
-                        </a>
-                        <button type="button" class="btn btn-icon btn-sm" data-speak="${escapeHtml(lesson.titleZh)}" aria-label="Nghe phát âm tiêu đề ${escapeHtml(lesson.titleZh)}" title="Nghe đọc tiêu đề">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                  </article>`;
-              })
-              .join("")}
+            ${HSKHub.state.lessons.map((lesson) => renderSingleLessonCardHtml(lesson, scopeParam)).join("")}
           </div>
         </section>
       </div>
     `;
 
-    // Chọn bài tự do ngay từ hộp select trên Hero
+    // Chọn bài học ngay từ hộp select trên Hero
     const heroLessonSelect = container.querySelector("#hero-free-lesson-select");
     if (heroLessonSelect) {
       heroLessonSelect.addEventListener("change", () => {
         const lid = heroLessonSelect.value;
         HSKHub.storage.setLastActiveLesson(lid, course.id);
         refreshCourseAndLessonChrome();
-        if (lid === "ALL") {
-          showToast(`Đã chọn tất cả ${totalLessons} bài.`);
-        } else {
-          const found = HSKHub.state.lessons.find((l) => l.id === lid);
-          showToast(`Đã chọn Bài ${found ? found.number : lid}: ${found ? found.titleZh : ""}`);
-        }
+        const desc = describeLessonScope(lid);
+        showToast(`Đã chọn: ${desc.fullLabel}`);
         renderDashboard(container);
       });
     }
+
+    container.querySelectorAll("[data-open-book-picker]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (typeof HSKHub.openBookPicker === "function") {
+          HSKHub.openBookPicker();
+        }
+      });
+    });
 
     container.querySelectorAll("[data-quick-save-lesson]").forEach((link) => {
       link.addEventListener("click", () => {
@@ -955,7 +1151,7 @@
       });
     });
 
-    // Gắn sự kiện tương tác trên Dashboard
+    // Gắn sự kiện định mức từ mỗi ngày
     container.querySelectorAll("[data-set-goal]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const goal = Number(btn.getAttribute("data-set-goal"));
@@ -1309,7 +1505,63 @@
       spotInput.addEventListener("input", () => renderSpotlightResults(spotInput.value));
     }
 
-    // Hộp Chọn tự do Bài học & Cấp độ HSK (#lesson-picker-modal)
+    // Cửa sổ Chọn đầu sách / Giáo trình (#book-picker-modal – Dạng lưới sản phẩm chỉ hiện Số thứ tự + Tên đầu sách)
+    const bookPickerModal = document.getElementById("book-picker-modal");
+    const bookPickerBody = document.getElementById("book-picker-body");
+    const sidebarBookBtn = document.getElementById("sidebar-book-picker-btn");
+    const bookPickerCloseBtn = document.getElementById("book-picker-close");
+
+    function closeBookPicker() {
+      if (!bookPickerModal) return;
+      bookPickerModal.classList.remove("is-open");
+      bookPickerModal.setAttribute("aria-hidden", "true");
+    }
+
+    function openBookPicker() {
+      if (!bookPickerModal || !bookPickerBody || !HSKHub.state.loaded) return;
+      const visibleBooks = getVisibleBooks();
+      const activeBook = getActiveBook();
+
+      bookPickerBody.innerHTML = `
+        <div class="book-product-grid">
+          ${visibleBooks
+            .map((book, idx) => {
+              const isCurr = book.id === activeBook.id;
+              return `
+                <button type="button" class="book-product-card ${isCurr ? "is-active" : ""}" data-pick-book="${book.id}">
+                  <div class="book-product-num-box">${idx + 1}</div>
+                  <div class="book-product-title">${escapeHtml(book.titleVi)}</div>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+
+      bookPickerBody.querySelectorAll("[data-pick-book]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const bid = btn.getAttribute("data-pick-book");
+          closeBookPicker();
+          closeMobileSidebar();
+          if (bid !== getActiveBook().id) {
+            switchActiveBook(bid, true);
+          }
+        });
+      });
+
+      bookPickerModal.classList.add("is-open");
+      bookPickerModal.setAttribute("aria-hidden", "false");
+    }
+
+    if (sidebarBookBtn) sidebarBookBtn.addEventListener("click", openBookPicker);
+    if (bookPickerCloseBtn) bookPickerCloseBtn.addEventListener("click", closeBookPicker);
+    if (bookPickerModal) {
+      bookPickerModal.addEventListener("click", (e) => {
+        if (e.target === bookPickerModal) closeBookPicker();
+      });
+    }
+
+    // Hộp Chọn tự do Bài học trong đầu sách đang mở (#lesson-picker-modal)
     const pickerModal = document.getElementById("lesson-picker-modal");
     const pickerBody = document.getElementById("lesson-picker-body");
     const pickerOpenBtn = document.getElementById("quick-lesson-picker-btn");
@@ -1323,83 +1575,48 @@
 
     function openLessonPicker() {
       if (!pickerModal || !pickerBody || !HSKHub.state.loaded) return;
-      const course = getActiveCourse();
-      const readyCourses = getReadyCourses();
-      const hasMultipleReadyCourses = readyCourses.length > 1;
+      const activeBook = getActiveBook();
       const activeLid = HSKHub.storage.getSummaryStats().lastActiveLesson;
 
       const pickerTitleEl = document.getElementById("lesson-picker-title");
       if (pickerTitleEl) {
-        pickerTitleEl.textContent = hasMultipleReadyCourses
-          ? "Chọn bài học & cấp độ"
-          : "Chọn bài học";
+        pickerTitleEl.textContent = "Chọn bài học";
       }
 
-      // Phần chọn cấp độ được giữ sẵn trong code nhưng tự động ẩn khi mới chỉ có 1 cấp độ ready
-      const courseSectionHtml = hasMultipleReadyCourses
-        ? `
-        <div>
-          <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.5rem;">
-            Chọn cấp độ giáo trình
-          </div>
-          <div class="picker-course-row">
-            ${readyCourses
-              .map((c) => {
-                const isCurr = c.id === course.id;
-                return `
-                  <button type="button" class="picker-course-card ${isCurr ? "is-active" : ""}" data-pick-course="${c.id}">
-                    <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
-                      <strong style="font-size:0.92rem; color:var(--text-primary); white-space:nowrap;">${escapeHtml(c.code)}</strong>
-                      <span class="badge badge-jade" style="white-space:nowrap; font-size:0.68rem; padding:2px 6px;">Đang mở</span>
-                    </div>
-                    <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:3px;">${escapeHtml(c.titleVi)}</div>
-                  </button>
-                `;
-              })
-              .join("")}
-          </div>
-        </div>`
-        : "";
-
       pickerBody.innerHTML = `
-        ${courseSectionHtml}
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; padding-bottom:0.5rem; border-bottom:1px solid var(--border-subtle);">
+          <strong style="font-size:0.92rem; color:var(--text-primary);">${escapeHtml(activeBook.titleVi)}</strong>
+          <button type="button" class="btn btn-secondary btn-sm" id="lesson-modal-switch-book">Đổi đầu sách</button>
+        </div>
 
-        <div>
-          <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.5rem;">
-            Danh sách bài học
-          </div>
-
-          <div class="picker-lesson-grid">
-            <button type="button" class="picker-lesson-btn ${activeLid === "ALL" ? "is-active" : ""}" data-pick-lesson="ALL">
-              <span class="badge badge-cinnabar">Toàn bộ</span>
-              <strong style="font-size:0.95rem; margin-top:2px;">Tất cả ${HSKHub.state.lessons.length} bài</strong>
-              <span style="font-size:0.78rem; color:var(--text-secondary);">${HSKHub.state.vocabulary.length} từ vựng</span>
-            </button>
-            ${HSKHub.state.lessons
-              .map((l) => {
-                const isCurr = activeLid === l.id;
-                return `
-                  <button type="button" class="picker-lesson-btn ${isCurr ? "is-active" : ""}" data-pick-lesson="${l.id}">
-                    <span style="font-size:0.75rem; font-weight:700; color:var(--accent-primary);">${formatLessonZhNumber(l.number)} · Bài ${l.number}</span>
-                    <strong style="font-family:var(--font-serif-zh); font-size:1.05rem;">${escapeHtml(l.titleZh)}</strong>
-                    <span style="font-size:0.8rem; color:var(--text-secondary);">${escapeHtml(l.titleVi)} · ${l.counts.vocabulary} từ</span>
-                  </button>
-                `;
-              })
-              .join("")}
-          </div>
+        <div class="picker-lesson-grid">
+          <button type="button" class="picker-lesson-btn ${activeLid === "ALL" ? "is-active" : ""}" data-pick-lesson="ALL">
+            <span class="badge badge-cinnabar">Trọn quyển</span>
+            <strong style="font-size:0.95rem; margin-top:2px;">Tất cả ${activeBook.dataset.lessons.length} bài</strong>
+            <span style="font-size:0.78rem; color:var(--text-secondary);">${activeBook.dataset.vocabulary.length} từ vựng</span>
+          </button>
+          ${activeBook.dataset.lessons
+            .map((l) => {
+              const isCurr = activeLid === l.id;
+              return `
+                <button type="button" class="picker-lesson-btn ${isCurr ? "is-active" : ""}" data-pick-lesson="${l.id}">
+                  <span style="font-size:0.75rem; font-weight:700; color:var(--accent-primary);">${formatLessonZhNumber(l.number)} · Bài ${l.number}</span>
+                  <strong style="font-family:var(--font-serif-zh); font-size:1.05rem;">${escapeHtml(l.titleZh)}</strong>
+                  <span style="font-size:0.8rem; color:var(--text-secondary);">${escapeHtml(l.titleVi)} · ${l.counts.vocabulary} từ</span>
+                </button>
+              `;
+            })
+            .join("")}
         </div>
       `;
 
-      pickerBody.querySelectorAll("[data-pick-course]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const cid = btn.getAttribute("data-pick-course");
-          if (cid !== course.id) {
-            await handleCourseSwitchRequest(cid);
-            openLessonPicker();
-          }
+      const switchBookInModalBtn = pickerBody.querySelector("#lesson-modal-switch-book");
+      if (switchBookInModalBtn) {
+        switchBookInModalBtn.addEventListener("click", () => {
+          closeLessonPicker();
+          openBookPicker();
         });
-      });
+      }
 
       pickerBody.querySelectorAll("[data-pick-lesson]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1429,6 +1646,7 @@
       }
       if (e.key === "Escape") {
         closeSpotlight();
+        closeBookPicker();
         closeLessonPicker();
         closeWordPopover();
         closeMobileSidebar();
@@ -1501,6 +1719,8 @@
     HSKHub.closeMobileSidebar = closeMobileSidebar;
     HSKHub.speak = speakChinese;
     HSKHub.switchCourse = handleCourseSwitchRequest;
+    HSKHub.switchBook = switchActiveBook;
+    HSKHub.openBookPicker = openBookPicker;
     HSKHub.selectLessonFreely = selectLessonFreely;
 
     HSKHub.router.start();

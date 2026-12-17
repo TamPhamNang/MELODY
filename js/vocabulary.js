@@ -260,13 +260,13 @@
             </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <a href="#/flashcard${filterState.lesson !== "ALL" ? `?lesson=${filterState.lesson}` : ""}" class="btn btn-primary btn-sm" id="vocab-to-flashcard-btn">
+            <a href="#/flashcard${filterState.lesson !== "ALL" ? `?lesson=${encodeURIComponent(filterState.lesson)}` : ""}" class="btn btn-primary btn-sm" id="vocab-to-flashcard-btn">
               Flashcard
             </a>
-            <a href="#/writing${filterState.lesson !== "ALL" ? `?lesson=${filterState.lesson}` : ""}" class="btn btn-bronze btn-sm" id="vocab-to-writing-btn">
+            <a href="#/writing${filterState.lesson !== "ALL" ? `?lesson=${encodeURIComponent(filterState.lesson)}` : ""}" class="btn btn-bronze btn-sm" id="vocab-to-writing-btn">
               Luyện viết
             </a>
-            <a href="#/game${filterState.lesson !== "ALL" ? `?lesson=${filterState.lesson}` : ""}" class="btn btn-secondary btn-sm" id="vocab-to-game-btn">
+            <a href="#/game${filterState.lesson !== "ALL" ? `?lesson=${encodeURIComponent(filterState.lesson)}` : ""}" class="btn btn-secondary btn-sm" id="vocab-to-game-btn">
               Trò chơi gõ từ
             </a>
           </div>
@@ -283,13 +283,7 @@
             </div>
 
             <select id="vocab-lesson-select" class="select-control" aria-label="Lọc theo bài học">
-              <option value="ALL">Tất cả ${totalLessons} bài</option>
-              ${HSKHub.state.lessons
-                .map(
-                  (l) =>
-                    `<option value="${l.id}" ${filterState.lesson === l.id ? "selected" : ""}>Bài ${l.number}: ${escapeHtml(l.titleZh)}</option>`
-                )
-                .join("")}
+              ${HSKHub.utils.renderLessonSelectOptionsHtml(filterState.lesson)}
             </select>
 
             <select id="vocab-pos-select" class="select-control" aria-label="Lọc theo loại từ">
@@ -308,13 +302,7 @@
 
           <!-- DẢI CHỌN NHANH THEO BÀI HỌC -->
           <div class="lesson-quick-pills" id="vocab-lesson-pills" aria-label="Chọn nhanh bài học">
-            <button type="button" class="lesson-pill ${filterState.lesson === "ALL" ? "is-active" : ""}" data-vocab-pill="ALL">Tất cả bài</button>
-            ${HSKHub.state.lessons
-              .map(
-                (l) =>
-                  `<button type="button" class="lesson-pill ${filterState.lesson === l.id ? "is-active" : ""}" data-vocab-pill="${l.id}" title="${escapeHtml(l.titleZh)} – ${escapeHtml(l.titleVi)}">Bài ${l.number}</button>`
-              )
-              .join("")}
+            ${HSKHub.utils.renderLessonPillsHtml(filterState.lesson, "data-vocab-pill")}
           </div>
 
           <!-- DẢI NÚT CHIA NHANH THEO TỪ LOẠI -->
@@ -356,7 +344,7 @@
       const qPlain = stripPinyinTones(qRaw);
 
       const filtered = HSKHub.state.vocabulary.filter((w) => {
-        if (filterState.lesson !== "ALL" && !(w.appearInLessons || [w.lessonId]).includes(filterState.lesson)) {
+        if (!HSKHub.utils.matchesLessonScope(w, filterState.lesson)) {
           return false;
         }
         if (!matchesPosGroup(w.pos, filterState.pos)) {
@@ -383,11 +371,11 @@
       });
 
       const queryParts = [];
-      if (filterState.lesson !== "ALL") queryParts.push(`lesson=${filterState.lesson}`);
-      if (filterState.pos !== "ALL") queryParts.push(`pos=${filterState.pos}`);
+      if (filterState.lesson !== "ALL") queryParts.push(`lesson=${encodeURIComponent(filterState.lesson)}`);
+      if (filterState.pos !== "ALL") queryParts.push(`pos=${encodeURIComponent(filterState.pos)}`);
       const qSuffix = queryParts.length > 0 ? `?${queryParts.join("&")}` : "";
       toFlashBtn.href = `#/flashcard${qSuffix}`;
-      toWriteBtn.href = `#/writing${filterState.lesson !== "ALL" ? `?lesson=${filterState.lesson}` : ""}`;
+      toWriteBtn.href = `#/writing${filterState.lesson !== "ALL" ? `?lesson=${encodeURIComponent(filterState.lesson)}` : ""}`;
       if (toGameBtn) toGameBtn.href = `#/game${qSuffix}`;
 
       countEl.innerHTML = `Tìm thấy <strong>${filtered.length}</strong> / ${HSKHub.state.vocabulary.length} từ vựng`;

@@ -1284,31 +1284,298 @@
   color: var(--accent-primary);
 }
 
-/* Sân khấu Đại dương Từ vựng (Shark Typing Game) */
+/* ==========================================================================
+   SÂN KHẤU ĐẠI DƯƠNG TỪ VỰNG (SHARK TYPING GAME – MULTI-LAYER ANIMATED SCENE
+   & CHẾ ĐỘ TOÀN MÀN HÌNH TRÊN ĐIỆN THOẠI)
+   ========================================================================== */
+
+body.is-game-fullscreen {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+body.is-game-fullscreen .topbar,
+body.is-game-fullscreen .sidebar,
+body.is-game-fullscreen .sidebar-backdrop,
+body.is-game-fullscreen .mobile-bottom-nav,
+body.is-game-fullscreen .game-page-header,
+body.is-game-fullscreen .game-config-card {
+  display: none !important;
+}
+
+body.is-game-fullscreen .main-wrapper {
+  margin-left: 0 !important;
+}
+
+body.is-game-fullscreen .main-content {
+  padding: 0 !important;
+  max-width: 100vw !important;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.game-stage-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.game-stage-shell.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  gap: 0;
+  background: #031524;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 .shark-ocean-arena {
   position: relative;
   width: 100%;
-  height: 460px;
+  height: 500px;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  background: radial-gradient(circle at 72% -10%, #1E82AD 0%, #0C5074 46%, #052338 100%);
-  border: 2px solid #2A6F97;
-  box-shadow: var(--shadow-card-hover);
+  background:
+    radial-gradient(ellipse 90% 55% at 55% 0%, rgba(56, 198, 236, 0.42) 0%, rgba(18, 118, 168, 0.18) 52%, transparent 100%),
+    linear-gradient(180deg, #0E6BA0 0%, #094A75 38%, #062F4F 74%, #031A2E 100%);
+  border: 2px solid #2A759E;
+  box-shadow: 0 14px 34px rgba(4, 24, 41, 0.28);
   user-select: none;
   outline: none;
 }
 
-.ocean-sunbeams {
+.game-stage-shell.is-fullscreen .shark-ocean-arena {
+  flex: 1 1 auto;
+  height: auto !important;
+  min-height: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+/* 1. Lớp nền cảnh vật Đại dương sống động */
+.ocean-scene-backdrop {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    -28deg,
-    rgba(162, 232, 255, 0.09) 0px,
-    rgba(162, 232, 255, 0.09) 42px,
-    transparent 42px,
-    transparent 118px
-  );
   pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Sóng gợn lấp lánh trên mặt nước */
+.ocean-surface-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 82px;
+  background: linear-gradient(180deg, rgba(168, 244, 255, 0.34) 0%, rgba(90, 212, 245, 0.08) 65%, transparent 100%);
+}
+
+.ocean-wave-track {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 200%;
+  height: 44px;
+  opacity: 0.35;
+  animation: oceanWaveDrift 13s linear infinite;
+}
+
+.ocean-wave-track--slow {
+  top: 6px;
+  opacity: 0.22;
+  animation: oceanWaveDriftReverse 19s linear infinite;
+}
+
+@keyframes oceanWaveDrift {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes oceanWaveDriftReverse {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* Luồng tia nắng xuyên mặt biển (Volumetric God-Rays) */
+.ocean-godrays {
+  position: absolute;
+  inset: -15% -10% 10% -10%;
+  pointer-events: none;
+}
+
+.ocean-ray {
+  position: absolute;
+  top: -10%;
+  height: 125%;
+  background: linear-gradient(
+    180deg,
+    rgba(190, 248, 255, 0.24) 0%,
+    rgba(125, 226, 250, 0.09) 55%,
+    rgba(64, 175, 216, 0) 100%
+  );
+  transform-origin: top center;
+  clip-path: polygon(32% 0%, 68% 0%, 100% 100%, 0% 100%);
+  animation: godraySway 7.5s ease-in-out infinite alternate;
+}
+
+.ocean-ray--1 { left: 6%;  width: 220px; animation-duration: 7.2s; animation-delay: 0s; }
+.ocean-ray--2 { left: 30%; width: 280px; animation-duration: 9.4s; animation-delay: -2.4s; opacity: 0.85; }
+.ocean-ray--3 { left: 56%; width: 250px; animation-duration: 8.1s; animation-delay: -4.2s; }
+.ocean-ray--4 { left: 78%; width: 200px; animation-duration: 10.2s; animation-delay: -1.5s; opacity: 0.7; }
+
+@keyframes godraySway {
+  0%   { transform: rotate(-16deg) scaleX(0.92); opacity: 0.55; }
+  100% { transform: rotate(-7deg) scaleX(1.12); opacity: 0.95; }
+}
+
+/* Hạt lân tinh lơ lửng dưới nước */
+.ocean-plankton-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(215, 252, 255, 0.9) 0%, rgba(130, 232, 255, 0) 72%);
+  animation: planktonFloat 5.6s ease-in-out infinite alternate;
+}
+
+@keyframes planktonFloat {
+  0%   { transform: translate(0, 0) scale(0.8); opacity: 0.25; }
+  100% { transform: translate(10px, -14px) scale(1.25); opacity: 0.85; }
+}
+
+/* Sinh vật biển tầng xa (đàn cá nhỏ & sứa phát sáng) */
+.ocean-fish-school {
+  position: absolute;
+  width: 120px;
+  height: 42px;
+  opacity: 0.22;
+}
+
+.ocean-fish-school--a {
+  top: 24%;
+  left: -130px;
+  animation: fishSwimAcrossRight 28s linear infinite;
+}
+
+.ocean-fish-school--b {
+  top: 56%;
+  right: -130px;
+  opacity: 0.16;
+  animation: fishSwimAcrossLeft 34s linear infinite;
+  animation-delay: -11s;
+}
+
+@keyframes fishSwimAcrossRight {
+  0%   { transform: translateX(0) translateY(0); }
+  50%  { transform: translateX(60vw) translateY(-10px); }
+  100% { transform: translateX(calc(100vw + 240px)) translateY(4px); }
+}
+
+@keyframes fishSwimAcrossLeft {
+  0%   { transform: translateX(0) translateY(0); }
+  50%  { transform: translateX(-55vw) translateY(8px); }
+  100% { transform: translateX(calc(-100vw - 240px)) translateY(-6px); }
+}
+
+.ocean-jellyfish {
+  position: absolute;
+  width: 44px;
+  height: 58px;
+  opacity: 0.34;
+  animation: jellyDrift 8.2s ease-in-out infinite alternate;
+}
+
+.ocean-jellyfish--1 {
+  top: 22%;
+  right: 16%;
+}
+
+.ocean-jellyfish--2 {
+  top: 48%;
+  left: 26%;
+  width: 32px;
+  height: 44px;
+  opacity: 0.24;
+  animation-duration: 10.5s;
+  animation-delay: -3.6s;
+}
+
+@keyframes jellyDrift {
+  0%   { transform: translateY(10px) translateX(-6px) rotate(-4deg) scale(0.96); }
+  100% { transform: translateY(-16px) translateX(8px) rotate(5deg) scale(1.05); }
+}
+
+/* Luồng bọt khí bay lên từ đáy biển */
+.ocean-bubbles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ocean-bubble {
+  position: absolute;
+  bottom: -24px;
+  border-radius: 50%;
+  border: 1px solid rgba(202, 246, 255, 0.55);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.7) 0%, rgba(145, 230, 255, 0.14) 48%, transparent 75%);
+  animation: bubbleAscend linear infinite;
+}
+
+@keyframes bubbleAscend {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.75);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  55% {
+    transform: translateY(-52vh) translateX(10px) scale(1);
+    opacity: 0.58;
+  }
+  100% {
+    transform: translateY(-96vh) translateX(-8px) scale(1.18);
+    opacity: 0;
+  }
+}
+
+/* Đáy đại dương nhiều lớp: đồi cát, san hô & rừng rong biển đung đưa */
+.ocean-seabed-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 118px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ocean-kelp {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: kelpWave 4.6s ease-in-out infinite alternate;
+}
+
+.ocean-kelp--slow {
+  animation-duration: 6.1s;
+  animation-delay: -2.1s;
+}
+
+.ocean-kelp--fast {
+  animation-duration: 3.8s;
+  animation-delay: -1.1s;
+}
+
+@keyframes kelpWave {
+  0%   { transform: rotate(-6deg) skewX(-3deg); }
+  100% { transform: rotate(7deg) skewX(4deg); }
 }
 
 .shark-ocean-arena.is-hit-flash {
@@ -1317,15 +1584,16 @@
 
 @keyframes oceanHitFlash {
   0%, 100% { box-shadow: inset 0 0 0 0 rgba(255, 90, 90, 0); }
-  45% { box-shadow: inset 0 0 0 10px rgba(255, 90, 90, 0.55); }
+  45% { box-shadow: inset 0 0 0 12px rgba(255, 90, 90, 0.62); }
 }
 
+/* 2. Thanh HUD trên cùng */
 .ocean-hud {
   position: absolute;
-  top: 10px;
+  top: calc(10px + env(safe-area-inset-top, 0px));
   left: 12px;
   right: 12px;
-  z-index: 6;
+  z-index: 8;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1345,103 +1613,155 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  background: rgba(5, 30, 48, 0.55);
+  background: rgba(4, 24, 40, 0.66);
+  border: 1px solid rgba(140, 224, 255, 0.24);
   padding: 4px 8px;
   border-radius: 999px;
+  backdrop-filter: blur(4px);
 }
 
 .ocean-pill {
-  background: rgba(5, 30, 48, 0.58);
+  background: rgba(4, 24, 40, 0.66);
   color: #F4FAFF;
   font-size: 0.78rem;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(140, 224, 255, 0.25);
+  border: 1px solid rgba(140, 224, 255, 0.28);
   white-space: nowrap;
+  backdrop-filter: blur(4px);
 }
 
 .ocean-ctrl-btn {
-  background: rgba(255, 253, 249, 0.16);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 253, 249, 0.18);
   color: #FFFDF9;
-  border: 1px solid rgba(255, 253, 249, 0.35);
+  border: 1px solid rgba(255, 253, 249, 0.42);
   border-radius: 999px;
-  padding: 4px 10px;
+  padding: 4px 11px;
+  min-height: 28px;
   font-family: inherit;
   font-size: 0.76rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color 150ms ease, transform 120ms ease;
 }
 
+.ocean-ctrl-btn:hover {
+  background: rgba(255, 253, 249, 0.28);
+}
+
+.ocean-ctrl-btn--exit {
+  background: rgba(168, 50, 50, 0.72);
+  border-color: rgba(255, 196, 184, 0.55);
+}
+
+/* 3. Mèo Thợ Lặn & Đàn Cá Mập Chuyển Động */
 .ocean-diver-guard {
   position: absolute;
-  left: 10px;
+  left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  width: 68px;
-  height: 68px;
-  z-index: 4;
+  width: 72px;
+  height: 72px;
+  z-index: 6;
   pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 15, 28, 0.45));
   animation: diverBob 2.6s ease-in-out infinite alternate;
 }
 
 @keyframes diverBob {
-  from { transform: translateY(-54%); }
-  to   { transform: translateY(-44%); }
+  from { transform: translateY(-56%) rotate(-2deg); }
+  to   { transform: translateY(-44%) rotate(3deg); }
 }
 
 .ocean-sharks-layer {
   position: absolute;
-  inset: 44px 0 36px 0;
-  z-index: 5;
+  inset: 52px 0 34px 0;
+  z-index: 7;
   overflow: hidden;
 }
 
 .shark-entity {
   position: absolute;
-  transform: translateX(-12%);
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
+  cursor: pointer;
   transition: filter 150ms ease;
   will-change: left;
 }
 
+.shark-swim-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  animation: sharkBodyGlide 1.65s ease-in-out infinite alternate;
+}
+
+@keyframes sharkBodyGlide {
+  0%   { transform: translateY(-2.5px) rotate(-0.8deg); }
+  100% { transform: translateY(2.5px) rotate(0.8deg); }
+}
+
 .shark-svg {
-  width: 128px;
-  height: 58px;
-  filter: drop-shadow(0 4px 8px rgba(0, 18, 32, 0.38));
+  width: 132px;
+  height: 60px;
+  filter: drop-shadow(0 6px 10px rgba(0, 16, 30, 0.46));
+}
+
+.shark-tail-fin {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: sharkTailWag 0.62s ease-in-out infinite alternate;
+}
+
+@keyframes sharkTailWag {
+  0%   { transform: scaleX(0.92) skewY(-5deg); }
+  100% { transform: scaleX(1.06) skewY(5deg); }
 }
 
 .shark-entity.is-locked .shark-svg {
-  filter: drop-shadow(0 0 10px rgba(255, 190, 92, 0.85));
+  filter: drop-shadow(0 0 12px rgba(255, 198, 92, 0.92));
+}
+
+.shark-entity.is-locked .shark-clue-tag {
+  border-color: #FFD17A;
+  background: rgba(14, 48, 76, 0.92);
+  box-shadow: 0 0 10px rgba(255, 196, 88, 0.35);
 }
 
 .shark-clue-tag {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
-  background: rgba(4, 25, 42, 0.72);
-  border: 1px solid rgba(140, 224, 255, 0.35);
-  padding: 2px 9px;
+  background: rgba(4, 24, 40, 0.82);
+  border: 1.2px solid rgba(148, 228, 255, 0.42);
+  padding: 3px 10px;
   border-radius: 999px;
   color: #FFFDF9;
   white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0, 12, 24, 0.32);
 }
 
 .shark-clue-hz {
   font-family: var(--font-serif-zh);
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   font-weight: 700;
-  color: #FFE39F;
+  color: #FFE5A3;
+  line-height: 1.15;
 }
 
 .shark-clue-vi {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: #E3F6FF;
-  max-width: 150px;
+  color: #EAF8FF;
+  max-width: 155px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -1450,31 +1770,32 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(3, 22, 36, 0.52);
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(3, 20, 34, 0.74);
+  border: 1px solid rgba(140, 224, 255, 0.22);
 }
 
 .shark-letter {
   display: inline-grid;
   place-items: center;
-  min-width: 20px;
-  height: 23px;
+  min-width: 21px;
+  height: 24px;
   padding: 0 3px;
   border-radius: 4px;
   font-family: var(--font-sans);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: #FFFFFF;
   letter-spacing: 0.04em;
 }
 
-/* Ô chữ cái đã gõ đúng sáng cam vàng nổi bật như bản mẫu */
+/* Ô chữ cái đã gõ đúng sáng cam vàng nổi bật */
 .shark-letter.is-typed {
-  background: linear-gradient(180deg, #E8822A 0%, #B85214 100%);
+  background: linear-gradient(180deg, #F08C2E 0%, #BD5312 100%);
   color: #FFFDF9;
-  border: 1px solid #FFB969;
-  box-shadow: 0 0 6px rgba(245, 148, 50, 0.65);
+  border: 1px solid #FFC478;
+  box-shadow: 0 0 8px rgba(245, 148, 50, 0.7);
 }
 
 .shark-letter.is-cursor {
@@ -1483,14 +1804,14 @@
 }
 
 .shark-entity.is-repelled {
-  animation: sharkRepelOut 410ms ease-in forwards;
+  animation: sharkRepelOut 420ms ease-in forwards;
   pointer-events: none;
 }
 
 @keyframes sharkRepelOut {
-  0%   { transform: translateX(-12%) scale(1); opacity: 1; }
-  40%  { transform: translateX(10%) scale(1.12) rotate(10deg); opacity: 0.95; }
-  100% { transform: translateX(65%) scale(0.35) rotate(24deg); opacity: 0; }
+  0%   { transform: translateX(-50%) scale(1); opacity: 1; }
+  40%  { transform: translateX(-20%) scale(1.14) rotate(10deg); opacity: 0.95; }
+  100% { transform: translateX(40%) scale(0.35) rotate(24deg); opacity: 0; }
 }
 
 .shark-entity.is-shake {
@@ -1506,9 +1827,10 @@
 .ocean-overlay {
   position: absolute;
   inset: 0;
-  z-index: 10;
-  background: rgba(4, 23, 38, 0.68);
-  backdrop-filter: blur(4px);
+  z-index: 12;
+  background: rgba(3, 20, 35, 0.66);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1518,8 +1840,8 @@
 .ocean-modal-card {
   max-width: 460px;
   width: 100%;
-  background: rgba(9, 44, 68, 0.94);
-  border: 1.5px solid rgba(140, 224, 255, 0.42);
+  background: linear-gradient(165deg, rgba(11, 52, 80, 0.96) 0%, rgba(5, 29, 48, 0.96) 100%);
+  border: 1.5px solid rgba(140, 224, 255, 0.45);
   border-radius: var(--radius-xl);
   padding: var(--space-6);
   text-align: center;
@@ -1527,7 +1849,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
 }
 
 .ocean-floor-bar {
@@ -1535,18 +1857,18 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 6;
-  padding: 6px 12px;
-  background: rgba(3, 19, 32, 0.65);
-  color: rgba(230, 247, 252, 0.85);
-  font-size: 0.76rem;
+  z-index: 8;
+  padding: 5px 12px;
+  background: rgba(2, 15, 26, 0.62);
+  color: rgba(230, 247, 252, 0.88);
+  font-size: 0.75rem;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Bàn phím cảm ứng QWERTY tích hợp cho điện thoại */
+/* 4. Bàn phím cảm ứng QWERTY tích hợp + Thanh trạng thái từ đang khóa */
 .shark-touch-keyboard {
   display: flex;
   flex-direction: column;
@@ -1559,6 +1881,20 @@
   touch-action: manipulation;
 }
 
+.shark-kb-target-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  background: rgba(168, 50, 50, 0.08);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  min-height: 34px;
+}
+
 .shark-kb-row {
   display: flex;
   justify-content: center;
@@ -1567,29 +1903,75 @@
 
 .shark-kb-key {
   flex: 1 1 0;
-  max-width: 48px;
-  min-height: 42px;
-  border-radius: var(--radius-sm);
+  max-width: 52px;
+  min-height: 44px;
+  border-radius: 8px;
   border: 1px solid var(--border-strong);
   background-color: var(--bg-surface);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   font-weight: 700;
   text-transform: lowercase;
   cursor: pointer;
   touch-action: manipulation;
   box-shadow: 0 2px 0 var(--border-strong);
+  transition: transform 60ms ease, background-color 80ms ease;
 }
 
-.shark-kb-key:active {
+.shark-kb-key:active,
+.shark-kb-key.is-pressed {
   background-color: var(--accent-primary);
   color: #FFFDF9;
-  transform: translateY(1px);
+  border-color: var(--accent-primary);
+  transform: translateY(1.5px);
 }
 
 .shark-kb-key--wide {
-  flex: 1.5 1 0;
-  max-width: 68px;
+  flex: 1.55 1 0;
+  max-width: 74px;
   background-color: var(--accent-secondary-soft);
+}
+
+/* Giao diện bàn phím tối đồng bộ Đại dương khi ở chế độ Toàn màn hình */
+.game-stage-shell.is-fullscreen .shark-touch-keyboard {
+  flex: 0 0 auto;
+  border-radius: 0;
+  border: none;
+  border-top: 1.5px solid rgba(124, 214, 250, 0.26);
+  background: linear-gradient(180deg, #07263D 0%, #041827 100%);
+  padding: 8px 6px calc(10px + env(safe-area-inset-bottom, 0px));
+  gap: 7px;
+}
+
+.game-stage-shell.is-fullscreen .shark-kb-target-bar {
+  background: rgba(4, 20, 34, 0.72);
+  border-color: rgba(136, 220, 255, 0.25);
+  color: #E2F5FF;
+}
+
+.game-stage-shell.is-fullscreen .shark-kb-key {
+  max-width: none;
+  min-height: 46px;
+  background: linear-gradient(180deg, #134163 0%, #0C2E48 100%);
+  border: 1px solid rgba(145, 224, 255, 0.32);
+  color: #FFFDF9;
+  font-size: 1.08rem;
+  box-shadow: 0 2.5px 0 rgba(2, 12, 22, 0.85);
+}
+
+.game-stage-shell.is-fullscreen .shark-kb-key--wide {
+  background: linear-gradient(180deg, #8F3232 0%, #682020 100%);
+  border-color: rgba(255, 186, 172, 0.45);
+}
+
+.game-stage-shell.is-fullscreen .shark-kb-key:active,
+.game-stage-shell.is-fullscreen .shark-kb-key.is-pressed {
+  background: linear-gradient(180deg, #F08C2E 0%, #C45816 100%);
+  border-color: #FFD08A;
+  color: #FFFDF9;
+}
+
+.game-stage-shell.is-fullscreen .ocean-floor-bar {
+  display: none;
 }

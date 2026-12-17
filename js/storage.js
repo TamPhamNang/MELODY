@@ -27,8 +27,12 @@
     meta: {
       schemaVersion: SCHEMA_VERSION,
       activeCourseId: "hsk1",
+      activeBookId: "B01",
       activeLessonsByCourse: {
         hsk1: "L02"
+      },
+      activeLessonsByBook: {
+        B01: "L02"
       },
       lastActiveLesson: "L02",
       lastRoute: "/dashboard",
@@ -57,7 +61,7 @@
       theme: "light",          // 'light' (Giấy ngà) hoặc 'dark' (Đêm mực tàu)
       dailyGoalWords: 10,      // Mục tiêu số từ mỗi ngày
       ttsLang: "zh-CN",        // Giọng đọc tiếng Trung mặc định
-      ttsRate: 0.9             // Tốc độ đọc vừa phải cho trình độ nhập môn
+      ttsRate: 1.0             // Tốc độ đọc (1.0 hoặc 0.7)
     }
   };
 
@@ -155,12 +159,34 @@
     return cid === "hsk1" ? (meta.lastActiveLesson || "L02") : null;
   }
 
+  function getActiveBookId() {
+    const meta = getMeta();
+    return meta.activeBookId || "B01";
+  }
+
+  function setActiveBookId(bookId) {
+    const meta = getMeta();
+    const cid = meta.activeCourseId || "hsk1";
+    meta.activeBookId = bookId;
+    if (!meta.activeLessonsByBook) meta.activeLessonsByBook = {};
+    if (meta.activeLessonsByBook[bookId]) {
+      meta.lastActiveLesson = meta.activeLessonsByBook[bookId];
+      if (!meta.activeLessonsByCourse) meta.activeLessonsByCourse = {};
+      meta.activeLessonsByCourse[cid] = meta.activeLessonsByBook[bookId];
+    }
+    writeKey("meta", meta);
+    return meta;
+  }
+
   function setLastActiveLesson(lessonId, courseId) {
     const meta = getMeta();
     const cid = courseId || meta.activeCourseId || "hsk1";
+    const bid = meta.activeBookId || "B01";
     meta.lastActiveLesson = lessonId;
     if (!meta.activeLessonsByCourse) meta.activeLessonsByCourse = {};
     meta.activeLessonsByCourse[cid] = lessonId;
+    if (!meta.activeLessonsByBook) meta.activeLessonsByBook = {};
+    meta.activeLessonsByBook[bid] = lessonId;
     writeKey("meta", meta);
     return meta;
   }
@@ -630,6 +656,8 @@
     getMeta,
     getActiveCourseId,
     setActiveCourseId,
+    getActiveBookId,
+    setActiveBookId,
     getActiveLessonForCourse,
     setLastActiveLesson,
     recordStudyActivity,

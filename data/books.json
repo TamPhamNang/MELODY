@@ -1,0 +1,45 @@
+{
+  "version": "1.2.0",
+  "defaultBookId": "B01",
+  "books": [
+    {
+      "id": "B01",
+      "code": "Quyển 1",
+      "levelBadge": "Nhập môn",
+      "titleVi": "Tiếng Trung Nhập Môn – Quyển 1",
+      "shortTitleVi": "Nhập Môn – Quyển 1",
+      "titleZh": "中文入门 · 第一册",
+      "spineCharZh": "壹",
+      "status": "ready",
+      "namingNote": "Tên tạm thời theo lựa chọn của chủ dự án; cần hỏi xác nhận lại tên chính thức khi bổ sung thêm đầu sách mới.",
+      "descriptionVi": "11 bài giao tiếp nền tảng xoay quanh chào hỏi, gia đình, lịch trình, mua sắm, ẩm thực, trường học, phương tiện, du lịch và thuê nhà.",
+      "dataFiles": {
+        "lessons": "./data/lessons.json",
+        "vocabulary": "./data/vocabulary.json",
+        "grammar": "./data/grammar.json",
+        "reading": "./data/reading.json",
+        "exercises": "./data/exercises.json",
+        "strokes": "./data/strokes.json"
+      }
+    },
+    {
+      "id": "B02",
+      "code": "Quyển 2",
+      "levelBadge": "Sơ cấp",
+      "titleVi": "Đầu sách mở rộng – Quyển 2",
+      "shortTitleVi": "Quyển 2",
+      "titleZh": "中文课程 · 第二册",
+      "spineCharZh": "贰",
+      "status": "coming_soon",
+      "descriptionVi": "Khung dữ liệu dựng sẵn cho đầu sách thứ hai.",
+      "dataFiles": {
+        "lessons": "./data/books/b02/lessons.json",
+        "vocabulary": "./data/books/b02/vocabulary.json",
+        "grammar": "./data/books/b02/grammar.json",
+        "reading": "./data/books/b02/reading.json",
+        "exercises": "./data/books/b02/exercises.json",
+        "strokes": "./data/strokes.json"
+      }
+    }
+  ]
+}

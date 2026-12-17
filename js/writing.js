@@ -706,7 +706,7 @@
       const qPlain = HSKHub.vocabulary.stripPinyinTones(q);
 
       state.filteredWords = writableVocab.filter((w) => {
-        if (state.lesson !== "ALL" && !(w.appearInLessons || [w.lessonId]).includes(state.lesson)) return false;
+        if (!HSKHub.utils.matchesLessonScope(w, state.lesson)) return false;
         if (q) {
           const hit =
             w.hanzi.toLowerCase().includes(q) ||
@@ -754,13 +754,7 @@
           <aside class="book-card writing-sidebar-card" style="padding: var(--space-4); display:flex; flex-direction:column; gap:var(--space-3);">
             <div class="writing-filter-row" style="display:flex; flex-direction:column; gap:var(--space-2);">
               <select id="wr-lesson-select" class="select-control" aria-label="Chọn bài học luyện viết">
-                <option value="ALL" ${state.lesson === "ALL" ? "selected" : ""}>Tất cả ${HSKHub.state.lessons.length} bài</option>
-                ${HSKHub.state.lessons
-                  .map(
-                    (l) =>
-                      `<option value="${l.id}" ${state.lesson === l.id ? "selected" : ""}>Bài ${l.number}: ${escapeHtml(l.titleZh)}</option>`
-                  )
-                  .join("")}
+                ${HSKHub.utils.renderLessonSelectOptionsHtml(state.lesson)}
               </select>
 
               <input type="search" id="wr-search-input" class="input-control" placeholder="Tìm nhanh từ cần viết..." aria-label="Tìm từ luyện viết" />

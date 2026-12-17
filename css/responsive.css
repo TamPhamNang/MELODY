@@ -634,47 +634,137 @@
     grid-template-columns: 1fr;
   }
 
-  /* Trò chơi Đại dương Từ vựng trên điện thoại */
+  /* Cửa sổ lưới Chọn đầu sách trên điện thoại chia 2 cột đều nhau như trang sản phẩm */
+  .book-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .book-product-num-box {
+    height: 76px;
+    font-size: 1.55rem;
+  }
+
+  .book-product-title {
+    padding: var(--space-3);
+    font-size: 0.86rem;
+    min-height: 52px;
+  }
+
+  /* Trò chơi Đại dương Từ vựng trên điện thoại (ở cả chế độ xem trước & Toàn màn hình) */
   .shark-ocean-arena {
-    height: 340px;
+    height: 390px;
     border-radius: var(--radius-lg);
   }
 
+  .ocean-hud {
+    left: 8px;
+    right: 8px;
+    gap: 5px;
+  }
+
+  .ocean-hud-left,
+  .ocean-hud-right {
+    gap: 4px;
+  }
+
+  .ocean-pill {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+  }
+
+  .ocean-ctrl-btn {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    min-height: 28px;
+  }
+
+  .ocean-hearts {
+    padding: 3px 6px;
+    gap: 2px;
+  }
+
   .ocean-diver-guard {
-    width: 48px;
-    height: 48px;
-    left: 4px;
+    width: 54px;
+    height: 54px;
+    left: 6px;
   }
 
-  .shark-svg {
-    width: 96px;
-    height: 44px;
+  .ocean-sharks-layer {
+    inset: 46px 0 10px 0;
   }
 
-  .shark-letter {
-    min-width: 16px;
-    height: 20px;
-    font-size: 0.8rem;
+  /* Trong chế độ Toàn màn hình trên điện thoại: 3 làn cá mập tách biệt thoáng đãng, không bao giờ chồng đè */
+  .shark-entity {
+    gap: 2px;
+  }
+
+  .game-stage-shell.is-fullscreen .shark-svg {
+    width: 102px;
+    height: 45px;
+  }
+
+  .game-stage-shell:not(.is-fullscreen) .shark-svg {
+    width: 94px;
+    height: 42px;
+  }
+
+  .shark-clue-tag {
+    padding: 2px 8px;
+    gap: 4px;
+  }
+
+  .shark-clue-hz {
+    font-size: 1.04rem;
   }
 
   .shark-clue-vi {
-    max-width: 105px;
-    font-size: 0.7rem;
+    max-width: 112px;
+    font-size: 0.73rem;
+  }
+
+  .shark-word-bar {
+    padding: 2px 5px;
+    gap: 2px;
+  }
+
+  .shark-letter {
+    min-width: 17px;
+    height: 20px;
+    padding: 0 2px;
+    font-size: 0.85rem;
+  }
+
+  .shark-entity--long .shark-letter {
+    min-width: 14px;
+    height: 19px;
+    padding: 0 1.5px;
+    font-size: 0.78rem;
+  }
+
+  .ocean-seabed-svg {
+    height: 92px;
   }
 
   .shark-touch-keyboard {
     padding: 8px 4px;
-    gap: 5px;
+    gap: 6px;
   }
 
   .shark-kb-row {
-    gap: 3px;
+    gap: 4px;
   }
 
   .shark-kb-key {
-    min-height: 40px;
-    font-size: 0.9rem;
+    min-height: 45px;
+    font-size: 1.04rem;
     padding: 0;
+    border-radius: 7px;
+  }
+
+  .game-stage-shell.is-fullscreen .shark-kb-key {
+    min-height: 47px;
+    font-size: 1.08rem;
   }
 }
 

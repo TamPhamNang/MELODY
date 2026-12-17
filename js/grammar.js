@@ -126,13 +126,7 @@
             </div>
 
             <select id="gr-lesson-select" class="select-control" aria-label="Lọc ngữ pháp theo bài">
-              <option value="ALL">Tất cả ${totalLessons} bài</option>
-              ${HSKHub.state.lessons
-                .map(
-                  (l) =>
-                    `<option value="${l.id}" ${state.lesson === l.id ? "selected" : ""}>Bài ${l.number}: ${escapeHtml(l.titleZh)}</option>`
-                )
-                .join("")}
+              ${HSKHub.utils.renderLessonSelectOptionsHtml(state.lesson)}
             </select>
 
             <select id="gr-status-select" class="select-control" aria-label="Lọc trạng thái ngữ pháp">
@@ -144,13 +138,7 @@
           </div>
 
           <div class="lesson-quick-pills" id="gr-lesson-pills" style="margin-top:0.75rem;" aria-label="Chọn nhanh ngữ pháp theo bài">
-            <button type="button" class="lesson-pill ${state.lesson === "ALL" ? "is-active" : ""}" data-gr-pill="ALL">Tất cả</button>
-            ${HSKHub.state.lessons
-              .map(
-                (l) =>
-                  `<button type="button" class="lesson-pill ${state.lesson === l.id ? "is-active" : ""}" data-gr-pill="${l.id}">Bài ${l.number}</button>`
-              )
-              .join("")}
+            ${HSKHub.utils.renderLessonPillsHtml(state.lesson, "data-gr-pill")}
           </div>
         </div>
 
@@ -175,7 +163,7 @@
       const qPlain = HSKHub.vocabulary.stripPinyinTones(q);
 
       const items = HSKHub.state.grammar.filter((g) => {
-        if (state.lesson !== "ALL" && g.lessonId !== state.lesson) return false;
+        if (!HSKHub.utils.matchesLessonScope(g, state.lesson)) return false;
         const done = HSKHub.storage.isGrammarCompleted(g.id);
         const fav = HSKHub.storage.isFavorite("grammar", g.id);
 

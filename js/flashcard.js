@@ -92,7 +92,7 @@
       } else if (session.scope === "FAV") {
         list = allWords.filter((w) => HSKHub.storage.isFavorite("vocabulary", w.id));
       } else {
-        list = allWords.filter((w) => (w.appearInLessons || [w.lessonId]).includes(session.scope));
+        list = allWords.filter((w) => HSKHub.utils.matchesLessonScope(w, session.scope));
       }
 
       if (session.posFilter !== "ALL" && HSKHub.vocabulary && HSKHub.vocabulary.matchesPosGroup) {
@@ -122,16 +122,10 @@
 
           <div class="fc-scope-controls" style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
             <select id="fc-scope-select" class="select-control fc-scope-select" style="width:auto; min-width:220px;" aria-label="Chọn bộ từ vựng để học">
-              <option value="ALL" ${session.scope === "ALL" ? "selected" : ""}>Tất cả ${totalLessons} bài</option>
-              <option value="CUSTOM" ${session.scope === "CUSTOM" ? "selected" : ""}>Chọn nhiều bài...</option>
-              ${HSKHub.state.lessons
-                .map(
-                  (l) =>
-                    `<option value="${l.id}" ${session.scope === l.id ? "selected" : ""}>Bài ${l.number}: ${escapeHtml(l.titleZh)}</option>`
-                )
-                .join("")}
-              <option value="REVIEW" ${session.scope === "REVIEW" ? "selected" : ""}>Đang học & Cần ôn</option>
-              <option value="FAV" ${session.scope === "FAV" ? "selected" : ""}>★ Từ vựng Yêu thích</option>
+              ${HSKHub.utils.renderLessonSelectOptionsHtml(session.scope, {
+                includeCustom: true,
+                includeFlashcardExtras: true
+              })}
             </select>
 
             <button type="button" class="btn btn-secondary btn-sm" id="fc-shuffle-btn" title="Trộn ngẫu nhiên bộ thẻ">

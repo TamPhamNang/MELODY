@@ -18,12 +18,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Hệ thống CSS phân tách rõ ràng theo chức năng (đường dẫn tương đối chuẩn GitHub Pages) -->
-  <link rel="stylesheet" href="./css/variables.css?v=12" />
-  <link rel="stylesheet" href="./css/layout.css?v=12" />
-  <link rel="stylesheet" href="./css/components.css?v=12" />
-  <link rel="stylesheet" href="./css/main.css?v=12" />
-  <link rel="stylesheet" href="./css/modules.css?v=12" />
-  <link rel="stylesheet" href="./css/responsive.css?v=12" />
+  <link rel="stylesheet" href="./css/variables.css?v=17" />
+  <link rel="stylesheet" href="./css/layout.css?v=17" />
+  <link rel="stylesheet" href="./css/components.css?v=17" />
+  <link rel="stylesheet" href="./css/main.css?v=17" />
+  <link rel="stylesheet" href="./css/modules.css?v=17" />
+  <link rel="stylesheet" href="./css/responsive.css?v=17" />
 </head>
 <body>
   <div class="app-shell">
@@ -64,9 +64,6 @@
           <span class="brand-subtitle">汉语学习</span>
         </div>
       </a>
-
-      <!-- THANH CHỌN CẤP ĐỘ HSK (MẶC ĐỊNH ẨN KHI CHỈ CÓ 1 CẤP ĐỘ READY, TỰ HIỆN KHI NẠP THÊM HSK 2, 3, 4) -->
-      <div class="sidebar-level-bar" id="sidebar-course-switcher" aria-label="Chọn cấp độ HSK" style="display: none;"></div>
 
       <nav class="sidebar-nav">
         <div class="nav-group">
@@ -206,8 +203,16 @@
       </div>
 
       <div class="sidebar-footer">
-        <span id="sidebar-footer-range">Bài 2 – 12</span>
-        <span class="seal-tag" id="sidebar-footer-level">HSK 1</span>
+        <button type="button" class="sidebar-book-btn" id="sidebar-book-picker-btn" title="Đổi đầu sách giáo trình">
+          <svg class="sidebar-book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span class="sidebar-book-name" id="sidebar-book-name">Tiếng Trung Nhập Môn – Quyển 1</span>
+          <svg class="sidebar-book-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
       </div>
     </aside>
 
@@ -280,7 +285,7 @@
       <main class="main-content" id="app-view" tabindex="-1">
         <div class="book-card" style="text-align: center; padding: 3rem;">
           <p style="font-family: var(--font-serif-zh); font-size: 1.3rem; color: var(--accent-primary);">正在加载学习资料…</p>
-          <p style="color: var(--text-secondary); margin-top: 0.5rem;">Đang tải kho dữ liệu bài học HSK 1…</p>
+          <p style="color: var(--text-secondary); margin-top: 0.5rem;">Đang tải kho dữ liệu đầu sách và bài học…</p>
         </div>
       </main>
     </div>
@@ -332,7 +337,18 @@
     </nav>
   </div>
 
-  <!-- HỘP CHỌN TỰ DO BÀI HỌC (KHÔNG BẮT BUỘC THEO THỨ TỰ; HỖ TRỢ ĐA CẤP KHI MỞ RỘNG) -->
+  <!-- CỬA SỔ CHỌN ĐẦU SÁCH / GIÁO TRÌNH (DẠNG LƯỚI GRID CHỈ HIỆN SỐ THỨ TỰ + TÊN ĐẦU SÁCH) -->
+  <div class="modal-overlay" id="book-picker-modal" role="dialog" aria-modal="true" aria-label="Chọn đầu sách" aria-hidden="true">
+    <div class="spotlight-dialog" style="max-width: 760px;">
+      <div class="spotlight-header" style="justify-content: space-between;">
+        <strong id="book-picker-title" style="font-size:1.05rem;">Chọn đầu sách</strong>
+        <button type="button" class="btn btn-secondary btn-sm" id="book-picker-close">Đóng</button>
+      </div>
+      <div class="spotlight-results" id="book-picker-body" style="padding: var(--space-5);"></div>
+    </div>
+  </div>
+
+  <!-- HỘP CHỌN TỰ DO BÀI HỌC TRONG ĐẦU SÁCH ĐANG MỞ -->
   <div class="modal-overlay" id="lesson-picker-modal" role="dialog" aria-modal="true" aria-label="Chọn bài học" aria-hidden="true">
     <div class="spotlight-dialog" style="max-width: 720px;">
       <div class="spotlight-header" style="justify-content: space-between;">
@@ -376,19 +392,19 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Các module JavaScript thuần -->
-  <script src="./js/storage.js?v=12"></script>
-  <script src="./js/audio.js?v=12"></script>
-  <script src="./js/router.js?v=12"></script>
-  <script src="./js/pronunciation.js?v=12"></script>
-  <script src="./js/vocabulary.js?v=12"></script>
-  <script src="./js/flashcard.js?v=12"></script>
-  <script src="./js/grammar.js?v=12"></script>
-  <script src="./js/writing.js?v=12"></script>
-  <script src="./js/reading.js?v=12"></script>
-  <script src="./js/practice.js?v=12"></script>
-  <script src="./js/game.js?v=12"></script>
-  <script src="./js/notebook.js?v=12"></script>
-  <script src="./js/statistics.js?v=12"></script>
-  <script src="./js/main.js?v=12"></script>
+  <script src="./js/storage.js?v=17"></script>
+  <script src="./js/audio.js?v=17"></script>
+  <script src="./js/router.js?v=17"></script>
+  <script src="./js/pronunciation.js?v=17"></script>
+  <script src="./js/vocabulary.js?v=17"></script>
+  <script src="./js/flashcard.js?v=17"></script>
+  <script src="./js/grammar.js?v=17"></script>
+  <script src="./js/writing.js?v=17"></script>
+  <script src="./js/reading.js?v=17"></script>
+  <script src="./js/practice.js?v=17"></script>
+  <script src="./js/game.js?v=17"></script>
+  <script src="./js/notebook.js?v=17"></script>
+  <script src="./js/statistics.js?v=17"></script>
+  <script src="./js/main.js?v=17"></script>
 </body>
 </html>

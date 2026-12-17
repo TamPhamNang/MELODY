@@ -145,6 +145,8 @@
         generated.push({
           id: `${lesson.id}_LISTEN`,
           lessonId: lesson.id,
+          bookId: lesson.bookId,
+          bookCode: lesson.bookCode,
           type: "listening",
           titleVi: `Nghe hiểu hội thoại & từ vựng Bài ${lesson.number}`,
           promptVi: "Bấm nút Nghe phát âm ở từng câu rồi chọn đáp án đúng nhất:",
@@ -216,7 +218,7 @@
 
     function getFilteredExercises() {
       return allExercises.filter((ex) => {
-        if (state.lesson !== "ALL" && ex.lessonId !== state.lesson) return false;
+        if (!HSKHub.utils.matchesLessonScope(ex, state.lesson)) return false;
         if (state.typeFilter !== "ALL" && ex.type !== state.typeFilter) return false;
         return true;
       });
@@ -241,7 +243,7 @@
       (state.activeExId && allExercises.find((e) => e.id === state.activeExId)) ||
       startList[0] ||
       allExercises[0];
-    if (initialEx && state.lesson !== "ALL" && initialEx.lessonId !== state.lesson) {
+    if (initialEx && !HSKHub.utils.matchesLessonScope(initialEx, state.lesson)) {
       state.lesson = initialEx.lessonId;
     }
     resetAttemptState(initialEx);
@@ -261,13 +263,7 @@
 
           <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
             <select id="pr-lesson-select" class="select-control" style="width:auto; min-width:200px;" aria-label="Lọc bài tập theo bài học">
-              <option value="ALL" ${state.lesson === "ALL" ? "selected" : ""}>Tất cả ${HSKHub.state.lessons.length} bài</option>
-              ${HSKHub.state.lessons
-                .map(
-                  (l) =>
-                    `<option value="${l.id}" ${state.lesson === l.id ? "selected" : ""}>Bài ${l.number}: ${escapeHtml(l.titleZh)}</option>`
-                )
-                .join("")}
+              ${HSKHub.utils.renderLessonSelectOptionsHtml(state.lesson)}
             </select>
           </div>
         </div>

@@ -96,7 +96,7 @@ Giao diện mang cảm hứng **Modern Chinese Style (Tân Trung Hoa)** với b�
 - [x] Phân hệ Trang chủ (`今日学习`), Kho Từ vựng (`372 từ` + chia nhóm **Từ loại**), Flashcard (`6 chế độ + lọc Từ loại + SRS`), Ngữ pháp (`39 chủ điểm`)
 - [x] Phân hệ Luyện viết Hán tự Canvas (`Bút thuận + Tự khớp nét` & `Tự viết nhớ từ` cho `433 chữ`)
 - [x] Phân hệ **Luyện đọc 22 hội thoại**, **Luyện nói & Chấm phát âm qua Mic**, **Luyện tập 6 dạng bài**, **Trò chơi Gõ từ đẩy cá mập**, **Sổ tay cá nhân 5 ngăn** và **Thống kê & Ôn tập SRS**
-- [x] Kiến trúc dữ liệu mở rộng đa cấp độ (`data/courses.json` & `data/SCHEMA_EXPANSION.md` sẵn sàng cho `HSK 2, 3, 4`)
+- [x] Kiến trúc **Đa Đầu Sách (`data/books.json` & `data/SCHEMA_EXPANSION.md`)** với cửa sổ lưới chọn giáo trình tối giản từ chân Sidebar
 
 ---
 

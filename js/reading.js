@@ -49,8 +49,7 @@
     };
 
     function getFilteredDialogues() {
-      if (state.lesson === "ALL") return allDialogues;
-      return allDialogues.filter((d) => d.lessonId === state.lesson);
+      return allDialogues.filter((d) => HSKHub.utils.matchesLessonScope(d, state.lesson));
     }
 
     function pickDialogue(dlg) {
@@ -74,7 +73,7 @@
       (state.selectedId && allDialogues.find((d) => d.id === state.selectedId)) ||
       initialList[0] ||
       allDialogues[0];
-    if (initialDlg && state.lesson !== "ALL" && initialDlg.lessonId !== state.lesson) {
+    if (initialDlg && !HSKHub.utils.matchesLessonScope(initialDlg, state.lesson)) {
       state.lesson = initialDlg.lessonId;
     }
     pickDialogue(initialDlg);
@@ -94,26 +93,14 @@
 
           <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
             <select id="rd-lesson-select" class="select-control" style="width:auto; min-width:210px;" aria-label="Chọn bài học">
-              <option value="ALL" ${state.lesson === "ALL" ? "selected" : ""}>Tất cả ${HSKHub.state.lessons.length} bài</option>
-              ${HSKHub.state.lessons
-                .map(
-                  (l) =>
-                    `<option value="${l.id}" ${state.lesson === l.id ? "selected" : ""}>Bài ${l.number}: ${escapeHtml(l.titleZh)}</option>`
-                )
-                .join("")}
+              ${HSKHub.utils.renderLessonSelectOptionsHtml(state.lesson)}
             </select>
           </div>
         </div>
 
         <div class="book-card" style="padding: var(--space-3) var(--space-4);">
           <div class="lesson-quick-pills" id="rd-lesson-pills" aria-label="Chọn nhanh bài đọc">
-            <button type="button" class="lesson-pill ${state.lesson === "ALL" ? "is-active" : ""}" data-rd-lesson="ALL">Tất cả</button>
-            ${HSKHub.state.lessons
-              .map(
-                (l) =>
-                  `<button type="button" class="lesson-pill ${state.lesson === l.id ? "is-active" : ""}" data-rd-lesson="${l.id}">Bài ${l.number}</button>`
-              )
-              .join("")}
+            ${HSKHub.utils.renderLessonPillsHtml(state.lesson, "data-rd-lesson")}
           </div>
         </div>
 
@@ -147,7 +134,8 @@
           const active = d.id === state.selectedId;
           const prog = HSKHub.storage.getReadingEntry(d.id);
           const lnum = HSKHub.utils.getLessonNumber(d.lessonId);
-          const prefix = state.lesson === "ALL" ? `Bài ${lnum} · ` : "";
+          const isBroadScope = state.lesson === "ALL" || String(state.lesson).startsWith("BOOK:");
+          const prefix = isBroadScope ? `Bài ${lnum} · ` : "";
           return `
             <button type="button" role="tab" class="mode-tab ${active ? "is-active" : ""}" data-rd-pick="${d.id}" aria-selected="${active}" style="flex:0 0 auto;">
               <span>${prog.completed ? "✓ " : ""}${escapeHtml(prefix + d.titleZh)}</span>
