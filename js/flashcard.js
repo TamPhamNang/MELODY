@@ -58,6 +58,7 @@
 
     const session = {
       scope: defaultLesson, // lessonId, 'ALL', 'CUSTOM', 'REVIEW', 'FAV'
+      posFilter: (query && query.pos) || "ALL",
       customLessons: HSKHub.state.lessons.some((l) => l.id === defaultLesson)
         ? [defaultLesson]
         : HSKHub.state.lessons.slice(0, 2).map((l) => l.id),
@@ -70,6 +71,10 @@
       correctCount: 0,
       wrongWords: []
     };
+
+    const posGroups = (HSKHub.vocabulary && HSKHub.vocabulary.POS_GROUPS) || [
+      { value: "ALL", shortLabel: "Tất cả loại" }
+    ];
 
     function buildDeck() {
       const allWords = HSKHub.state.vocabulary;
@@ -88,6 +93,10 @@
         list = allWords.filter((w) => HSKHub.storage.isFavorite("vocabulary", w.id));
       } else {
         list = allWords.filter((w) => (w.appearInLessons || [w.lessonId]).includes(session.scope));
+      }
+
+      if (session.posFilter !== "ALL" && HSKHub.vocabulary && HSKHub.vocabulary.matchesPosGroup) {
+        list = list.filter((w) => HSKHub.vocabulary.matchesPosGroup(w.pos, session.posFilter));
       }
 
       session.deck = session.mode === "flashcard" ? list : shuffleArray(list);
@@ -138,6 +147,16 @@
             <span id="fc-custom-count" style="font-size:0.8rem; color:var(--text-secondary);"></span>
           </div>
           <div class="lesson-quick-pills" id="fc-custom-pills"></div>
+        </div>
+
+        <!-- DẢI NÚT CHỌN NHANH THEO TỪ LOẠI TRONG FLASHCARD -->
+        <div class="lesson-quick-pills" id="fc-pos-pills" aria-label="Lọc Flashcard theo từ loại">
+          ${posGroups
+            .map(
+              (g) =>
+                `<button type="button" class="lesson-pill ${session.posFilter === g.value ? "is-active" : ""}" data-fc-pos="${g.value}">${escapeHtml(g.shortLabel)}</button>`
+            )
+            .join("")}
         </div>
 
         <!-- THANH CHỌN 6 CHẾ ĐỘ HỌC -->
@@ -649,6 +668,18 @@
           t.setAttribute("aria-selected", String(active));
         });
         buildDeck();
+        renderArena();
+      });
+    });
+
+    container.querySelectorAll("[data-fc-pos]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        session.posFilter = pill.getAttribute("data-fc-pos");
+        container.querySelectorAll("[data-fc-pos]").forEach((p) => {
+          p.classList.toggle("is-active", p === pill);
+        });
+        buildDeck();
+        renderCustomLessonPills();
         renderArena();
       });
     });

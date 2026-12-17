@@ -66,10 +66,21 @@
     }
     document.title = `${matched.titleVi} – MELODY`;
 
-    // 3. Đóng menu ngăn kéo di động, modal chi tiết từ vựng & popover nếu đang mở
+    // 3. Đóng menu ngăn kéo di động, modal chi tiết từ vựng, popover & dừng đọc hội thoại nếu đang mở
     if (window.HSKHub && typeof window.HSKHub.closeMobileSidebar === "function") {
       window.HSKHub.closeMobileSidebar();
     }
+    if (window.HSKHub && window.HSKHub.reading && typeof window.HSKHub.reading.stopSequentialPlayback === "function") {
+      window.HSKHub.reading.stopSequentialPlayback();
+    }
+    if (window.HSKHub && window.HSKHub.pronunciation && typeof window.HSKHub.pronunciation.cleanupActiveCapture === "function") {
+      window.HSKHub.pronunciation.cleanupActiveCapture();
+    }
+    if (window.HSKHub && window.HSKHub.game && typeof window.HSKHub.game.stopActiveGame === "function") {
+      window.HSKHub.game.stopActiveGame();
+    }
+    const pronModal = document.getElementById("pronun-coach-modal");
+    if (pronModal) pronModal.classList.remove("is-open");
     if (window.HSKHub && window.HSKHub.utils && typeof window.HSKHub.utils.closeWordPopover === "function") {
       window.HSKHub.utils.closeWordPopover();
     }

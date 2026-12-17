@@ -397,6 +397,228 @@
     return nextState;
   }
 
+  /** Quản lý tiến độ Luyện đọc Hội thoại (readingProgress) */
+  function getReadingEntry(readingId) {
+    const rp = readKey("readingProgress");
+    return (
+      rp[readingId] || {
+        completed: false,
+        quizScore: null,
+        quizTotal: null,
+        updatedAt: null
+      }
+    );
+  }
+
+  function setReadingCompleted(readingId, completed, quizScore, quizTotal) {
+    const rp = readKey("readingProgress");
+    const prev = getReadingEntry(readingId);
+    rp[readingId] = {
+      completed: Boolean(completed),
+      quizScore: quizScore !== undefined ? quizScore : prev.quizScore,
+      quizTotal: quizTotal !== undefined ? quizTotal : prev.quizTotal,
+      updatedAt: Date.now()
+    };
+    writeKey("readingProgress", rp);
+    if (completed) recordStudyActivity("exercise", 0);
+    return rp[readingId];
+  }
+
+  /** Ghi nhận lịch sử làm bài luyện tập & câu trả lời sai */
+  function recordExerciseAttempt(attempt) {
+    const list = readKey("exerciseHistory");
+    const hist = Array.isArray(list) ? list : [];
+    const entry = {
+      id: "EXH_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      exerciseId: attempt.exerciseId,
+      lessonId: attempt.lessonId || "ALL",
+      titleVi: attempt.titleVi || attempt.exerciseId,
+      type: attempt.type || "mixed",
+      score: Number(attempt.score) || 0,
+      total: Number(attempt.total) || 1,
+      timestamp: Date.now()
+    };
+    hist.push(entry);
+    // Giữ tối đa 200 lượt gần nhất để LocalStorage luôn gọn nhẹ
+    if (hist.length > 200) hist.splice(0, hist.length - 200);
+    writeKey("exerciseHistory", hist);
+    recordStudyActivity("exercise", 1);
+    return entry;
+  }
+
+  function addWrongAnswerLog(item) {
+    const nb = readKey("notebook");
+    if (!Array.isArray(nb.wrongAnswers)) nb.wrongAnswers = [];
+    const keyMatch = `${item.exerciseId || ""}::${item.prompt || ""}`;
+    const existingIdx = nb.wrongAnswers.findIndex(
+      (x) => `${x.exerciseId || ""}::${x.prompt || ""}` === keyMatch
+    );
+    const entry = {
+      id: existingIdx >= 0 ? nb.wrongAnswers[existingIdx].id : "WA_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      exerciseId: item.exerciseId || "",
+      lessonId: item.lessonId || "L02",
+      titleVi: item.titleVi || "Bài luyện tập",
+      prompt: item.prompt || "",
+      userAnswer: item.userAnswer || "",
+      correctAnswer: item.correctAnswer || "",
+      explanationVi: item.explanationVi || "",
+      wrongCount: existingIdx >= 0 ? (nb.wrongAnswers[existingIdx].wrongCount || 1) + 1 : 1,
+      updatedAt: Date.now()
+    };
+    if (existingIdx >= 0) {
+      nb.wrongAnswers[existingIdx] = entry;
+    } else {
+      nb.wrongAnswers.unshift(entry);
+      if (nb.wrongAnswers.length > 150) nb.wrongAnswers.length = 150;
+    }
+    writeKey("notebook", nb);
+
+    // Đẩy vào reviewList để nhắc ôn tập
+    if (item.exerciseId) {
+      const rev = readKey("reviewList");
+      const rList = Array.isArray(rev) ? rev : [];
+      const found = rList.find((r) => r.type === "exercise" && r.itemId === item.exerciseId);
+      if (found) {
+        found.priority = (found.priority || 1) + 1;
+        found.dueAt = Date.now();
+      } else {
+        rList.push({
+          type: "exercise",
+          itemId: item.exerciseId,
+          priority: 1,
+          dueAt: Date.now()
+        });
+      }
+      writeKey("reviewList", rList);
+    }
+    return entry;
+  }
+
+  function removeWrongAnswerLog(logId) {
+    const nb = readKey("notebook");
+    const target = (nb.wrongAnswers || []).find((x) => x.id === logId);
+    nb.wrongAnswers = (nb.wrongAnswers || []).filter((x) => x.id !== logId);
+    writeKey("notebook", nb);
+    if (target && target.exerciseId) {
+      const stillHas = nb.wrongAnswers.some((x) => x.exerciseId === target.exerciseId);
+      if (!stillHas) {
+        const rev = (readKey("reviewList") || []).filter(
+          (r) => !(r.type === "exercise" && r.itemId === target.exerciseId)
+        );
+        writeKey("reviewList", rev);
+      }
+    }
+  }
+
+  /** Quản lý Sổ tay Cá nhân (Câu tự đặt & Ghi chú riêng) */
+  function getNotebook() {
+    return readKey("notebook");
+  }
+
+  function saveCustomSentence(data) {
+    const nb = readKey("notebook");
+    if (!Array.isArray(nb.customSentences)) nb.customSentences = [];
+    const now = Date.now();
+    if (data.id) {
+      const idx = nb.customSentences.findIndex((s) => s.id === data.id);
+      if (idx >= 0) {
+        nb.customSentences[idx] = Object.assign({}, nb.customSentences[idx], {
+          lessonId: data.lessonId || nb.customSentences[idx].lessonId || "L02",
+          hanzi: String(data.hanzi || "").trim(),
+          pinyin: String(data.pinyin || "").trim(),
+          meaningVi: String(data.meaningVi || "").trim(),
+          updatedAt: now
+        });
+        writeKey("notebook", nb);
+        return nb.customSentences[idx];
+      }
+    }
+    const created = {
+      id: "CS_" + now + "_" + Math.random().toString(36).slice(2, 5),
+      lessonId: data.lessonId || "L02",
+      hanzi: String(data.hanzi || "").trim(),
+      pinyin: String(data.pinyin || "").trim(),
+      meaningVi: String(data.meaningVi || "").trim(),
+      createdAt: now,
+      updatedAt: now
+    };
+    nb.customSentences.unshift(created);
+    writeKey("notebook", nb);
+    return created;
+  }
+
+  function deleteCustomSentence(id) {
+    const nb = readKey("notebook");
+    nb.customSentences = (nb.customSentences || []).filter((s) => s.id !== id);
+    writeKey("notebook", nb);
+  }
+
+  function savePersonalNote(data) {
+    const nb = readKey("notebook");
+    if (!Array.isArray(nb.notes)) nb.notes = [];
+    const now = Date.now();
+    if (data.id) {
+      const idx = nb.notes.findIndex((n) => n.id === data.id);
+      if (idx >= 0) {
+        nb.notes[idx] = Object.assign({}, nb.notes[idx], {
+          lessonId: data.lessonId || nb.notes[idx].lessonId || "ALL",
+          title: String(data.title || "").trim(),
+          content: String(data.content || "").trim(),
+          updatedAt: now
+        });
+        writeKey("notebook", nb);
+        return nb.notes[idx];
+      }
+    }
+    const created = {
+      id: "NT_" + now + "_" + Math.random().toString(36).slice(2, 5),
+      lessonId: data.lessonId || "ALL",
+      title: String(data.title || "").trim(),
+      content: String(data.content || "").trim(),
+      createdAt: now,
+      updatedAt: now
+    };
+    nb.notes.unshift(created);
+    writeKey("notebook", nb);
+    return created;
+  }
+
+  function deletePersonalNote(id) {
+    const nb = readKey("notebook");
+    nb.notes = (nb.notes || []).filter((n) => n.id !== id);
+    writeKey("notebook", nb);
+  }
+
+  /** Lấy danh sách ID từ vựng đến hạn cần ôn tập theo lịch SRS */
+  function getDueReviewVocabIds() {
+    const vp = readKey("vocabularyProgress");
+    const now = Date.now();
+    return Object.keys(vp)
+      .filter((vid) => {
+        const e = vp[vid];
+        if (!e || e.status === "new") return false;
+        if (e.status === "review") return true;
+        if (e.nextReviewAt && e.nextReviewAt <= now) return true;
+        return false;
+      })
+      .sort((a, b) => (vp[b].wrongCount || 0) - (vp[a].wrongCount || 0));
+  }
+
+  /** Đặt lại toàn bộ tiến độ học tập về mặc định (giữ lại chế độ giao diện Sáng/Tối) */
+  function resetAllProgress() {
+    const currentSettings = getSettings();
+    Object.keys(KEYS).forEach((keyName) => {
+      writeKey(keyName, JSON.parse(JSON.stringify(DEFAULTS[keyName])));
+    });
+    updateSettings({
+      theme: currentSettings.theme,
+      ttsRate: currentSettings.ttsRate,
+      toneColors: currentSettings.toneColors
+    });
+    window.localStorage.removeItem("hsk1_hub_saved_writings");
+    return true;
+  }
+
   window.HSKHub = window.HSKHub || {};
   window.HSKHub.storage = {
     SCHEMA_VERSION,
@@ -421,6 +643,18 @@
     isFavorite,
     toggleFavorite,
     isGrammarCompleted,
-    toggleGrammarCompleted
+    toggleGrammarCompleted,
+    getReadingEntry,
+    setReadingCompleted,
+    recordExerciseAttempt,
+    addWrongAnswerLog,
+    removeWrongAnswerLog,
+    getNotebook,
+    saveCustomSentence,
+    deleteCustomSentence,
+    savePersonalNote,
+    deletePersonalNote,
+    getDueReviewVocabIds,
+    resetAllProgress
   };
 })(window);

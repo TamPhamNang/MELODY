@@ -66,20 +66,37 @@ Giao diện mang cảm hứng **Modern Chinese Style (Tân Trung Hoa)** với b�
   - **Tự viết nhớ từ:** Ẩn mặt chữ mẫu để người học tự viết lại cả từ theo nghĩa tiếng Việt, sau đó chấm độ chuẩn xác hình dáng tổng thể của toàn bộ từ.
 - Hỗ trợ đổi màu mực (Đen mực / Đỏ son) và xuất lưu ảnh bài viết cá nhân.
 
-### 🔊 Bộ phát Âm thanh Tĩnh & Lưu trữ Tiến độ (`LocalStorage`)
+### 📖 Luyện đọc Hội thoại (`阅读对话`) & Luyện tập 6 Dạng Bài (`综合练习`)
+- **22 bài hội thoại tương tác:** Hiển thị Pinyin mặc định thích ứng theo độ khó từng bài (`Đầy đủ` → `Từ mới` → `Ẩn Pinyin`), có nút bật/tắt Pinyin & dịch nghĩa, bấm tra từ trực tiếp (`Tap-to-Define`), phát âm từng câu hoặc **Phát liên tục toàn bài** và làm câu hỏi đọc hiểu.
+- **6 dạng bài luyện tập:** Trắc nghiệm, Nối câu hai cột A–B bằng thao tác chạm, Điền từ chỗ trống, Sắp xếp từ thành câu, Dịch câu Việt–Trung (hỗ trợ cả gõ chữ lẫn bấm mảnh từ gợi ý trên điện thoại) và Nghe hiểu MP3.
+
+### 📓 Sổ tay Cá nhân (`个人笔记`) & Thống kê Ôn tập SRS (`学习统计`)
+- **5 ngăn Sổ tay:** Quản lý *Từ yêu thích*, *Ngữ pháp đã lưu*, *Câu tự đặt* (tự động ghép âm phát tiếng từ kho MP3 tĩnh), *Câu làm sai* (tự động lưu từ phần Luyện tập) và *Ghi chú riêng*.
+- **Bảng thống kê & Trung tâm Ôn tập SRS:** Theo dõi tỷ lệ thuộc từ, độ chính xác bài tập, biểu đồ hoạt động 7 ngày gần nhất, tiến độ từng bài học, danh sách từ/câu sai đến hạn ôn tập và quản lý Xuất / Nhập tệp `.json` sao lưu.
+
+### 🎤 Luyện nói, Đối chiếu Giọng & Chấm Phát âm qua Mic (`发音练习`)
+- Tích hợp nút Micro luyện nói trực tiếp trên từng thẻ Từ vựng, thẻ tra từ nổi (`Tap-to-Define`) và từng câu trong 22 bài Hội thoại.
+- **Thu âm đối chiếu tại chỗ (`Shadowing`):** Ghi lại giọng đọc thực tế bằng `MediaRecorder` ngay trên trình duyệt để người học bấm **Đối chiếu Mẫu → Bạn** nghe nối tiếp với âm thanh `.mp3` chuẩn.
+- **Chấm độ khớp âm thông minh:** Đối sánh âm tiết Pinyin & chữ đồng âm (không chấm oan các chữ đồng âm như `他 / 她 / 它`), tô màu từng chữ **Đúng chuẩn (Xanh)** / **Gần đúng (Vàng)** / **Lệch âm (Đỏ)** kèm mẹo chỉnh khẩu hình tiếng Việt cụ thể cho âm bật hơi, âm quặt lưỡi `zh/ch/sh` và âm tròn môi.
+
+### 🦈 Trò chơi "Đại dương Từ vựng" – Gõ chữ đẩy lùi cá mập (`词汇海洋`)
+- Sân khấu đại dương tương tác thời gian thực: gõ nhanh Pinyin không dấu để thắp sáng từng ô chữ cái, đẩy lùi đàn cá mập bảo vệ Mèo Thợ Lặn MELODY và tự động phát âm từ vừa gõ xong.
+- Lọc linh hoạt theo **Bài học**, **Từ loại**, **3 mức gợi ý** (*Hán tự + Nghĩa*, *Chỉ Hán tự*, *Chỉ Nghĩa Việt*) và **3 mức tốc độ bơi**; tích hợp sẵn **bàn phím cảm ứng QWERTY** để chơi mượt ngay trên điện thoại.
+
+### 🔊 Bộ phát Âm thanh Tĩnh & Giao diện Di động Chuẩn App
 - Phát âm thanh từ kho `1.362` tệp `.mp3` nội bộ qua bộ đệm `Blob URL`, hỗ trợ chuyển đổi tốc độ đọc **Chuẩn (`1.0x`)** và **Chậm rõ âm (`0.7x 慢`)** giữ nguyên cao độ giọng.
-- Toàn bộ tiến độ học tập, từ yêu thích, chuỗi ngày học được lưu bền vững trong `LocalStorage` trình duyệt và hỗ trợ **Xuất / Nhập tệp `.json` sao lưu** để chuyển dữ liệu giữa các thiết bị.
+- Tối ưu trải nghiệm điện thoại (`360px – 430px`) với thanh điều hướng đáy 5 mục cố định, hộp thoại Bottom-Sheet và dải thẻ vuốt ngang mượt mà.
 
 ---
 
-## 4. Lộ trình Phát triển (`Beta` → `v1.0` & Mở rộng Đa cấp)
+## 4. Trạng thái Tính năng & Mở rộng
 
-- [x] Khung giao diện SPA, Hash Router, Chế độ Sáng/Tối, Tìm kiếm toàn cục `Ctrl + K` & `Tap-to-Define`
-- [x] Hệ thống Âm thanh tĩnh (`1.362` tệp MP3) & Lưu trữ tiến độ `LocalStorage` + Sao lưu JSON
-- [x] Phân hệ Trang chủ (`今日学习`), Kho Từ vựng (`372 từ`), Flashcard (`6 chế độ + SRS`), Ngữ pháp (`39 chủ điểm`)
+- [x] Khung giao diện SPA, Hash Router, Giao diện Điện thoại chuẩn App, Chế độ Sáng/Tối, Spotlight `Ctrl + K` & `Tap-to-Define`
+- [x] Hệ thống Âm thanh tĩnh (`1.362` tệp MP3) & Lưu trữ tiến độ `LocalStorage` + Sao lưu / Khôi phục JSON
+- [x] Phân hệ Trang chủ (`今日学习`), Kho Từ vựng (`372 từ` + chia nhóm **Từ loại**), Flashcard (`6 chế độ + lọc Từ loại + SRS`), Ngữ pháp (`39 chủ điểm`)
 - [x] Phân hệ Luyện viết Hán tự Canvas (`Bút thuận + Tự khớp nét` & `Tự viết nhớ từ` cho `433 chữ`)
+- [x] Phân hệ **Luyện đọc 22 hội thoại**, **Luyện nói & Chấm phát âm qua Mic**, **Luyện tập 6 dạng bài**, **Trò chơi Gõ từ đẩy cá mập**, **Sổ tay cá nhân 5 ngăn** và **Thống kê & Ôn tập SRS**
 - [x] Kiến trúc dữ liệu mở rộng đa cấp độ (`data/courses.json` & `data/SCHEMA_EXPANSION.md` sẵn sàng cho `HSK 2, 3, 4`)
-- [ ] Hoàn thiện giao diện tương tác đầy đủ cho **Luyện đọc 22 hội thoại**, **Luyện tập 6 dạng bài**, **Sổ tay cá nhân** và **Bảng thống kê chuyên sâu** (dữ liệu JSON & âm thanh đã nạp sẵn 100%)
 
 ---
 
@@ -88,6 +105,8 @@ Giao diện mang cảm hứng **Modern Chinese Style (Tân Trung Hoa)** với b�
 ```text
 MELODY/
 ├── index.html                  # Khung ứng dụng đơn trang (SPA Shell)
+├── ARCHITECTURE.md             # Tài liệu kiến trúc hệ thống & quy chuẩn bảo trì
+├── AGENTS.md                   # Quy tắc đồng bộ kiến trúc tự động cho AI Agent
 ├── .nojekyll                   # Tắt xử lý Jekyll khi triển khai trên GitHub Pages
 ├── .github/workflows/
 │   └── deploy-pages.yml        # GitHub Actions tự động triển khai GitHub Pages
@@ -115,10 +134,16 @@ MELODY/
     ├── storage.js              # Quản lý LocalStorage, SRS, Streak & Xuất/Nhập JSON sao lưu
     ├── audio.js                # Bộ phát âm thanh MP3 tĩnh đa tốc độ (1.0x / 0.7x)
     ├── router.js               # Bộ điều hướng Hash Router (#/dashboard, #/vocabulary...)
-    ├── vocabulary.js           # Phân hệ tra cứu & quản lý Từ vựng
+    ├── pronunciation.js        # Bộ Luyện nói, thu âm đối chiếu & chấm phát âm qua Mic
+    ├── vocabulary.js           # Phân hệ tra cứu, lọc & chia nhóm Từ vựng theo Từ loại
     ├── flashcard.js            # Phân hệ 6 chế độ ghi nhớ & ôn tập từ vựng
     ├── grammar.js              # Phân hệ học Ngữ pháp & bài tập áp dụng nhanh
     ├── writing.js              # Phân hệ Canvas Luyện viết bút thuận & tự viết nhớ từ
+    ├── reading.js              # Phân hệ Luyện đọc 22 hội thoại & câu hỏi đọc hiểu
+    ├── practice.js             # Phân hệ Luyện tập 6 dạng bài tương tác
+    ├── game.js                 # Trò chơi Đại dương Từ vựng gõ Pinyin đẩy lùi cá mập
+    ├── notebook.js             # Phân hệ Sổ tay cá nhân 5 ngăn
+    ├── statistics.js           # Phân hệ Thống kê tiến độ, Ôn tập SRS & Sao lưu
     └── main.js                 # Khởi tạo ứng dụng, tải dữ liệu đa cấp, Spotlight & Trang chủ
 ```
 

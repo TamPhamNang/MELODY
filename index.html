@@ -18,12 +18,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Hệ thống CSS phân tách rõ ràng theo chức năng (đường dẫn tương đối chuẩn GitHub Pages) -->
-  <link rel="stylesheet" href="./css/variables.css?v=8" />
-  <link rel="stylesheet" href="./css/layout.css?v=8" />
-  <link rel="stylesheet" href="./css/components.css?v=8" />
-  <link rel="stylesheet" href="./css/main.css?v=8" />
-  <link rel="stylesheet" href="./css/modules.css?v=8" />
-  <link rel="stylesheet" href="./css/responsive.css?v=8" />
+  <link rel="stylesheet" href="./css/variables.css?v=12" />
+  <link rel="stylesheet" href="./css/layout.css?v=12" />
+  <link rel="stylesheet" href="./css/components.css?v=12" />
+  <link rel="stylesheet" href="./css/main.css?v=12" />
+  <link rel="stylesheet" href="./css/modules.css?v=12" />
+  <link rel="stylesheet" href="./css/responsive.css?v=12" />
 </head>
 <body>
   <div class="app-shell">
@@ -154,6 +154,20 @@
             <span class="nav-label-wrap">
               <span>Luyện tập</span>
               <span class="nav-label-zh">练习</span>
+            </span>
+          </a>
+
+          <a href="#/game" class="nav-link" data-route="/game">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+              <line x1="6" y1="12" x2="10" y2="12"></line>
+              <line x1="8" y1="10" x2="8" y2="14"></line>
+              <circle cx="15" cy="11" r="1" fill="currentColor"></circle>
+              <circle cx="18" cy="13" r="1" fill="currentColor"></circle>
+            </svg>
+            <span class="nav-label-wrap">
+              <span>Trò chơi gõ từ</span>
+              <span class="nav-label-zh">词汇海洋</span>
             </span>
           </a>
 
@@ -362,13 +376,19 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Các module JavaScript thuần -->
-  <script src="./js/storage.js?v=8"></script>
-  <script src="./js/audio.js?v=8"></script>
-  <script src="./js/router.js?v=8"></script>
-  <script src="./js/vocabulary.js?v=8"></script>
-  <script src="./js/flashcard.js?v=8"></script>
-  <script src="./js/grammar.js?v=8"></script>
-  <script src="./js/writing.js?v=8"></script>
-  <script src="./js/main.js?v=8"></script>
+  <script src="./js/storage.js?v=12"></script>
+  <script src="./js/audio.js?v=12"></script>
+  <script src="./js/router.js?v=12"></script>
+  <script src="./js/pronunciation.js?v=12"></script>
+  <script src="./js/vocabulary.js?v=12"></script>
+  <script src="./js/flashcard.js?v=12"></script>
+  <script src="./js/grammar.js?v=12"></script>
+  <script src="./js/writing.js?v=12"></script>
+  <script src="./js/reading.js?v=12"></script>
+  <script src="./js/practice.js?v=12"></script>
+  <script src="./js/game.js?v=12"></script>
+  <script src="./js/notebook.js?v=12"></script>
+  <script src="./js/statistics.js?v=12"></script>
+  <script src="./js/main.js?v=12"></script>
 </body>
 </html>

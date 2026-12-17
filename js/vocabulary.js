@@ -26,6 +26,36 @@
       .trim();
   }
 
+  const POS_GROUPS = [
+    { value: "ALL", label: "Tất cả từ loại", shortLabel: "Tất cả loại" },
+    { value: "N", label: "Danh từ", shortLabel: "Danh từ" },
+    { value: "V", label: "Động từ", shortLabel: "Động từ" },
+    { value: "Adj", label: "Tính từ", shortLabel: "Tính từ" },
+    { value: "Adv", label: "Phó từ", shortLabel: "Phó từ" },
+    { value: "Pron", label: "Đại từ / Từ hỏi", shortLabel: "Đại từ" },
+    { value: "M", label: "Lượng từ", shortLabel: "Lượng từ" },
+    { value: "Num", label: "Số từ", shortLabel: "Số từ" },
+    { value: "PrepConj", label: "Giới từ / Liên từ", shortLabel: "Giới / Liên từ" },
+    { value: "PropN", label: "Tên riêng / Địa danh", shortLabel: "Tên riêng" }
+  ];
+
+  function matchesPosGroup(wordPos, group) {
+    if (!group || group === "ALL") return true;
+    const raw = String(wordPos || "");
+    if (group === "PrepConj") {
+      return raw === "Prep" || raw === "Conj" || raw === "Part" || raw === "Intj";
+    }
+    return raw.split("/").includes(group);
+  }
+
+  function getPrimaryPosGroupKey(wordPos) {
+    const raw = String(wordPos || "");
+    for (let i = 1; i < POS_GROUPS.length; i++) {
+      if (matchesPosGroup(raw, POS_GROUPS[i].value)) return POS_GROUPS[i].value;
+    }
+    return "N";
+  }
+
   function escapeHtml(str) {
     return HSKHub.utils.escapeHtml(str);
   }
@@ -145,20 +175,15 @@
           </div>
 
           <div style="display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:flex-end;">
+            <button type="button" class="btn btn-secondary btn-sm" id="detail-practice-pronun">
+              Luyện phát âm
+            </button>
             <a href="#/writing?lesson=${word.lessonId}&word=${word.id}" class="btn btn-bronze btn-sm" id="detail-go-writing">
               Luyện viết từ này
             </a>
             <a href="#/flashcard?lesson=${word.lessonId}" class="btn btn-primary btn-sm" id="detail-go-flashcard">
               Ôn Flashcard Bài ${lesson ? lesson.number : ""}
             </a>
-          <div class="lesson-quick-pills" id="vocab-lesson-pills" style="margin-top:0.75rem;" aria-label="Chọn nhanh bài học bất kỳ">
-            <button type="button" class="lesson-pill ${filterState.lesson === "ALL" ? "is-active" : ""}" data-vocab-pill="ALL">Tất cả</button>
-            ${HSKHub.state.lessons
-              .map(
-                (l) =>
-                  `<button type="button" class="lesson-pill ${filterState.lesson === l.id ? "is-active" : ""}" data-vocab-pill="${l.id}" title="${escapeHtml(l.titleZh)} – ${escapeHtml(l.titleVi)}">Bài ${l.number}</button>`
-              )
-              .join("")}
           </div>
         </div>
       `;
@@ -167,6 +192,21 @@
       overlay.querySelector("#detail-speak-word").addEventListener("click", () => HSKHub.speak(word.hanzi));
       const exBtn = overlay.querySelector("#detail-speak-ex");
       if (exBtn) exBtn.addEventListener("click", () => HSKHub.speak(word.example.hanzi));
+
+      const pronBtn = overlay.querySelector("#detail-practice-pronun");
+      if (pronBtn) {
+        pronBtn.addEventListener("click", () => {
+          closeDetail();
+          if (HSKHub.pronunciation && HSKHub.pronunciation.openCoachModal) {
+            HSKHub.pronunciation.openCoachModal({
+              hanzi: word.hanzi,
+              pinyin: word.pinyin,
+              meaningVi: word.meaningVi,
+              lessonId: word.lessonId
+            });
+          }
+        });
+      }
 
       overlay.querySelector("#detail-fav-btn").addEventListener("click", () => {
         const added = HSKHub.storage.toggleFavorite("vocabulary", word.id);
@@ -202,23 +242,10 @@
     const filterState = {
       search: "",
       lesson: initialLesson,
-      pos: "ALL",
-      status: (query && query.status) || "ALL"
+      pos: (query && query.pos) || "ALL",
+      status: (query && query.status) || "ALL",
+      groupByPos: false
     };
-
-    // Tập hợp các nhóm từ loại thực tế
-    const posGroups = [
-      { value: "ALL", label: "Tất cả từ loại" },
-      { value: "N", label: "Danh từ" },
-      { value: "V", label: "Động từ" },
-      { value: "Adj", label: "Tính từ" },
-      { value: "Adv", label: "Phó từ" },
-      { value: "Pron", label: "Đại từ / Từ hỏi" },
-      { value: "M", label: "Lượng từ" },
-      { value: "Num", label: "Số từ" },
-      { value: "PrepConj", label: "Giới từ / Liên từ" },
-      { value: "PropN", label: "Tên riêng / Địa danh" }
-    ];
 
     container.innerHTML = `
       <div class="module-page">
@@ -229,35 +256,30 @@
               <span class="module-banner-zh">词汇库</span>
             </h2>
             <p style="color:var(--text-secondary); font-size:0.92rem;">
-              Tra cứu ${totalVocab} từ vựng, nghe phát âm, đánh dấu yêu thích hoặc chuyển sang Luyện viết & Flashcard.
+              Tra cứu ${totalVocab} từ vựng theo bài học hoặc từ loại, nghe phát âm, luyện nói qua mic hoặc chuyển sang Flashcard & Trò chơi.
             </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             <a href="#/flashcard${filterState.lesson !== "ALL" ? `?lesson=${filterState.lesson}` : ""}" class="btn btn-primary btn-sm" id="vocab-to-flashcard-btn">
-              Học với 6 chế độ Flashcard
+              Flashcard
             </a>
             <a href="#/writing${filterState.lesson !== "ALL" ? `?lesson=${filterState.lesson}` : ""}" class="btn btn-bronze btn-sm" id="vocab-to-writing-btn">
-              Luyện viết Hán tự
+              Luyện viết
             </a>
-          <div class="lesson-quick-pills" id="vocab-lesson-pills" style="margin-top:0.75rem;" aria-label="Chọn nhanh bài học bất kỳ">
-            <button type="button" class="lesson-pill ${filterState.lesson === "ALL" ? "is-active" : ""}" data-vocab-pill="ALL">Tất cả</button>
-            ${HSKHub.state.lessons
-              .map(
-                (l) =>
-                  `<button type="button" class="lesson-pill ${filterState.lesson === l.id ? "is-active" : ""}" data-vocab-pill="${l.id}" title="${escapeHtml(l.titleZh)} – ${escapeHtml(l.titleVi)}">Bài ${l.number}</button>`
-              )
-              .join("")}
+            <a href="#/game${filterState.lesson !== "ALL" ? `?lesson=${filterState.lesson}` : ""}" class="btn btn-secondary btn-sm" id="vocab-to-game-btn">
+              Trò chơi gõ từ
+            </a>
           </div>
         </div>
 
-        <div class="book-card" style="padding: var(--space-4) var(--space-5);">
+        <div class="book-card" style="padding: var(--space-4) var(--space-5); display:flex; flex-direction:column; gap:var(--space-3);">
           <div class="filter-bar">
             <div class="search-input-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input type="search" id="vocab-search-input" class="input-control" placeholder="Tìm Hán tự, Pinyin (vd: niurou / niúròu) hoặc nghĩa Việt..." aria-label="Tìm kiếm từ vựng" />
+              <input type="search" id="vocab-search-input" class="input-control" placeholder="Tìm Hán tự, Pinyin không dấu hoặc nghĩa Việt..." aria-label="Tìm kiếm từ vựng" />
             </div>
 
             <select id="vocab-lesson-select" class="select-control" aria-label="Lọc theo bài học">
@@ -271,7 +293,7 @@
             </select>
 
             <select id="vocab-pos-select" class="select-control" aria-label="Lọc theo loại từ">
-              ${posGroups.map((g) => `<option value="${g.value}">${escapeHtml(g.label)}</option>`).join("")}
+              ${POS_GROUPS.map((g) => `<option value="${g.value}" ${filterState.pos === g.value ? "selected" : ""}>${escapeHtml(g.label)}</option>`).join("")}
             </select>
 
             <select id="vocab-status-select" class="select-control" aria-label="Lọc theo trạng thái học">
@@ -282,8 +304,11 @@
               <option value="review" ${filterState.status === "review" ? "selected" : ""}>Cần ôn tập</option>
               <option value="fav" ${filterState.status === "fav" ? "selected" : ""}>★ Đã yêu thích</option>
             </select>
-          <div class="lesson-quick-pills" id="vocab-lesson-pills" style="margin-top:0.75rem;" aria-label="Chọn nhanh bài học bất kỳ">
-            <button type="button" class="lesson-pill ${filterState.lesson === "ALL" ? "is-active" : ""}" data-vocab-pill="ALL">Tất cả</button>
+          </div>
+
+          <!-- DẢI CHỌN NHANH THEO BÀI HỌC -->
+          <div class="lesson-quick-pills" id="vocab-lesson-pills" aria-label="Chọn nhanh bài học">
+            <button type="button" class="lesson-pill ${filterState.lesson === "ALL" ? "is-active" : ""}" data-vocab-pill="ALL">Tất cả bài</button>
             ${HSKHub.state.lessons
               .map(
                 (l) =>
@@ -291,14 +316,27 @@
               )
               .join("")}
           </div>
+
+          <!-- DẢI NÚT CHIA NHANH THEO TỪ LOẠI -->
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; padding-top:0.35rem; border-top:1px dashed var(--border-subtle);">
+            <div class="lesson-quick-pills" id="vocab-pos-pills" aria-label="Chọn nhanh theo từ loại" style="flex:1; min-width:0;">
+              ${POS_GROUPS.map(
+                (g) =>
+                  `<button type="button" class="lesson-pill ${filterState.pos === g.value ? "is-active" : ""}" data-vocab-pos-pill="${g.value}">${escapeHtml(g.shortLabel)}</button>`
+              ).join("")}
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="vocab-group-pos-btn">
+              Chia nhóm từ loại
+            </button>
+          </div>
         </div>
 
         <div class="filter-summary-bar">
           <span id="vocab-result-count">Đang hiển thị...</span>
-          <span style="font-size:0.8rem; color:var(--text-muted);">Bấm vào thẻ từ để xem ví dụ, biến thể và đổi trạng thái học</span>
+          <span style="font-size:0.8rem; color:var(--text-muted);">Bấm vào thẻ từ để xem ví dụ, biến thể và luyện phát âm</span>
         </div>
 
-        <div class="vocab-grid" id="vocab-cards-grid"></div>
+        <div id="vocab-cards-container" class="module-page" style="gap: var(--space-5);"></div>
       </div>
     `;
 
@@ -306,16 +344,12 @@
     const lessonSelect = container.querySelector("#vocab-lesson-select");
     const posSelect = container.querySelector("#vocab-pos-select");
     const statusSelect = container.querySelector("#vocab-status-select");
-    const gridEl = container.querySelector("#vocab-cards-grid");
+    const groupPosBtn = container.querySelector("#vocab-group-pos-btn");
+    const gridEl = container.querySelector("#vocab-cards-container");
     const countEl = container.querySelector("#vocab-result-count");
     const toFlashBtn = container.querySelector("#vocab-to-flashcard-btn");
     const toWriteBtn = container.querySelector("#vocab-to-writing-btn");
-
-    function matchesPosGroup(wordPos, group) {
-      if (group === "ALL") return true;
-      if (group === "PrepConj") return wordPos === "Prep" || wordPos === "Conj" || wordPos === "Part" || wordPos === "Intj";
-      return wordPos.split("/").includes(group);
-    }
+    const toGameBtn = container.querySelector("#vocab-to-game-btn");
 
     function renderCards() {
       const qRaw = filterState.search.trim().toLowerCase();
@@ -348,15 +382,19 @@
         return true;
       });
 
-      const lessonQuery = filterState.lesson !== "ALL" ? `?lesson=${filterState.lesson}` : "";
-      toFlashBtn.href = `#/flashcard${lessonQuery}`;
-      toWriteBtn.href = `#/writing${lessonQuery}`;
+      const queryParts = [];
+      if (filterState.lesson !== "ALL") queryParts.push(`lesson=${filterState.lesson}`);
+      if (filterState.pos !== "ALL") queryParts.push(`pos=${filterState.pos}`);
+      const qSuffix = queryParts.length > 0 ? `?${queryParts.join("&")}` : "";
+      toFlashBtn.href = `#/flashcard${qSuffix}`;
+      toWriteBtn.href = `#/writing${filterState.lesson !== "ALL" ? `?lesson=${filterState.lesson}` : ""}`;
+      if (toGameBtn) toGameBtn.href = `#/game${qSuffix}`;
 
       countEl.innerHTML = `Tìm thấy <strong>${filtered.length}</strong> / ${HSKHub.state.vocabulary.length} từ vựng`;
 
       if (filtered.length === 0) {
         gridEl.innerHTML = `
-          <div class="book-card" style="grid-column: 1 / -1; text-align:center; padding: 2.5rem;">
+          <div class="book-card" style="text-align:center; padding: 2.5rem;">
             <p style="font-size:1.05rem; font-weight:600;">Không tìm thấy từ vựng phù hợp với bộ lọc hiện tại.</p>
             <button type="button" class="btn btn-secondary btn-sm" id="reset-vocab-filters" style="margin-top:0.75rem;">Đặt lại bộ lọc</button>
           </div>`;
@@ -371,70 +409,123 @@
             lessonSelect.value = "ALL";
             posSelect.value = "ALL";
             statusSelect.value = "ALL";
+            syncLessonPillHighlight();
+            syncPosPillHighlight();
             renderCards();
           });
         }
         return;
       }
 
-      gridEl.innerHTML = filtered
-        .map((w) => {
-          const prog = HSKHub.storage.getVocabEntry(w.id);
-          const isFav = HSKHub.storage.isFavorite("vocabulary", w.id);
-          const stMeta = STATUS_META[prog.status] || STATUS_META.new;
-          const lessonNum = HSKHub.utils.getLessonNumber(w.lessonId);
-          const variantText =
-            w.variants && w.variants.length > 0 ? `≈ ${w.variants.map((v) => v.hanzi).join(" / ")}` : "";
+      function renderSingleVocabCardHtml(w) {
+        const prog = HSKHub.storage.getVocabEntry(w.id);
+        const isFav = HSKHub.storage.isFavorite("vocabulary", w.id);
+        const stMeta = STATUS_META[prog.status] || STATUS_META.new;
+        const lessonNum = HSKHub.utils.getLessonNumber(w.lessonId);
+        const variantText =
+          w.variants && w.variants.length > 0 ? `≈ ${w.variants.map((v) => v.hanzi).join(" / ")}` : "";
 
-          return `
-            <article class="book-card book-card--interactive vocab-card" data-vocab-id="${w.id}" tabindex="0">
-              <div>
-                <div class="vocab-card-top">
-                  <span class="badge ${stMeta.badgeClass}">${stMeta.label}${prog.status === "learning" ? ` ${prog.correctStreak}/3` : ""}</span>
-                  <span style="font-size:0.76rem; color:var(--text-muted); font-weight:600;">Bài ${lessonNum} · ${escapeHtml(w.posLabelVi)}</span>
-                </div>
-
-                <div style="margin-top:0.5rem;">
-                  <div class="vocab-hanzi">${escapeHtml(w.hanzi)}</div>
-                  <div class="vocab-pinyin">${HSKHub.utils.formatPinyinHtml(w.pinyin)}</div>
-                </div>
-
-                <div class="vocab-meaning" style="margin-top:0.45rem;">${escapeHtml(w.meaningVi)}</div>
-                ${variantText ? `<span class="vocab-variant-note">${escapeHtml(variantText)}</span>` : ""}
+        return `
+          <article class="book-card book-card--interactive vocab-card" data-vocab-id="${w.id}" tabindex="0">
+            <div>
+              <div class="vocab-card-top">
+                <span class="badge ${stMeta.badgeClass}">${stMeta.label}${prog.status === "learning" ? ` ${prog.correctStreak}/3` : ""}</span>
+                <span style="font-size:0.76rem; color:var(--text-muted); font-weight:600;">Bài ${lessonNum} · ${escapeHtml(w.posLabelVi)}</span>
               </div>
 
-              <div class="vocab-card-actions">
-                <div style="display:flex; gap:6px;">
-                  <button type="button" class="btn btn-icon btn-sm" data-speak-word="${escapeHtml(w.hanzi)}" aria-label="Phát âm ${escapeHtml(w.hanzi)}" title="Nghe phát âm">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                    </svg>
-                  </button>
-                  <a href="#/writing?lesson=${w.lessonId}&word=${w.id}" class="btn btn-icon btn-sm" data-stop-prop aria-label="Luyện viết ${escapeHtml(w.hanzi)}" title="Luyện viết từ này">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-                      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-                    </svg>
-                  </a>
-                </div>
+              <div style="margin-top:0.5rem;">
+                <div class="vocab-hanzi">${escapeHtml(w.hanzi)}</div>
+                <div class="vocab-pinyin">${HSKHub.utils.formatPinyinHtml(w.pinyin)}</div>
+              </div>
 
-                <button type="button" class="fav-btn ${isFav ? "is-fav" : ""}" data-fav-word="${w.id}" aria-label="Yêu thích ${escapeHtml(w.hanzi)}" title="Đánh dấu yêu thích">
-                  <svg viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              <div class="vocab-meaning" style="margin-top:0.45rem;">${escapeHtml(w.meaningVi)}</div>
+              ${variantText ? `<span class="vocab-variant-note">${escapeHtml(variantText)}</span>` : ""}
+            </div>
+
+            <div class="vocab-card-actions">
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-icon btn-sm" data-speak-word="${escapeHtml(w.hanzi)}" aria-label="Phát âm ${escapeHtml(w.hanzi)}" title="Nghe phát âm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                   </svg>
                 </button>
+                <button type="button" class="btn btn-icon btn-sm" data-pronun-word="${w.id}" aria-label="Luyện đọc ${escapeHtml(w.hanzi)}" title="Luyện đọc & chấm phát âm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                  </svg>
+                </button>
+                <a href="#/writing?lesson=${w.lessonId}&word=${w.id}" class="btn btn-icon btn-sm" data-stop-prop aria-label="Luyện viết ${escapeHtml(w.hanzi)}" title="Luyện viết từ này">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  </svg>
+                </a>
               </div>
-            </article>
-          `;
-        })
-        .join("");
 
-      // Gắn sự kiện phát âm, yêu thích, mở chi tiết
+              <button type="button" class="fav-btn ${isFav ? "is-fav" : ""}" data-fav-word="${w.id}" aria-label="Yêu thích ${escapeHtml(w.hanzi)}" title="Đánh dấu yêu thích">
+                <svg viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      if (!filterState.groupByPos) {
+        gridEl.innerHTML = `<div class="vocab-grid">${filtered.map(renderSingleVocabCardHtml).join("")}</div>`;
+      } else {
+        const buckets = new Map();
+        POS_GROUPS.slice(1).forEach((g) => buckets.set(g.value, []));
+        filtered.forEach((w) => {
+          const gk = getPrimaryPosGroupKey(w.pos);
+          if (!buckets.has(gk)) buckets.set(gk, []);
+          buckets.get(gk).push(w);
+        });
+
+        let sectionsHtml = "";
+        POS_GROUPS.slice(1).forEach((g) => {
+          const list = buckets.get(g.value) || [];
+          if (list.length === 0) return;
+          sectionsHtml += `
+            <section style="display:flex; flex-direction:column; gap:var(--space-3);">
+              <div class="section-header" style="margin-bottom:0;">
+                <div class="section-title-group">
+                  <h3 class="section-title">${escapeHtml(g.label)}</h3>
+                  <span class="badge badge-bronze">${list.length} từ</span>
+                </div>
+              </div>
+              <div class="vocab-grid">${list.map(renderSingleVocabCardHtml).join("")}</div>
+            </section>
+          `;
+        });
+        gridEl.innerHTML = sectionsHtml;
+      }
+
+      // Gắn sự kiện phát âm, luyện đọc mic, yêu thích, mở chi tiết
       gridEl.querySelectorAll("[data-speak-word]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           HSKHub.speak(btn.getAttribute("data-speak-word"), btn);
+        });
+      });
+
+      gridEl.querySelectorAll("[data-pronun-word]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const word = HSKHub.state.vocabulary.find((v) => v.id === btn.getAttribute("data-pronun-word"));
+          if (word && HSKHub.pronunciation && HSKHub.pronunciation.openCoachModal) {
+            HSKHub.pronunciation.openCoachModal({
+              hanzi: word.hanzi,
+              pinyin: word.pinyin,
+              meaningVi: word.meaningVi,
+              lessonId: word.lessonId
+            });
+          }
         });
       });
 
@@ -473,6 +564,12 @@
       });
     }
 
+    function syncPosPillHighlight() {
+      container.querySelectorAll("[data-vocab-pos-pill]").forEach((p) => {
+        p.classList.toggle("is-active", p.getAttribute("data-vocab-pos-pill") === filterState.pos);
+      });
+    }
+
     container.querySelectorAll("[data-vocab-pill]").forEach((pill) => {
       pill.addEventListener("click", () => {
         filterState.lesson = pill.getAttribute("data-vocab-pill");
@@ -482,6 +579,23 @@
         syncLessonPillHighlight();
         renderCards();
       });
+    });
+
+    container.querySelectorAll("[data-vocab-pos-pill]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        filterState.pos = pill.getAttribute("data-vocab-pos-pill");
+        posSelect.value = filterState.pos;
+        syncPosPillHighlight();
+        renderCards();
+      });
+    });
+
+    groupPosBtn.addEventListener("click", () => {
+      filterState.groupByPos = !filterState.groupByPos;
+      groupPosBtn.classList.toggle("btn-primary", filterState.groupByPos);
+      groupPosBtn.classList.toggle("btn-secondary", !filterState.groupByPos);
+      groupPosBtn.textContent = filterState.groupByPos ? "Bỏ chia nhóm" : "Chia nhóm từ loại";
+      renderCards();
     });
 
     searchInput.addEventListener("input", () => {
@@ -497,6 +611,7 @@
     });
     posSelect.addEventListener("change", () => {
       filterState.pos = posSelect.value;
+      syncPosPillHighlight();
       renderCards();
     });
     statusSelect.addEventListener("change", () => {
@@ -510,6 +625,8 @@
   HSKHub.vocabulary = {
     renderVocabularyPage,
     openVocabDetailModal,
-    stripPinyinTones
+    stripPinyinTones,
+    POS_GROUPS,
+    matchesPosGroup
   };
 })(window);

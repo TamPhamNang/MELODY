@@ -227,10 +227,11 @@
         <span class="badge badge-bronze">${escapeHtml(word.posLabelVi)}</span>
       </div>
       <div style="font-size:0.92rem; font-weight:600; color:var(--text-primary);">${escapeHtml(word.meaningVi)}</div>
-      <div style="display:flex; gap:6px; margin-top:4px;">
-        <button type="button" class="btn btn-primary btn-sm" id="pop-speak-btn" style="min-height:32px; padding:0.25rem 0.65rem;">Nghe</button>
-        <a href="#/writing?lesson=${word.lessonId}&word=${word.id}" class="btn btn-bronze btn-sm" id="pop-write-btn" style="min-height:32px; padding:0.25rem 0.65rem;">Tập viết</a>
-        <button type="button" class="btn btn-secondary btn-sm" id="pop-detail-btn" style="min-height:32px; padding:0.25rem 0.65rem;">Chi tiết</button>
+      <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="pop-speak-btn" style="min-height:32px; padding:0.25rem 0.6rem;">Nghe</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="pop-pron-btn" style="min-height:32px; padding:0.25rem 0.6rem;">Đọc</button>
+        <a href="#/writing?lesson=${word.lessonId}&word=${word.id}" class="btn btn-bronze btn-sm" id="pop-write-btn" style="min-height:32px; padding:0.25rem 0.6rem;">Viết</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="pop-detail-btn" style="min-height:32px; padding:0.25rem 0.6rem;">Chi tiết</button>
       </div>
     `;
     document.body.appendChild(pop);
@@ -249,6 +250,17 @@
     pop.style.top = `${top}px`;
 
     pop.querySelector("#pop-speak-btn").addEventListener("click", () => speakChinese(word.hanzi));
+    pop.querySelector("#pop-pron-btn").addEventListener("click", () => {
+      closeWordPopover();
+      if (HSKHub.pronunciation && HSKHub.pronunciation.openCoachModal) {
+        HSKHub.pronunciation.openCoachModal({
+          hanzi: word.hanzi,
+          pinyin: word.pinyin,
+          meaningVi: word.meaningVi,
+          lessonId: word.lessonId
+        });
+      }
+    });
     pop.querySelector("#pop-write-btn").addEventListener("click", closeWordPopover);
     pop.querySelector("#pop-detail-btn").addEventListener("click", () => {
       closeWordPopover();
@@ -499,7 +511,7 @@
       return;
     }
 
-    const modulesSupportingLesson = ["/vocabulary", "/flashcard", "/grammar", "/writing", "/reading", "/practice"];
+    const modulesSupportingLesson = ["/vocabulary", "/flashcard", "/grammar", "/writing", "/reading", "/practice", "/game"];
     if (modulesSupportingLesson.includes(targetPath)) {
       const targetHash = `#${targetPath}?lesson=${encodeURIComponent(lessonId)}`;
       if (window.location.hash === targetHash) {
@@ -598,6 +610,13 @@
         icon: `<path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>`
       },
       {
+        route: `#/game?lesson=${scopeParam}`,
+        zh: "词汇海洋",
+        title: "Trò chơi gõ từ",
+        desc: "Gõ Pinyin không dấu đẩy lùi đàn cá mập, rèn tốc độ phản xạ & nghe phát âm.",
+        icon: `<rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="15" cy="11" r="1" fill="currentColor"></circle><circle cx="18" cy="13" r="1" fill="currentColor"></circle>`
+      },
+      {
         route: "#/notebook",
         zh: "个人笔记",
         title: "Sổ tay cá nhân",
@@ -671,6 +690,10 @@
 
               <a href="#/grammar?lesson=${scopeParam}" class="btn btn-secondary">
                 <span>Ngữ pháp</span>
+              </a>
+
+              <a href="#/game?lesson=${scopeParam}" class="btn btn-secondary">
+                <span>Trò chơi</span>
               </a>
             </div>
           </div>
@@ -887,6 +910,9 @@
                         </a>
                         <a href="#/writing?lesson=${lesson.id}" class="btn btn-secondary btn-sm" data-quick-save-lesson="${lesson.id}">
                           Viết
+                        </a>
+                        <a href="#/reading?lesson=${lesson.id}" class="btn btn-secondary btn-sm" data-quick-save-lesson="${lesson.id}">
+                          Đọc
                         </a>
                         <button type="button" class="btn btn-icon btn-sm" data-speak="${escapeHtml(lesson.titleZh)}" aria-label="Nghe phát âm tiêu đề ${escapeHtml(lesson.titleZh)}" title="Nghe đọc tiêu đề">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -1460,74 +1486,17 @@
       return;
     }
 
-    // Đăng ký tất cả đường dẫn của ứng dụng
+    // Đăng ký đầy đủ tất cả 9 phân hệ của ứng dụng MELODY
     HSKHub.router.register("/dashboard", { titleVi: "Trang chủ", titleZh: "今日学习" }, renderDashboard);
-
-    // Giai đoạn 3: 4 phân hệ cốt lõi đã hoàn thiện
     HSKHub.router.register("/vocabulary", { titleVi: "Từ vựng", titleZh: "词汇" }, HSKHub.vocabulary.renderVocabularyPage);
     HSKHub.router.register("/flashcard", { titleVi: "Flashcard", titleZh: "闪卡" }, HSKHub.flashcard.renderFlashcardPage);
     HSKHub.router.register("/grammar", { titleVi: "Ngữ pháp", titleZh: "语法" }, HSKHub.grammar.renderGrammarPage);
     HSKHub.router.register("/writing", { titleVi: "Luyện viết", titleZh: "汉字" }, HSKHub.writing.renderWritingPage);
-
-    HSKHub.router.register("/reading", { titleVi: "Luyện đọc", titleZh: "阅读对话" }, (el, q) =>
-      renderStagePreview(
-        el,
-        {
-          charZh: "读",
-          phaseLabel: "Sẵn sàng 22 hội thoại · Triển khai đầy đủ ở Giai đoạn 4",
-          titleVi: "Luyện đọc Hội thoại",
-          titleZh: "阅读与对话",
-          description: "Thử nghiệm cơ chế hiển thị Pinyin mặc định theo tiến độ bài học (ví dụ Bài 4 ĐH 2 chỉ hiện Pinyin từ mới; Bài 11–12 ẩn hoàn toàn Pinyin) và nút bấm xem đầy đủ bên dưới:",
-          sampleType: "reading"
-        },
-        q
-      )
-    );
-
-    HSKHub.router.register("/practice", { titleVi: "Luyện tập", titleZh: "综合练习" }, (el, q) =>
-      renderStagePreview(
-        el,
-        {
-          charZh: "练",
-          phaseLabel: "Sẵn sàng 33 bộ bài tập · Triển khai ở Giai đoạn 4",
-          titleVi: "Bài tập Bổ trợ Kiến thức",
-          titleZh: "综合练习",
-          description: "Hệ thống 6 dạng bài tập (Trắc nghiệm, Nối cột, Điền từ, Xếp câu, Dịch Việt–Trung, Nghe chọn đáp án) sẽ được triển khai ở Giai đoạn 4.",
-          sampleType: "none"
-        },
-        q
-      )
-    );
-
-    HSKHub.router.register("/notebook", { titleVi: "Sổ tay cá nhân", titleZh: "个人笔记" }, (el, q) =>
-      renderStagePreview(
-        el,
-        {
-          charZh: "记",
-          phaseLabel: "Lưu trữ LocalStorage · Triển khai ở Giai đoạn 4",
-          titleVi: "Sổ tay Cá nhân",
-          titleZh: "个人笔记本",
-          description: "Nơi lưu từ vựng yêu thích, cấu trúc ngữ pháp quan trọng, các câu tiếng Trung bạn tự đặt và nhật ký câu sai cần khắc phục.",
-          sampleType: "none"
-        },
-        q
-      )
-    );
-
-    HSKHub.router.register("/statistics", { titleVi: "Thống kê & Sao lưu", titleZh: "学习统计" }, (el, q) =>
-      renderStagePreview(
-        el,
-        {
-          charZh: "统",
-          phaseLabel: "Biểu đồ thống kê chi tiết ở Giai đoạn 5 · Sao lưu JSON đã hoạt động",
-          titleVi: "Thống kê Tiến độ & Sao lưu Dữ liệu",
-          titleZh: "统计与备份",
-          description: "Tính năng Xuất và Nhập file JSON sao lưu dữ liệu học tập cá nhân từ LocalStorage đã hoạt động ngay từ Giai đoạn 2. Bạn có thể kiểm thử bên dưới:",
-          sampleType: "backup"
-        },
-        q
-      )
-    );
+    HSKHub.router.register("/reading", { titleVi: "Luyện đọc", titleZh: "阅读对话" }, HSKHub.reading.renderReadingPage);
+    HSKHub.router.register("/practice", { titleVi: "Luyện tập", titleZh: "综合练习" }, HSKHub.practice.renderPracticePage);
+    HSKHub.router.register("/game", { titleVi: "Trò chơi gõ từ", titleZh: "词汇海洋" }, HSKHub.game.renderGamePage);
+    HSKHub.router.register("/notebook", { titleVi: "Sổ tay cá nhân", titleZh: "个人笔记" }, HSKHub.notebook.renderNotebookPage);
+    HSKHub.router.register("/statistics", { titleVi: "Thống kê & Sao lưu", titleZh: "学习统计" }, HSKHub.statistics.renderStatisticsPage);
 
     HSKHub.closeMobileSidebar = closeMobileSidebar;
     HSKHub.speak = speakChinese;

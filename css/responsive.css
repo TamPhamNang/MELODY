@@ -209,10 +209,30 @@
     font-size: 0.78rem;
   }
 
-  /* Luyện viết trên điện thoại: dùng minmax(0, 1fr) để dải từ vuốt ngang bên trong khung
+  /* Luyện viết & Luyện tập trên điện thoại: dùng minmax(0, 1fr) để dải từ/bài tập vuốt ngang bên trong khung
      mà không bao giờ làm phình chiều rộng trang */
-  .writing-layout {
+  .writing-layout,
+  .practice-layout {
     grid-template-columns: minmax(0, 1fr) !important;
+    gap: var(--space-3);
+  }
+
+  .dialogue-line {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .dialogue-speaker-col {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .matching-columns,
+  .notebook-form-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
   }
 
@@ -612,6 +632,49 @@
 
   .picker-lesson-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Trò chơi Đại dương Từ vựng trên điện thoại */
+  .shark-ocean-arena {
+    height: 340px;
+    border-radius: var(--radius-lg);
+  }
+
+  .ocean-diver-guard {
+    width: 48px;
+    height: 48px;
+    left: 4px;
+  }
+
+  .shark-svg {
+    width: 96px;
+    height: 44px;
+  }
+
+  .shark-letter {
+    min-width: 16px;
+    height: 20px;
+    font-size: 0.8rem;
+  }
+
+  .shark-clue-vi {
+    max-width: 105px;
+    font-size: 0.7rem;
+  }
+
+  .shark-touch-keyboard {
+    padding: 8px 4px;
+    gap: 5px;
+  }
+
+  .shark-kb-row {
+    gap: 3px;
+  }
+
+  .shark-kb-key {
+    min-height: 40px;
+    font-size: 0.9rem;
+    padding: 0;
   }
 }
 
